@@ -224,13 +224,69 @@ body.p1-turn{background:#1a2e1a}
 @media (min-width: 769px) {
   .cell{flex:1 1 0;min-width:44px}
 }
+/* Tabletop: a restrained, worn-metal frame around the playable surface. */
+:root{--ink:#f3e9d5;--muted:#b2a58d;--table:#171b19;--panel:#252823;--edge:#65583f;--gold:#d4b36b;--cool:#83c8d1;--danger:#dc7264;--slot:#252d29}
+body,body.p0-turn,body.p1-turn{background:#141715;color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:13px}
+#controls{background:#20231f;border-bottom:1px solid var(--edge);padding:8px 12px;gap:6px;box-shadow:0 4px 14px #0007}
+#status-bar{width:100%;color:var(--muted)}
+.controls-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%}
+.btn{font-family:Georgia,'Times New Roman',serif;font-size:12px;background:#34362e;border:1px solid #6c604b;border-radius:4px;color:var(--ink);min-height:34px}
+.btn:hover{background:#474435;border-color:var(--gold)}
+.btn.primary{background:#80623a;border-color:#c4a56a;color:#fff}
+.btn.primary:hover{background:#987749}
+.btn:focus-visible,.cell:focus-visible,.mtg-card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#player-indicator{letter-spacing:.07em}
+#board-container{margin:10px 12px;overflow-x:auto;overflow-y:hidden;border:1px solid #746244;border-radius:6px;background:#171b19;box-shadow:0 5px 16px #0008,inset 0 0 0 3px #2a2b24;-webkit-overflow-scrolling:touch}
+#board-stage{position:relative;min-width:800px;padding:9px 10px}
+#board-container svg{z-index:20;overflow:visible}
+#board-container svg line{stroke:#e0bf74;stroke-width:2;opacity:.8;filter:drop-shadow(0 0 2px #7f6030)}
+#board-container svg line.cross{stroke:#ed8174;stroke-width:2;opacity:.8}
+#board-container svg line.logi{stroke:#80d5de;stroke-width:2;opacity:.85}
+.territory{margin:0;padding:6px 6px 7px;background:linear-gradient(90deg,#292e28,#202722 58%,#292e28);border:1px solid #4b4a39;border-radius:4px}
+.territory-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#d0bf9c;margin:0 0 5px;padding:0 3px}
+.row{display:flex;gap:3px;margin:3px 0;align-items:stretch}
+.layer-label{width:25px;flex:0 0 25px;display:flex;align-items:center;justify-content:center;color:#baa780;font-size:10px;font-weight:bold}
+.cell,.cell.occupied.mini-card{flex:1 1 0;width:auto;min-width:44px;height:66px;border-radius:3px}
+.cell{background:var(--slot);border:1px solid #414c42;box-shadow:inset 0 1px 5px #0008}
+.cell:hover{background:#38453c;border-color:var(--gold)}
+.cell.playable{background:#213b38;border:1px dashed var(--cool)}
+.cell.selected,.cell.occupied.mini-card.selected{outline:2px solid #f1d075;outline-offset:-2px;box-shadow:0 0 8px #d7ae54}
+.cell.attack-target,.cell.occupied.mini-card.attack-target{outline:2px dashed #f47e70;outline-offset:-2px}
+.frontier{background:#30251f;color:#e1c396;font-size:10px;letter-spacing:.24em;padding:5px;margin:5px 0;border-color:#735c43;text-align:left}
+.frontier span{position:sticky;left:12px}
+.board-hint{display:none;color:#d2bf9e;font-size:11px;margin:8px 8px 2px}
+.hand-heading{margin:14px 12px 5px;color:var(--gold);font-size:12px;letter-spacing:.13em;text-transform:uppercase}
+#hand-cards{background:#20231f;border:1px solid #4b4938;margin:0 12px;padding:10px;gap:10px}
+#squads-panel{background:#252823;border:1px solid #4b4938;color:var(--ink)}
+#squads-panel h3{color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+.squad-entry{background:#30352e;border-color:#615943;color:var(--ink);font-size:12px}
+#card-detail{background:#252823;border-color:var(--gold);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+#card-detail h3{color:var(--gold)}
+#log{color:#aa9b84;font-size:11px}
+@media(max-width:768px){
+  #controls{position:relative;display:block;padding:6px}
+  #status-bar{margin-bottom:4px!important}
+  .controls-actions{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px;-webkit-overflow-scrolling:touch}
+  .controls-actions .phase-actions,.controls-actions .phase-attack{white-space:nowrap;flex-shrink:0}
+  #controls .btn{width:auto;min-height:44px;padding:7px 10px;font-size:12px;white-space:nowrap}
+  #actions-counter,#player-indicator{white-space:nowrap;flex-shrink:0}
+  .board-hint{display:block}
+  #board-container{margin:6px;overflow-x:auto;overflow-y:hidden}
+  #board-stage{min-width:800px}
+  .cell,.cell.occupied.mini-card{min-width:44px;height:55px}
+  .territory-label{font-size:10px}
+  .hand-heading{margin:12px 8px 5px}
+  #hand-cards{margin:0 6px;padding:8px;flex-wrap:nowrap;overflow-x:auto}
+  #card-detail{border-color:var(--gold)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 
 <div id="controls">
   <div id="status-bar" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:11px"></div>
-  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+  <div class="controls-actions">
   <span id="actions-counter" style="color:#4fc3f7;font-size:12px;padding:4px 8px;background:#0f3460;border-radius:3px;margin-right:8px">Acciones: -</span>
   <span class="phase-actions">
     <button class="btn primary" onclick="doAction('play')">Jugar carta</button>
@@ -284,11 +340,15 @@ body.p1-turn{background:#1a2e1a}
   </div>
 </div>
 
-<div id="board-container">
-  <div id="board-inner"></div>
-  <svg id="svg-links"></svg>
+<p class="board-hint">Desliza el tablero ↔ para ver todos los meridianos</p>
+<div id="board-container" aria-label="Tablero de juego; desplazar horizontalmente para ver todos los meridianos">
+  <div id="board-stage">
+    <div id="board-inner"></div>
+    <svg id="svg-links" aria-hidden="true"></svg>
+  </div>
 </div>
 
+<h2 class="hand-heading">Tu mano</h2>
 <div id="hand-cards"></div>
 <div id="squads-panel"><h3>Escuadrones</h3><div id="squads-list"></div></div>
 <div id="log"></div>
@@ -346,7 +406,7 @@ function renderBoard(s) {
   const topPlayer = flipped ? 0 : 1;
   const botPlayer = flipped ? 1 : 0;
   c.innerHTML = territoryHtml(topPlayer, s.seals[topPlayer], s) +
-                '<div class="frontier">=== FRONTERA ===</div>' +
+                '<div class="frontier"><span>FRONTERA</span></div>' +
                 territoryHtml(botPlayer, s.seals[botPlayer], s);
   // Post-render: apply attack targeting classes
   applyAttackTargeting();
@@ -357,7 +417,7 @@ function territoryHtml(player, seals, s) {
   let h = '<div class="territory"><div class="territory-label">J' + (player+1) + ' — Sellos: ' + seals + ' | Mazo: ' + (s.deck_sizes ? s.deck_sizes[player] : '?') + ' cartas</div>';
   for (let dl = 1; dl <= 3; dl++) {
     const gameLayer = playerAtTop ? dl : 4 - dl;
-    h += '<div class="row">';
+    h += '<div class="row"><span class="layer-label">L' + gameLayer + '</span>';
     for (let m = 0; m < 15; m++) {
       const cell = s.board['p' + player][gameLayer - 1][m];
       if (cell) {
@@ -395,7 +455,7 @@ function territoryHtml(player, seals, s) {
           ';text-align:center;line-height:10px">' + f.icon + '</span>'
         ).join('');
         
-        h += '<div class="cell occupied mini-card ' + colorClass + sel + '" data-cid="' + cid + '" title="' + tt + '" onclick="selectBoard(\'' + cid + '\');showCardDetail(window._lastCell||cell)" onmouseenter="window._lastCell=cell">' +
+        h += '<div class="cell occupied mini-card ' + colorClass + sel + '" data-cid="' + cid + '" title="' + tt + '" onclick="selectBoard(\'' + cid + '\')">' +
              '<div class="mini-card-header">' +
                '<span class="mini-card-name">' + cell.name.substring(0, 10) + '</span>' +
                '<span class="mini-card-v">V' + max + '</span>' +
@@ -411,7 +471,7 @@ function territoryHtml(player, seals, s) {
              '</div>' +
              '</div>';
       } else {
-        const isPlayable = myTurn && !isAttack && dl === 1;  // only L1 by default
+        const isPlayable = myTurn && !isAttack && player === MY_ID && gameLayer === 1;  // base layer; all cells remain selectable
         h += '<div class="cell' + (isPlayable ? ' playable' : '') + '" onclick="selectBoardCell(' + player + ',' + gameLayer + ',' + m + ')"></div>';
       }
     }
@@ -462,20 +522,7 @@ function renderHand(s) {
     
     return '<div class="mtg-card ' + colorClass + sel + '" onclick="selectHand(' + c.index + ')" title="' + tooltip + '">' +
       spyIcon + logiIcon +
-      '<div class="card-frame">' +
-        '<div class="card-header">' +
-          '<span class="card-name">' + c.name + '</span>' +
-          '<span class="card-v">V' + (c.link_capacity||0) + '</span>' +
-        '</div>' +
-        '<div class="card-art icon">' + (factionArt[c.color] || '🎴') + '</div>' +
-        '<div class="card-type">' + typeLine + ' — ' + c.color + '</div>' +
-        '<div class="card-text">' + cardText + '</div>' +
-        '<div class="card-bottom">' +
-          '<div class="card-layers">' + layers + '</div>' +
-          '<div class="card-formations">' + formations + '</div>' +
-          '<div class="card-stats">' + c.hp + ' / ' + (c.damage_bonus||0) + '</div>' +
-        '</div>' +
-      '</div>' +
+      '<img src="/api/card-svg/' + encodeURIComponent(c.name) + '" style="width:100%; height:100%; object-fit:contain; pointer-events:none; border-radius:inherit;">' +
     '</div>';
   }).join('');
   div.innerHTML += '<div style="color:#888;font-size:9px;margin-left:8px;align-self:center">Oponente: ' + (s.opponent_hand_size || 0) + ' cartas</div>';
@@ -484,7 +531,7 @@ function renderHand(s) {
 function renderLinks(s) {
   const svg = document.getElementById('svg-links');
   if (!s.links_pairs || !s.links_pairs.length) { svg.innerHTML = ''; return; }
-  const container = document.getElementById('board-container');
+  const container = document.getElementById('board-stage');
   const rect = container.getBoundingClientRect();
   const w = rect.width;
   const h = rect.height;
@@ -976,8 +1023,10 @@ function surrender() {
 }
 
 function flipBoard() {
+  if (!state) return;
   flipped = !flipped;
   renderBoard(state);
+  renderLinks(state);
 }
 
 // ═══ Socket Events ═══
@@ -1110,7 +1159,8 @@ async function toggleDeckDetail(key, el) {
   btn.id = 'fullscreen-btn';
   btn.title = 'Pantalla completa';
   btn.textContent = '⛶';
-  btn.style.cssText = 'position:fixed;top:8px;right:8px;z-index:300;width:36px;height:36px;font-size:18px;background:#16213e;color:#4fc3f7;border:1px solid #4fc3f7;border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1';
+  btn.className = 'btn';
+  btn.setAttribute('aria-label', 'Pantalla completa');
   btn.addEventListener('click', function() {
     const d = document;
     const fsEl = d.fullscreenElement || d.webkitFullscreenElement;
@@ -1135,7 +1185,7 @@ async function toggleDeckDetail(key, el) {
   }
   document.addEventListener('fullscreenchange', updateBtn);
   document.addEventListener('webkitfullscreenchange', updateBtn);
-  document.body.appendChild(btn);
+  document.querySelector('.controls-actions').appendChild(btn);
   updateBtn();
 })();
 </script>

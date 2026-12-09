@@ -154,6 +154,92 @@ def api_cartas():
     return jsonify(cards)
 
 
+@app.route('/card-art/<path:relpath>')
+def serve_card_art(relpath):
+    """Sirve las ilustraciones pintadas desde webui/static/card-art."""
+    import os as _os
+    from flask import send_from_directory
+    base = _os.path.join(
+        _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))),
+        'webui', 'static', 'card-art',
+    )
+    return send_from_directory(base, relpath, max_age=86400)
+
+
+@app.route('/api/card-svg/<card_name>')
+def serve_card_svg(card_name):
+    """Generates and serves a high-fidelity epic card SVG."""
+    from prototype.card import ALL_CARDS
+    from prototype.visuals import card_to_svg, slugify
+
+    target = None
+    q = card_name.lower().strip()
+    qs = slugify(card_name)
+    for c in ALL_CARDS:
+        if (c.name.lower().strip() == q or slugify(c.name) == q or slugify(c.name) == qs):
+            target = c
+            break
+
+    if not target:
+        return "Card not found", 404
+
+    svg_data = card_to_svg(target)
+    from flask import Response
+    return Response(svg_data, mimetype='image/svg+xml')
+
+
+@app.route('/galeria')
+def galeria():
+    """Vista de galería: las 367 cartas renderizadas en SVG."""
+    from prototype.card import ALL_CARDS
+    from prototype.visuals import slugify
+    from flask import Response
+    import html as _html
+
+    FACTION_ORDER = ["MILITAR", "GUERRERO", "SELLADOR", "POLITICO", "SABOTEADOR",
+                     "ALQUIMISTA", "FESTIVO", "MONSTRUO", "SABIO", "NATURALEZA",
+                     "LOGISTRON", "ESPIA", "INCOLORO"]
+    groups = {f: [] for f in FACTION_ORDER}
+    for c in ALL_CARDS:
+        fname = c.color.name if hasattr(c.color, "name") else str(c.color)
+        groups.setdefault(fname.upper(), []).append(c)
+
+    parts = ["""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NFW — Galería de cartas</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0b0a12;color:#e8e2f5;font-family:Georgia,serif;padding:28px 18px 60px}
+h1{font-size:26px;letter-spacing:1px;text-align:center;margin-bottom:6px}
+.sub{text-align:center;color:#8a83a0;font-size:13px;margin-bottom:26px;font-family:monospace}
+h2{font-size:15px;letter-spacing:2px;text-transform:uppercase;color:#a99cd8;
+   margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid #241f36}
+.grid{display:flex;flex-wrap:wrap;gap:10px}
+.card{width:160px;height:240px}
+.card img{width:100%;height:100%;display:block;border-radius:7px}
+a{color:inherit;text-decoration:none}
+</style></head><body>
+<h1>Network Fantasy War — Galería</h1>
+<div class="sub">"""]
+    parts.append(f"{len(ALL_CARDS)} cartas · SVG generado desde CardDef · localhost:5001")
+    parts.append("</div>")
+    for f in FACTION_ORDER:
+        cs = groups.get(f) or []
+        if not cs:
+            continue
+        parts.append(f'<h2>{f} · {len(cs)}</h2><div class="grid">')
+        for c in sorted(cs, key=lambda x: x.name):
+            q = _html.escape(slugify(c.name))
+            nm = _html.escape(c.name)
+            parts.append(
+                f'<a class="card" href="/api/card-svg/{q}" target="_blank" title="{nm}">'
+                f'<img loading="lazy" src="/api/card-svg/{q}" alt="{nm}"></a>'
+            )
+        parts.append("</div>")
+    parts.append("</body></html>")
+    return Response("\n".join(parts), mimetype="text/html")
+
+
 @app.route('/rules')
 def serve_rules():
     """Serve the rules reference PDF."""

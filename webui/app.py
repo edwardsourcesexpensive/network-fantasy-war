@@ -100,6 +100,37 @@ def api_deck_detail(deck_key):
     })
 
 
+@app.route('/card-art/<path:relpath>')
+def serve_card_art(relpath):
+    """Sirve las ilustraciones pintadas desde webui/static/card-art."""
+    from flask import send_from_directory
+    base = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        'static', 'card-art')
+    return send_from_directory(base, relpath, max_age=86400)
+
+
+@app.route('/api/card-svg/<card_name>')
+def serve_card_svg(card_name):
+    """Generates and serves a high-fidelity epic card SVG."""
+    from prototype.card import ALL_CARDS
+    from prototype.visuals import card_to_svg, slugify
+
+    target = None
+    q = card_name.lower().strip()
+    qs = slugify(card_name)
+    for c in ALL_CARDS:
+        if (c.name.lower().strip() == q or slugify(c.name) == q or slugify(c.name) == qs):
+            target = c
+            break
+
+    if not target:
+        return "Card not found", 404
+
+    svg_data = card_to_svg(target)
+    from flask import Response
+    return Response(svg_data, mimetype='image/svg+xml')
+
+
 @app.route('/rules')
 def serve_rules():
     """Serve the rules reference PDF."""

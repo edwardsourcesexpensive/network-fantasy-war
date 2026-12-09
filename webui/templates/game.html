@@ -795,20 +795,7 @@ function renderHand(s) {
     
     div.innerHTML += '<div class="' + cls + ' ' + colorClass + '" onclick="showHandDetail(' + c.index + ')" title="' + hoverInfo + '">' +
       spyIcon + logiIcon +
-      '<div class="card-frame">' +
-        '<div class="card-header">' +
-          '<span class="card-name">' + c.name + '</span>' +
-          '<span class="card-v">V' + c.link_capacity + '</span>' +
-        '</div>' +
-        '<div class="card-art icon">' + (factionArt[c.color] || '🎴') + '</div>' +
-        '<div class="card-type">' + typeLine + ' — ' + c.color + '</div>' +
-        '<div class="card-text">' + cardText + '</div>' +
-        '<div class="card-bottom">' +
-          '<div class="card-layers">' + layers + '</div>' +
-          '<div class="card-formations">' + formations + '</div>' +
-          '<div class="card-stats">' + c.hp + ' / ' + c.damage_bonus + '</div>' +
-        '</div>' +
-      '</div>' +
+      '<img src="/api/card-svg/' + encodeURIComponent(c.name) + '" style="width:100%; height:100%; object-fit:contain; pointer-events:none; border-radius:inherit;">' +
     '</div>';
   });
 }

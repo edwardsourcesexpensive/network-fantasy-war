@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>NFW — prueba de carta SVG procedural</title>
+<style>
+  html,body{margin:0;background:#07060c;color:#cfc7e0;
+    font-family:Georgia,'Times New Roman',serif}
+  .wrap{max-width:1100px;margin:0 auto;padding:32px 20px 60px}
+  h1{font-size:19px;letter-spacing:.6px;font-weight:normal;color:#e9e2ff}
+  .sub{font-size:12.5px;color:#8d84a8;margin:6px 0 30px;line-height:1.6;max-width:70ch}
+  .row{display:flex;gap:34px;flex-wrap:wrap;align-items:flex-start}
+  .item{text-align:center}
+  .cap{font-size:11px;color:#7d749b;margin-top:11px;letter-spacing:.4px}
+  .table{background:
+      radial-gradient(ellipse at 50% 20%,#1b1430 0%,#0a0812 55%,#05040a 100%);
+    padding:22px;border-radius:10px;box-shadow:inset 0 0 60px #000}
+  .phone{width:172px;background:#100c1c;padding:6px;border-radius:14px;
+    box-shadow:0 0 0 1px #2a2140,0 14px 30px rgba(0,0,0,.7)}
+  svg{display:block}
+  .note{margin-top:34px;font-size:12px;color:#8d84a8;line-height:1.75}
+  .note b{color:#cfc2ff;font-weight:normal}
+  code{font-family:ui-monospace,monospace;font-size:11px;color:#9fe6c0}
+</style></head><body><div class="wrap">
+  <h1>Carta NFW — SVG procedural (sin imágenes)</h1>
+  <p class="sub">Generada por código desde los campos de la carta: facción → paleta y sigilo;
+  grado → densidad de orla; D/V/HP → placas hexagonales. Nada de PNG, nada de fuentes externas.</p>
+
+  <div class="row">
+    <div class="item"><div class="table">
+      <svg width="340" height="510" viewBox="0 0 160 240">
+  <defs>
+    <linearGradient id="steel-big" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8e5cff" stop-opacity=".95"/>
+      <stop offset=".06" stop-color="#c9a6ff" stop-opacity=".75"/>
+      <stop offset=".30" stop-color="#3b1d6b"/>
+      <stop offset=".55" stop-color="#3b1d6b"/>
+      <stop offset=".94" stop-color="#c9a6ff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#3b1d6b"/>
+    </linearGradient>
+    <linearGradient id="plate-big" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#221a30"/>
+      <stop offset=".5" stop-color="#120c1c"/>
+      <stop offset="1" stop-color="#0a0710"/>
+    </linearGradient>
+    <linearGradient id="name-big" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b1d6b" stop-opacity=".55"/>
+      <stop offset=".18" stop-color="#150c22"/>
+      <stop offset=".82" stop-color="#150c22"/>
+      <stop offset="1" stop-color="#3b1d6b" stop-opacity=".55"/>
+    </linearGradient>
+    <radialGradient id="art-big" cx=".5" cy=".42" r=".75">
+      <stop offset="0" stop-color="#3b1d6b"/>
+      <stop offset=".55" stop-color="#150c22"/>
+      <stop offset="1" stop-color="#05030a"/>
+    </radialGradient>
+    <radialGradient id="seal-big" cx=".42" cy=".34" r=".8">
+      <stop offset="0" stop-color="#8e5cff" stop-opacity=".85"/>
+      <stop offset=".65" stop-color="#3b1d6b" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#150c22"/>
+    </radialGradient>
+    <radialGradient id="gem-big" cx=".35" cy=".3" r=".75">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".35" stop-color="#c9a6ff"/>
+      <stop offset="1" stop-color="#8e5cff"/>
+    </radialGradient>
+    <radialGradient id="vig-big" cx=".5" cy=".5" r=".72">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".72"/>
+    </radialGradient>
+    <filter id="drop-big" x="-25%" y="-15%" width="150%" height="135%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".75"/>
+    </filter>
+    <filter id="grain-big" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="glow-big" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs><g filter="url(#drop-big)"><path d="M14 1 H146 L159 14 V226 L146 239 H14 L1 226 V14 Z" fill="url(#steel-big)"/></g><path d="M14 1 H146 L159 14 V226 L146 239 H14 L1 226 V14 Z" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".6"/><path d="M16.2 3.2 H143.8 L156.8 16.2 V223.8 L143.8 236.8 H16.2 L3.2 223.8 V16.2 Z" fill="none" stroke="rgba(0,0,0,.55)" stroke-width=".8"/><path d="M15 6 H145 L154 15 V225 L145 234 H15 L6 225 V15 Z" fill="url(#plate-big)"/><path d="M15 6 H145 L154 15 V225 L145 234 H15 L6 225 V15 Z" fill="none" stroke="rgba(0,0,0,.7)" stroke-width=".9"/><path d="M16.4 7.4 H143.6 L152.6 16.4 V223.6 L143.6 232.6 H16.4 L7.4 223.6 V16.4 Z" fill="none" stroke="rgba(255,255,255,.10)" stroke-width=".5"/><path d="M19.6 8.6 H140.4 L151.4 19.6 V220.4 L140.4 231.4 H19.6 L8.6 220.4 V19.6 Z" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width=".45"/><rect x="13" y="22" width="134" height="96" rx="3" fill="url(#art-big)"/><g opacity=".20" stroke="#c9a6ff" stroke-width=".35"><path d="M88 70 L158 70 M87.92 71.14 L157.21 81.1 M87.68 72.25 L154.84 91.98 M87.28 73.32 L150.95 102.4 M86.73 74.33 L145.62 112.17 M86.05 75.24 L138.95 121.08 M85.24 76.05 L131.08 128.95 M84.33 76.73 L122.17 135.62 M83.32 77.28 L112.4 140.95 M82.25 77.68 L101.98 144.84 M81.14 77.92 L91.1 147.21 M80 78 L80 148 M78.86 77.92 L68.9 147.21 M77.75 77.68 L58.02 144.84 M76.68 77.28 L47.6 140.95 M75.67 76.73 L37.83 135.62 M74.76 76.05 L28.92 128.95 M73.95 75.24 L21.05 121.08 M73.27 74.33 L14.38 112.17 M72.72 73.32 L9.05 102.4 M72.32 72.25 L5.16 91.98 M72.08 71.14 L2.79 81.1 M72 70 L2 70 M72.08 68.86 L2.79 58.9 M72.32 67.75 L5.16 48.02 M72.72 66.68 L9.05 37.6 M73.27 65.67 L14.38 27.83 M73.95 64.76 L21.05 18.92 M74.76 63.95 L28.92 11.05 M75.67 63.27 L37.83 4.38 M76.68 62.72 L47.6 -0.95 M77.75 62.32 L58.02 -4.84 M78.86 62.08 L68.9 -7.21 M80 62 L80 -8 M81.14 62.08 L91.1 -7.21 M82.25 62.32 L101.98 -4.84 M83.32 62.72 L112.4 -0.95 M84.33 63.27 L122.17 4.38 M85.24 63.95 L131.08 11.05 M86.05 64.76 L138.95 18.92 M86.73 65.67 L145.62 27.83 M87.28 66.68 L150.95 37.6 M87.68 67.75 L154.84 48.02 M87.92 68.86 L157.21 58.9"/></g><path d="M115.6,70 L112.76,73.98 L114.57,78.52 L110.86,81.7 L111.52,86.54 L107.16,88.75 L106.65,93.61 L101.88,94.7 L100.22,99.3 L95.34,99.22 L92.62,103.29 L87.9,102.04 L84.29,105.34 L80,103 L75.71,105.34 L72.1,102.04 L67.38,103.29 L64.66,99.22 L59.78,99.3 L58.12,94.7 L53.35,93.61 L52.84,88.75 L48.48,86.54 L49.14,81.7 L45.43,78.52 L47.24,73.98 L44.4,70 L47.24,66.02 L45.43,61.48 L49.14,58.3 L48.48,53.46 L52.84,51.25 L53.35,46.39 L58.12,45.3 L59.78,40.7 L64.66,40.78 L67.38,36.71 L72.1,37.96 L75.71,34.66 L80,37 L84.29,34.66 L87.9,37.96 L92.62,36.71 L95.34,40.78 L100.22,40.7 L101.88,45.3 L106.65,46.39 L107.16,51.25 L111.52,53.46 L110.86,58.3 L114.57,61.48 L112.76,66.02 Z" fill="url(#seal-big)" opacity=".92"/><path d="M115.6,70 L112.76,73.98 L114.57,78.52 L110.86,81.7 L111.52,86.54 L107.16,88.75 L106.65,93.61 L101.88,94.7 L100.22,99.3 L95.34,99.22 L92.62,103.29 L87.9,102.04 L84.29,105.34 L80,103 L75.71,105.34 L72.1,102.04 L67.38,103.29 L64.66,99.22 L59.78,99.3 L58.12,94.7 L53.35,93.61 L52.84,88.75 L48.48,86.54 L49.14,81.7 L45.43,78.52 L47.24,73.98 L44.4,70 L47.24,66.02 L45.43,61.48 L49.14,58.3 L48.48,53.46 L52.84,51.25 L53.35,46.39 L58.12,45.3 L59.78,40.7 L64.66,40.78 L67.38,36.71 L72.1,37.96 L75.71,34.66 L80,37 L84.29,34.66 L87.9,37.96 L92.62,36.71 L95.34,40.78 L100.22,40.7 L101.88,45.3 L106.65,46.39 L107.16,51.25 L111.52,53.46 L110.86,58.3 L114.57,61.48 L112.76,66.02 Z" fill="none" stroke="rgba(0,0,0,.45)" stroke-width=".5"/><circle cx="80" cy="70" r="26" fill="none" stroke="rgba(255,255,255,.32)" stroke-width=".7"/><circle cx="80" cy="70" r="22.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width=".4"/><path d="M78.47 63.17 L80 45.5 L81.53 63.17 Z M83.75 64.09 L97.32 52.68 L85.91 66.25 Z M86.83 68.47 L104.5 70 L86.83 71.53 Z M85.91 73.75 L97.32 87.32 L83.75 75.91 Z M81.53 76.83 L80 94.5 L78.47 76.83 Z M76.25 75.91 L62.68 87.32 L74.09 73.75 Z M73.17 71.53 L55.5 70 L73.17 68.47 Z M74.09 66.25 L62.68 52.68 L76.25 64.09 Z" fill="#c9a6ff" opacity=".55"/><path d="M77.96 66.56 L80 55 L82.04 66.56 Z M83.44 67.96 L95 70 L83.44 72.04 Z M82.04 73.44 L80 85 L77.96 73.44 Z M76.56 72.04 L65 70 L76.56 67.96 Z" fill="#fff" opacity=".28"/><circle cx="80" cy="70" r="6.2" fill="url(#gem-big)"/><circle cx="80" cy="70" r="6.2" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".5"/><rect x="13" y="22" width="134" height="96" rx="3" fill="url(#vig-big)"/><rect x="13" y="22" width="134" height="96" rx="3" fill="#000" filter="url(#grain-big)" opacity=".16"/><rect x="13" y="22" width="134" height="96" rx="3" fill="none" stroke="rgba(0,0,0,.75)" stroke-width="1.1"/><rect x="14.2" y="23.2" width="131.6" height="93.6" rx="2.2" fill="none" stroke="rgba(255,255,255,.18)" stroke-width=".5"/><path d="M17.5 35.5 L17.5 26.5 L26.5 26.5 M20.1 32.5 L20.1 29.1 L23.5 29.1" fill="none" stroke="rgba(255,255,255,.34)" stroke-width=".7"/><path d="M17.5 104.5 L17.5 113.5 L26.5 113.5 M20.1 107.5 L20.1 110.9 L23.5 110.9" fill="none" stroke="rgba(255,255,255,.34)" stroke-width=".7"/><path d="M142.5 35.5 L142.5 26.5 L133.5 26.5 M139.9 32.5 L139.9 29.1 L136.5 29.1" fill="none" stroke="rgba(255,255,255,.34)" stroke-width=".7"/><path d="M142.5 104.5 L142.5 113.5 L133.5 113.5 M139.9 107.5 L139.9 110.9 L136.5 110.9" fill="none" stroke="rgba(255,255,255,.34)" stroke-width=".7"/><rect x="13" y="122" width="134" height="18" rx="2" fill="url(#name-big)"/><rect x="13" y="122" width="134" height="18" rx="2" fill="none" stroke="rgba(0,0,0,.6)" stroke-width=".7"/><rect x="14" y="123" width="132" height="1" fill="rgba(255,255,255,.18)"/><text x="80" y="135.2" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="10.2" letter-spacing=".35" fill="#f3ecff">Baluarte Inamovible</text><text x="80" y="148.6" text-anchor="middle" font-family="Georgia,serif" font-size="6" font-style="italic" letter-spacing=".5" fill="rgba(240,230,255,.72)">Sellador · Grado 1 · L1</text><rect x="15" y="153" width="130" height="48" rx="2" fill="rgba(0,0,0,.34)"/><rect x="15" y="153" width="130" height="48" rx="2" fill="none" stroke="rgba(255,255,255,.10)" stroke-width=".5"/><circle cx="20.5" cy="160.4" r="1.7" fill="#5ce08a" opacity=".95"/><text x="25.5" y="162.5" font-family="Georgia,serif" font-size="6.05" fill="rgba(235,228,255,.90)">Guardaespaldas del grimorio: redirige</text><text x="25.5" y="170.7" font-family="Georgia,serif" font-size="6.05" fill="rgba(235,228,255,.90)">hasta 3 de daño del grimorio a sí mismo</text><circle cx="20.5" cy="180" r="1.7" fill="#5ce08a" opacity=".95"/><text x="25.5" y="182.1" font-family="Georgia,serif" font-size="6.05" fill="rgba(235,228,255,.90)">Al final del turno: recupera 1 HP</text><path d="M49.18,213.3 L40,218.6 L30.82,213.3 L30.82,202.7 L40,197.4 L49.18,202.7 Z" fill="url(#plate-big)" stroke="#c9a6ff" stroke-width=".9"/><path d="M47.79,212.5 L40,217 L32.21,212.5 L32.21,203.5 L40,199 L47.79,203.5 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".4"/><text x="40" y="210.6" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#c9a6ff">0</text><text x="40" y="223.2" text-anchor="middle" font-family="Georgia,serif" font-size="4.4" letter-spacing=".6" fill="rgba(240,232,255,.45)">DAÑO</text><path d="M89.18,213.3 L80,218.6 L70.82,213.3 L70.82,202.7 L80,197.4 L89.18,202.7 Z" fill="url(#plate-big)" stroke="#8ed0ff" stroke-width=".9"/><path d="M87.79,212.5 L80,217 L72.21,212.5 L72.21,203.5 L80,199 L87.79,203.5 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".4"/><text x="80" y="210.6" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#8ed0ff">2</text><text x="80" y="223.2" text-anchor="middle" font-family="Georgia,serif" font-size="4.4" letter-spacing=".6" fill="rgba(240,232,255,.45)">VÍNC</text><path d="M129.18,213.3 L120,218.6 L110.82,213.3 L110.82,202.7 L120,197.4 L129.18,202.7 Z" fill="url(#plate-big)" stroke="#ff9aa2" stroke-width=".9"/><path d="M127.79,212.5 L120,217 L112.21,212.5 L112.21,203.5 L120,199 L127.79,203.5 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".4"/><text x="120" y="210.6" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#ff9aa2">5</text><text x="120" y="223.2" text-anchor="middle" font-family="Georgia,serif" font-size="4.4" letter-spacing=".6" fill="rgba(240,232,255,.45)">VIDA</text></svg>
+    </div><div class="cap">2× — tamaño de inspección</div></div>
+
+    <div class="item">
+      <div class="table" style="padding:16px">
+        <svg width="160" height="240" viewBox="0 0 160 240">
+  <defs>
+    <linearGradient id="steel-one" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8e5cff" stop-opacity=".95"/>
+      <stop offset=".06" stop-color="#c9a6ff" stop-opacity=".75"/>
+      <stop offset=".30" stop-color="#3b1d6b"/>
+      <stop offset=".55" stop-color="#3b1d6b"/>
+      <stop offset=".94" stop-color="#c9a6ff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#3b1d6b"/>
+    </linearGradient>
+    <linearGradient id="plate-one" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#221a30"/>
+      <stop offset=".5" stop-color="#120c1c"/>
+      <stop offset="1" stop-color="#0a0710"/>
+    </linearGradient>
+    <linearGradient id="name-one" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b1d6b" stop-opacity=".55"/>
+      <stop offset=".18" stop-color="#150c22"/>
+      <stop offset=".82" stop-color="#150c22"/>
+      <stop offset="1" stop-color="#3b1d6b" stop-opacity=".55"/>
+    </linearGradient>
+    <radialGradient id="art-one" cx=".5" cy=".42" r=".75">
+      <stop offset="0" stop-color="#3b1d6b"/>
+      <stop offset=".55" stop-color="#150c22"/>
+      <stop offset="1" stop-color="#05030a"/>
+    </radialGradient>
+    <radialGradient id="seal-one" cx=".42" cy=".34" r=".8">
+      <stop offset="0" stop-color="#8e5cff" stop-opacity=".85"/>
+      <stop offset=".65" stop-color="#3b1d6b" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#150c22"/>
+    </radialGradient>
+    <radialGradient id="gem-one" cx=".35" cy=".3" r=".75">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".35" stop-color="#c9a6ff"/>
+      <stop offset="1" stop-color="#8e5cff"/>
+    </radialGradient>
+    <radialGradient id="vig-one" cx=".5" cy=".5" r=".72">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".72"/>
+    </radialGradient>
+    <filter id="drop-one" x="-25%" y="-15%" width="150%" height="135%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".75"/>
+    </filter>
+    <filter id="grain-one" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="glow-one" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs><g filter="url(#drop-one)"><path d="M14 1 H146 L159 14 V226 L146 239 H14 L1 226 V14 Z" fill="url(#steel-one)"/></g><path d="M14 1 H146 L159 14 V226 L146 239 H14 L1 226 V14 Z" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".6"/><path d="M16.2 3.2 H143.8 L156.8 16.2 V223.8 L143.8 236.8 H16.2 L3.2 223.8 V16.2 Z" fill="none" stroke="rgba(0,0,0,.55)" stroke-width=".8"/><path d="M15 6 H145 L154 15 V225 L145 234 H15 L6 225 V15 Z" fill="url(#plate-one)"/><path d="M15 6 H145 L154 15 V225 L145 234 H15 L6 225 V15 Z" fill="none" stroke="rgba(0,0,0,.7)" stroke-width=".9"/><path d="M16.4 7.4 H143.6 L152.6 16.4 V223.6 L143.6 232.6 H16.4 L7.4 223.6 V16.4 Z" fill="none" stroke="rgba(255,255,255,.10)" stroke-width=".5"/><path d="M19.6 8.6 H140.4 L151.4 19.6 V220.4 L140.4 231.4 H19.6 L8.6 220.4 V19.6 Z" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width=".45"/><rect x="13" y="22" width="134" height="96" rx="3" fill="url(#art-one)"/><g opacity=".20" stroke="#c9a6ff" stroke-width=".35"><path d="M88 70 L158 70 M87.92 71.14 L157.21 81.1 M87.68 72.25 L154.84 91.98 M87.28 73.32 L150.95 102.4 M86.73 74.33 L145.62 112.17 M86.05 75.24 L138.95 121.08 M85.24 76.05 L131.08 128.95 M84.33 76.73 L122.17 135.62 M83.32 77.28 L112.4 140.95 M82.25 77.68 L101.98 144.84 M81.14 77.92 L91.1 147.21 M80 78 L80 148 M78.86 77.92 L68.9 147.21 M77.75 77.68 L58.02 144.84 M76.68 77.28 L47.6 140.95 M75.67 76.73 L37.83 135.62 M74.76 76.05 L28.92 128.95 M73.95 75.24 L21.05 121.08 M73.27 74.33 L14.38 112.17 M72.72 73.32 L9.05 102.4 M72.32 72.25 L5.16 91.98 M72.08 71.14 L2.79 81.1 M72 70 L2 70 M72.08 68.86 L2.79 58.9 M72.32 67.75 L5.16 48.02 M72.72 66.68 L9.05 37.6 M73.27 65.67 L14.38 27.83 M73.95 64.76 L21.05 18.92 M74.76 63.95 L28.92 11.05 M75.67 63.27 L37.83 4.38 M76.68 62.72 L47.6 -0.95 M77.75 62.32 L58.02 -4.84 M78.86 62.08 L68.9 -7.21 M80 62 L80 -8 M81.14 62.08 L91.1 -7.21 M82.25 62.32 L101.98 -4.84 M83.32 62.72 L112.4 -0.95 M84.33 63.27 L122.17 4.38 M85.24 63.95 L131.08 11.05 M86.05 64.76 L138.95 18.92 M86.73 65.67 L145.62 27.83 M87.28 66.68 L150.95 37.6 M87.68 67.75 L154.84 48.02 M87.92 68.86 L157.21 58.9"/></g><path d="M115.6,70 L112.76,73.98 L114.57,78.52 L110.86,81.7 L111.52,86.54 L107.16,88.75 L106.65,93.61 L101.88,94.7 L100.22,99.3 L95.34,99.22 L92.62,103.29 L87.9,102.04 L84.29,105.34 L80,103 L75.71,105.34 L72.1,102.04 L67.38,103.29 L64.66,99.22 L59.78,99.3 L58.12,94.7 L53.35,93.61 L52.84,88.75 L48.48,86.54 L49.14,81.7 L45.43,78.52 L47.24,73.98 L44.4,70 L47.24,66.02 L45.43,61.48 L49.14,58.3 L48.48,53.46 L52.84,51.25 L53.35,46.39 L58.12,45.3 L59.78,40.7 L64.66,40.78 L67.38,36.71 L72.1,37.96 L75.71,34.66 L80,37 L84.29,34.66 L87.9,37.96 L92.62,36.71 L95.34,40.78 L100.22,40.7 L101.88,45.3 L106.65,46.39 L107.16,51.25 L111.52,53.46 L110.86,58.3 L114.57,61.48 L112.76,66.02 Z" fill="url(#seal-one)" opacity=".92"/><path d="M115.6,70 L112.76,73.98 L114.57,78.52 L110.86,81.7 L111.52,86.54 L107.16,88.75 L106.65,93.61 L101.88,94.7 L100.22,99.3 L95.34,99.22 L92.62,103.29 L87.9,102.04 L84.29,105.34 L80,103 L75.71,105.34 L72.1,102.04 L67.38,103.29 L64.66,99.22 L59.78,99.3 L58.12,94.7 L53.35,93.61 L52.84,88.75 L48.48,86.54 L49.14,81.7 L45.43,78.52 L47.24,73.98 L44.4,70 L47.24,66.02 L45.43,61.48 L49.14,58.3 L48.48,53.46 L52.84,51.25 L53.35,46.39 L58.12,45.3 L59.78,40.7 L64.66,40.78 L67.38,36.71 L72.1,37.96 L75.71,34.66 L80,37 L84.29,34.66 L87.9,37.96 L92.62,36.71 L95.34,40.78 L100.22,40.7 L101.88,45.3 L106.65,46.39 L107.16,51.25 L111.52,53.46 L110.86,58.3 L114.57,61.48 L112.76,66.02 Z" fill="none" stroke="rgba(0,0,0,.45)" stroke-width=".5"/><circle cx="80" cy="70" r="26" fill="none" stroke="rgba(255,255,255,.32)" stroke-width=".7"/><circle cx="80" cy="70" r="22.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width=".4"/><path d="M78.47 63.17 L80 45.5 L81.53 63.17 Z M83.75 64.09 L97.32 52.68 L85.91 66.25 Z M86.83 68.47 L104.5 70 L86.83 71.53 Z M85.91 73.75 L97.32 87.32 L83.75 75.91 Z M81.53 76.83 L80 94.5 L78.47 76.83 Z M76.25 75.91 L62.68 87.32 L74.09 73.75 Z M73.17 71.53 L55.5 70 L73.17 68.47 Z M74.09 66.25 L62.68 52.68 L76.25 64.09 Z" fill="#c9a6ff" opacity=".55"/><path d="M77.96 66.56 L80 55 L82.04 66.56 Z M83.44 67.96 L95 70 L83.44 72.04 Z M82.04 73.44 L80 85 L77.96 73.44 Z M76.56 72.04 L65 70 L76.56 67.96 Z" fill="#fff" opacity=".28"/><circle cx="80" cy="70" r="6.2" fill="url(#gem-one)"/><circle cx="80" cy="70" r="6.2" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".5"/><rect x="13" y="22" width="134" height="96" rx="3" fill="url(#vig-one)"/><rect x="13" y="22" width="134" height="96" rx="3" fill="#000" filter="url(#grain-one)" opacity=".16"/><rect x="13" y="22" width="134" height="96" rx="3" fill="none" stroke="rgba(0,0,0,.75)" stroke-width="1.1"/><rect x="14.2" y="23.2" width="131.6" height="93.6" rx="2.2" fill="none" stroke="rgba(255,255,255,.18)" stroke-width=".5"/><path d="M17.5 35.5 L17.5 26.5 L26.5 26.5 M20.1 32.5 L20.1 29.1 L23.5 29.1" fill="none" stroke="rgba(255,255,255,.34)" stroke-width=".7"/><path d="M17.5 104.5 L17.5 113.5 L26.5 113.5 M20.1 107.5 L20.1 110.9 L23.5 110.9" fill="none" stroke="rgba(255,255,255,.34)" stroke-width=".7"/><path d="M142.5 35.5 L142.5 26.5 L133.5 26.5 M139.9 32.5 L139.9 29.1 L136.5 29.1" fill="none" stroke="rgba(255,255,255,.34)" stroke-width=".7"/><path d="M142.5 104.5 L142.5 113.5 L133.5 113.5 M139.9 107.5 L139.9 110.9 L136.5 110.9" fill="none" stroke="rgba(255,255,255,.34)" stroke-width=".7"/><rect x="13" y="122" width="134" height="18" rx="2" fill="url(#name-one)"/><rect x="13" y="122" width="134" height="18" rx="2" fill="none" stroke="rgba(0,0,0,.6)" stroke-width=".7"/><rect x="14" y="123" width="132" height="1" fill="rgba(255,255,255,.18)"/><text x="80" y="135.2" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="10.2" letter-spacing=".35" fill="#f3ecff">Baluarte Inamovible</text><text x="80" y="148.6" text-anchor="middle" font-family="Georgia,serif" font-size="6" font-style="italic" letter-spacing=".5" fill="rgba(240,230,255,.72)">Sellador · Grado 1 · L1</text><rect x="15" y="153" width="130" height="48" rx="2" fill="rgba(0,0,0,.34)"/><rect x="15" y="153" width="130" height="48" rx="2" fill="none" stroke="rgba(255,255,255,.10)" stroke-width=".5"/><circle cx="20.5" cy="160.4" r="1.7" fill="#5ce08a" opacity=".95"/><text x="25.5" y="162.5" font-family="Georgia,serif" font-size="6.05" fill="rgba(235,228,255,.90)">Guardaespaldas del grimorio: redirige</text><text x="25.5" y="170.7" font-family="Georgia,serif" font-size="6.05" fill="rgba(235,228,255,.90)">hasta 3 de daño del grimorio a sí mismo</text><circle cx="20.5" cy="180" r="1.7" fill="#5ce08a" opacity=".95"/><text x="25.5" y="182.1" font-family="Georgia,serif" font-size="6.05" fill="rgba(235,228,255,.90)">Al final del turno: recupera 1 HP</text><path d="M49.18,213.3 L40,218.6 L30.82,213.3 L30.82,202.7 L40,197.4 L49.18,202.7 Z" fill="url(#plate-one)" stroke="#c9a6ff" stroke-width=".9"/><path d="M47.79,212.5 L40,217 L32.21,212.5 L32.21,203.5 L40,199 L47.79,203.5 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".4"/><text x="40" y="210.6" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#c9a6ff">0</text><text x="40" y="223.2" text-anchor="middle" font-family="Georgia,serif" font-size="4.4" letter-spacing=".6" fill="rgba(240,232,255,.45)">DAÑO</text><path d="M89.18,213.3 L80,218.6 L70.82,213.3 L70.82,202.7 L80,197.4 L89.18,202.7 Z" fill="url(#plate-one)" stroke="#8ed0ff" stroke-width=".9"/><path d="M87.79,212.5 L80,217 L72.21,212.5 L72.21,203.5 L80,199 L87.79,203.5 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".4"/><text x="80" y="210.6" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#8ed0ff">2</text><text x="80" y="223.2" text-anchor="middle" font-family="Georgia,serif" font-size="4.4" letter-spacing=".6" fill="rgba(240,232,255,.45)">VÍNC</text><path d="M129.18,213.3 L120,218.6 L110.82,213.3 L110.82,202.7 L120,197.4 L129.18,202.7 Z" fill="url(#plate-one)" stroke="#ff9aa2" stroke-width=".9"/><path d="M127.79,212.5 L120,217 L112.21,212.5 L112.21,203.5 L120,199 L127.79,203.5 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".4"/><text x="120" y="210.6" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#ff9aa2">5</text><text x="120" y="223.2" text-anchor="middle" font-family="Georgia,serif" font-size="4.4" letter-spacing=".6" fill="rgba(240,232,255,.45)">VIDA</text></svg>
+      </div><div class="cap">1× — mano real</div>
+    </div>
+
+    <div class="item">
+      <div class="phone">
+        <svg width="160" height="240" viewBox="0 0 160 240">
+  <defs>
+    <linearGradient id="steel-ph" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8e5cff" stop-opacity=".95"/>
+      <stop offset=".06" stop-color="#c9a6ff" stop-opacity=".75"/>
+      <stop offset=".30" stop-color="#3b1d6b"/>
+      <stop offset=".55" stop-color="#3b1d6b"/>
+      <stop offset=".94" stop-color="#c9a6ff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#3b1d6b"/>
+    </linearGradient>
+    <linearGradient id="plate-ph" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#221a30"/>
+      <stop offset=".5" stop-color="#120c1c"/>
+      <stop offset="1" stop-color="#0a0710"/>
+    </linearGradient>
+    <linearGradient id="name-ph" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b1d6b" stop-opacity=".55"/>
+      <stop offset=".18" stop-color="#150c22"/>
+      <stop offset=".82" stop-color="#150c22"/>
+      <stop offset="1" stop-color="#3b1d6b" stop-opacity=".55"/>
+    </linearGradient>
+    <radialGradient id="art-ph" cx=".5" cy=".42" r=".75">
+      <stop offset="0" stop-color="#3b1d6b"/>
+      <stop offset=".55" stop-color="#150c22"/>
+      <stop offset="1" stop-color="#05030a"/>
+    </radialGradient>
+    <radialGradient id="seal-ph" cx=".42" cy=".34" r=".8">
+      <stop offset="0" stop-color="#8e5cff" stop-opacity=".85"/>
+      <stop offset=".65" stop-color="#3b1d6b" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#150c22"/>
+    </radialGradient>
+    <radialGradient id="gem-ph" cx=".35" cy=".3" r=".75">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".35" stop-color="#c9a6ff"/>
+      <stop offset="1" stop-color="#8e5cff"/>
+    </radialGradient>
+    <radialGradient id="vig-ph" cx=".5" cy=".5" r=".72">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".72"/>
+    </radialGradient>
+    <filter id="drop-ph" x="-25%" y="-15%" width="150%" height="135%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".75"/>
+    </filter>
+    <filter id="grain-ph" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="glow-ph" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs><g filter="url(#drop-ph)"><path d="M14 1 H146 L159 14 V226 L146 239 H14 L1 226 V14 Z" fill="url(#steel-ph)"/></g><path d="M14 1 H146 L159 14 V226 L146 239 H14 L1 226 V14 Z" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".6"/><path d="M16.2 3.2 H143.8 L156.8 16.2 V223.8 L143.8 236.8 H16.2 L3.2 223.8 V16.2 Z" fill="none" stroke="rgba(0,0,0,.55)" stroke-width=".8"/><path d="M15 6 H145 L154 15 V225 L145 234 H15 L6 225 V15 Z" fill="url(#plate-ph)"/><path d="M15 6 H145 L154 15 V225 L145 234 H15 L6 225 V15 Z" fill="none" stroke="rgba(0,0,0,.7)" stroke-width=".9"/><path d="M16.4 7.4 H143.6 L152.6 16.4 V223.6 L143.6 232.6 H16.4 L7.4 223.6 V16.4 Z" fill="none" stroke="rgba(255,255,255,.10)" stroke-width=".5"/><path d="M19.6 8.6 H140.4 L151.4 19.6 V220.4 L140.4 231.4 H19.6 L8.6 220.4 V19.6 Z" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width=".45"/><rect x="13" y="22" width="134" height="96" rx="3" fill="url(#art-ph)"/><g opacity=".20" stroke="#c9a6ff" stroke-width=".35"><path d="M88 70 L158 70 M87.92 71.14 L157.21 81.1 M87.68 72.25 L154.84 91.98 M87.28 73.32 L150.95 102.4 M86.73 74.33 L145.62 112.17 M86.05 75.24 L138.95 121.08 M85.24 76.05 L131.08 128.95 M84.33 76.73 L122.17 135.62 M83.32 77.28 L112.4 140.95 M82.25 77.68 L101.98 144.84 M81.14 77.92 L91.1 147.21 M80 78 L80 148 M78.86 77.92 L68.9 147.21 M77.75 77.68 L58.02 144.84 M76.68 77.28 L47.6 140.95 M75.67 76.73 L37.83 135.62 M74.76 76.05 L28.92 128.95 M73.95 75.24 L21.05 121.08 M73.27 74.33 L14.38 112.17 M72.72 73.32 L9.05 102.4 M72.32 72.25 L5.16 91.98 M72.08 71.14 L2.79 81.1 M72 70 L2 70 M72.08 68.86 L2.79 58.9 M72.32 67.75 L5.16 48.02 M72.72 66.68 L9.05 37.6 M73.27 65.67 L14.38 27.83 M73.95 64.76 L21.05 18.92 M74.76 63.95 L28.92 11.05 M75.67 63.27 L37.83 4.38 M76.68 62.72 L47.6 -0.95 M77.75 62.32 L58.02 -4.84 M78.86 62.08 L68.9 -7.21 M80 62 L80 -8 M81.14 62.08 L91.1 -7.21 M82.25 62.32 L101.98 -4.84 M83.32 62.72 L112.4 -0.95 M84.33 63.27 L122.17 4.38 M85.24 63.95 L131.08 11.05 M86.05 64.76 L138.95 18.92 M86.73 65.67 L145.62 27.83 M87.28 66.68 L150.95 37.6 M87.68 67.75 L154.84 48.02 M87.92 68.86 L157.21 58.9"/></g><path d="M115.6,70 L112.76,73.98 L114.57,78.52 L110.86,81.7 L111.52,86.54 L107.16,88.75 L106.65,93.61 L101.88,94.7 L100.22,99.3 L95.34,99.22 L92.62,103.29 L87.9,102.04 L84.29,105.34 L80,103 L75.71,105.34 L72.1,102.04 L67.38,103.29 L64.66,99.22 L59.78,99.3 L58.12,94.7 L53.35,93.61 L52.84,88.75 L48.48,86.54 L49.14,81.7 L45.43,78.52 L47.24,73.98 L44.4,70 L47.24,66.02 L45.43,61.48 L49.14,58.3 L48.48,53.46 L52.84,51.25 L53.35,46.39 L58.12,45.3 L59.78,40.7 L64.66,40.78 L67.38,36.71 L72.1,37.96 L75.71,34.66 L80,37 L84.29,34.66 L87.9,37.96 L92.62,36.71 L95.34,40.78 L100.22,40.7 L101.88,45.3 L106.65,46.39 L107.16,51.25 L111.52,53.46 L110.86,58.3 L114.57,61.48 L112.76,66.02 Z" fill="url(#seal-ph)" opacity=".92"/><path d="M115.6,70 L112.76,73.98 L114.57,78.52 L110.86,81.7 L111.52,86.54 L107.16,88.75 L106.65,93.61 L101.88,94.7 L100.22,99.3 L95.34,99.22 L92.62,103.29 L87.9,102.04 L84.29,105.34 L80,103 L75.71,105.34 L72.1,102.04 L67.38,103.29 L64.66,99.22 L59.78,99.3 L58.12,94.7 L53.35,93.61 L52.84,88.75 L48.48,86.54 L49.14,81.7 L45.43,78.52 L47.24,73.98 L44.4,70 L47.24,66.02 L45.43,61.48 L49.14,58.3 L48.48,53.46 L52.84,51.25 L53.35,46.39 L58.12,45.3 L59.78,40.7 L64.66,40.78 L67.38,36.71 L72.1,37.96 L75.71,34.66 L80,37 L84.29,34.66 L87.9,37.96 L92.62,36.71 L95.34,40.78 L100.22,40.7 L101.88,45.3 L106.65,46.39 L107.16,51.25 L111.52,53.46 L110.86,58.3 L114.57,61.48 L112.76,66.02 Z" fill="none" stroke="rgba(0,0,0,.45)" stroke-width=".5"/><circle cx="80" cy="70" r="26" fill="none" stroke="rgba(255,255,255,.32)" stroke-width=".7"/><circle cx="80" cy="70" r="22.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width=".4"/><path d="M78.47 63.17 L80 45.5 L81.53 63.17 Z M83.75 64.09 L97.32 52.68 L85.91 66.25 Z M86.83 68.47 L104.5 70 L86.83 71.53 Z M85.91 73.75 L97.32 87.32 L83.75 75.91 Z M81.53 76.83 L80 94.5 L78.47 76.83 Z M76.25 75.91 L62.68 87.32 L74.09 73.75 Z M73.17 71.53 L55.5 70 L73.17 68.47 Z M74.09 66.25 L62.68 52.68 L76.25 64.09 Z" fill="#c9a6ff" opacity=".55"/><path d="M77.96 66.56 L80 55 L82.04 66.56 Z M83.44 67.96 L95 70 L83.44 72.04 Z M82.04 73.44 L80 85 L77.96 73.44 Z M76.56 72.04 L65 70 L76.56 67.96 Z" fill="#fff" opacity=".28"/><circle cx="80" cy="70" r="6.2" fill="url(#gem-ph)"/><circle cx="80" cy="70" r="6.2" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".5"/><rect x="13" y="22" width="134" height="96" rx="3" fill="url(#vig-ph)"/><rect x="13" y="22" width="134" height="96" rx="3" fill="#000" filter="url(#grain-ph)" opacity=".16"/><rect x="13" y="22" width="134" height="96" rx="3" fill="none" stroke="rgba(0,0,0,.75)" stroke-width="1.1"/><rect x="14.2" y="23.2" width="131.6" height="93.6" rx="2.2" fill="none" stroke="rgba(255,255,255,.18)" stroke-width=".5"/><path d="M17.5 35.5 L17.5 26.5 L26.5 26.5 M20.1 32.5 L20.1 29.1 L23.5 29.1" fill="none" stroke="rgba(255,255,255,.34)" stroke-width=".7"/><path d="M17.5 104.5 L17.5 113.5 L26.5 113.5 M20.1 107.5 L20.1 110.9 L23.5 110.9" fill="none" stroke="rgba(255,255,255,.34)" stroke-width=".7"/><path d="M142.5 35.5 L142.5 26.5 L133.5 26.5 M139.9 32.5 L139.9 29.1 L136.5 29.1" fill="none" stroke="rgba(255,255,255,.34)" stroke-width=".7"/><path d="M142.5 104.5 L142.5 113.5 L133.5 113.5 M139.9 107.5 L139.9 110.9 L136.5 110.9" fill="none" stroke="rgba(255,255,255,.34)" stroke-width=".7"/><rect x="13" y="122" width="134" height="18" rx="2" fill="url(#name-ph)"/><rect x="13" y="122" width="134" height="18" rx="2" fill="none" stroke="rgba(0,0,0,.6)" stroke-width=".7"/><rect x="14" y="123" width="132" height="1" fill="rgba(255,255,255,.18)"/><text x="80" y="135.2" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="10.2" letter-spacing=".35" fill="#f3ecff">Baluarte Inamovible</text><text x="80" y="148.6" text-anchor="middle" font-family="Georgia,serif" font-size="6" font-style="italic" letter-spacing=".5" fill="rgba(240,230,255,.72)">Sellador · Grado 1 · L1</text><rect x="15" y="153" width="130" height="48" rx="2" fill="rgba(0,0,0,.34)"/><rect x="15" y="153" width="130" height="48" rx="2" fill="none" stroke="rgba(255,255,255,.10)" stroke-width=".5"/><circle cx="20.5" cy="160.4" r="1.7" fill="#5ce08a" opacity=".95"/><text x="25.5" y="162.5" font-family="Georgia,serif" font-size="6.05" fill="rgba(235,228,255,.90)">Guardaespaldas del grimorio: redirige</text><text x="25.5" y="170.7" font-family="Georgia,serif" font-size="6.05" fill="rgba(235,228,255,.90)">hasta 3 de daño del grimorio a sí mismo</text><circle cx="20.5" cy="180" r="1.7" fill="#5ce08a" opacity=".95"/><text x="25.5" y="182.1" font-family="Georgia,serif" font-size="6.05" fill="rgba(235,228,255,.90)">Al final del turno: recupera 1 HP</text><path d="M49.18,213.3 L40,218.6 L30.82,213.3 L30.82,202.7 L40,197.4 L49.18,202.7 Z" fill="url(#plate-ph)" stroke="#c9a6ff" stroke-width=".9"/><path d="M47.79,212.5 L40,217 L32.21,212.5 L32.21,203.5 L40,199 L47.79,203.5 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".4"/><text x="40" y="210.6" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#c9a6ff">0</text><text x="40" y="223.2" text-anchor="middle" font-family="Georgia,serif" font-size="4.4" letter-spacing=".6" fill="rgba(240,232,255,.45)">DAÑO</text><path d="M89.18,213.3 L80,218.6 L70.82,213.3 L70.82,202.7 L80,197.4 L89.18,202.7 Z" fill="url(#plate-ph)" stroke="#8ed0ff" stroke-width=".9"/><path d="M87.79,212.5 L80,217 L72.21,212.5 L72.21,203.5 L80,199 L87.79,203.5 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".4"/><text x="80" y="210.6" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#8ed0ff">2</text><text x="80" y="223.2" text-anchor="middle" font-family="Georgia,serif" font-size="4.4" letter-spacing=".6" fill="rgba(240,232,255,.45)">VÍNC</text><path d="M129.18,213.3 L120,218.6 L110.82,213.3 L110.82,202.7 L120,197.4 L129.18,202.7 Z" fill="url(#plate-ph)" stroke="#ff9aa2" stroke-width=".9"/><path d="M127.79,212.5 L120,217 L112.21,212.5 L112.21,203.5 L120,199 L127.79,203.5 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".4"/><text x="120" y="210.6" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#ff9aa2">5</text><text x="120" y="223.2" text-anchor="middle" font-family="Georgia,serif" font-size="4.4" letter-spacing=".6" fill="rgba(240,232,255,.45)">VIDA</text></svg>
+      </div><div class="cap">Ancho de celular</div>
+    </div>
+
+    <div class="item">
+      <div class="table" style="padding:16px">
+        <svg width="96" height="144" viewBox="0 0 160 240">
+  <defs>
+    <linearGradient id="steel-sm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8e5cff" stop-opacity=".95"/>
+      <stop offset=".06" stop-color="#c9a6ff" stop-opacity=".75"/>
+      <stop offset=".30" stop-color="#3b1d6b"/>
+      <stop offset=".55" stop-color="#3b1d6b"/>
+      <stop offset=".94" stop-color="#c9a6ff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#3b1d6b"/>
+    </linearGradient>
+    <linearGradient id="plate-sm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#221a30"/>
+      <stop offset=".5" stop-color="#120c1c"/>
+      <stop offset="1" stop-color="#0a0710"/>
+    </linearGradient>
+    <linearGradient id="name-sm" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b1d6b" stop-opacity=".55"/>
+      <stop offset=".18" stop-color="#150c22"/>
+      <stop offset=".82" stop-color="#150c22"/>
+      <stop offset="1" stop-color="#3b1d6b" stop-opacity=".55"/>
+    </linearGradient>
+    <radialGradient id="art-sm" cx=".5" cy=".42" r=".75">
+      <stop offset="0" stop-color="#3b1d6b"/>
+      <stop offset=".55" stop-color="#150c22"/>
+      <stop offset="1" stop-color="#05030a"/>
+    </radialGradient>
+    <radialGradient id="seal-sm" cx=".42" cy=".34" r=".8">
+      <stop offset="0" stop-color="#8e5cff" stop-opacity=".85"/>
+      <stop offset=".65" stop-color="#3b1d6b" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#150c22"/>
+    </radialGradient>
+    <radialGradient id="gem-sm" cx=".35" cy=".3" r=".75">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".35" stop-color="#c9a6ff"/>
+      <stop offset="1" stop-color="#8e5cff"/>
+    </radialGradient>
+    <radialGradient id="vig-sm" cx=".5" cy=".5" r=".72">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".72"/>
+    </radialGradient>
+    <filter id="drop-sm" x="-25%" y="-15%" width="150%" height="135%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".75"/>
+    </filter>
+    <filter id="grain-sm" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="glow-sm" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs><g filter="url(#drop-sm)"><path d="M14 1 H146 L159 14 V226 L146 239 H14 L1 226 V14 Z" fill="url(#steel-sm)"/></g><path d="M14 1 H146 L159 14 V226 L146 239 H14 L1 226 V14 Z" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".6"/><path d="M16.2 3.2 H143.8 L156.8 16.2 V223.8 L143.8 236.8 H16.2 L3.2 223.8 V16.2 Z" fill="none" stroke="rgba(0,0,0,.55)" stroke-width=".8"/><path d="M15 6 H145 L154 15 V225 L145 234 H15 L6 225 V15 Z" fill="url(#plate-sm)"/><path d="M15 6 H145 L154 15 V225 L145 234 H15 L6 225 V15 Z" fill="none" stroke="rgba(0,0,0,.7)" stroke-width=".9"/><path d="M16.4 7.4 H143.6 L152.6 16.4 V223.6 L143.6 232.6 H16.4 L7.4 223.6 V16.4 Z" fill="none" stroke="rgba(255,255,255,.10)" stroke-width=".5"/><path d="M19.6 8.6 H140.4 L151.4 19.6 V220.4 L140.4 231.4 H19.6 L8.6 220.4 V19.6 Z" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width=".45"/><rect x="13" y="22" width="134" height="128" rx="3" fill="url(#art-sm)"/><g opacity=".20" stroke="#c9a6ff" stroke-width=".35"><path d="M88 86 L158 86 M87.92 87.14 L157.21 97.1 M87.68 88.25 L154.84 107.98 M87.28 89.32 L150.95 118.4 M86.73 90.33 L145.62 128.17 M86.05 91.24 L138.95 137.08 M85.24 92.05 L131.08 144.95 M84.33 92.73 L122.17 151.62 M83.32 93.28 L112.4 156.95 M82.25 93.68 L101.98 160.84 M81.14 93.92 L91.1 163.21 M80 94 L80 164 M78.86 93.92 L68.9 163.21 M77.75 93.68 L58.02 160.84 M76.68 93.28 L47.6 156.95 M75.67 92.73 L37.83 151.62 M74.76 92.05 L28.92 144.95 M73.95 91.24 L21.05 137.08 M73.27 90.33 L14.38 128.17 M72.72 89.32 L9.05 118.4 M72.32 88.25 L5.16 107.98 M72.08 87.14 L2.79 97.1 M72 86 L2 86 M72.08 84.86 L2.79 74.9 M72.32 83.75 L5.16 64.02 M72.72 82.68 L9.05 53.6 M73.27 81.67 L14.38 43.83 M73.95 80.76 L21.05 34.92 M74.76 79.95 L28.92 27.05 M75.67 79.27 L37.83 20.38 M76.68 78.72 L47.6 15.05 M77.75 78.32 L58.02 11.16 M78.86 78.08 L68.9 8.79 M80 78 L80 8 M81.14 78.08 L91.1 8.79 M82.25 78.32 L101.98 11.16 M83.32 78.72 L112.4 15.05 M84.33 79.27 L122.17 20.38 M85.24 79.95 L131.08 27.05 M86.05 80.76 L138.95 34.92 M86.73 81.67 L145.62 43.83 M87.28 82.68 L150.95 53.6 M87.68 83.75 L154.84 64.02 M87.92 84.86 L157.21 74.9"/></g><path d="M122.6,86 L119.71,90.82 L121.36,96.19 L117.4,100.18 L117.72,105.8 L112.92,108.72 L111.89,114.25 L106.52,115.94 L104.2,121.06 L98.59,121.42 L95.11,125.83 L89.57,124.84 L85.13,128.29 L80,126 L74.87,128.29 L70.43,124.84 L64.89,125.83 L61.41,121.42 L55.8,121.06 L53.48,115.94 L48.11,114.25 L47.08,108.72 L42.28,105.8 L42.6,100.18 L38.64,96.19 L40.29,90.82 L37.4,86 L40.29,81.18 L38.64,75.81 L42.6,71.82 L42.28,66.2 L47.08,63.28 L48.11,57.75 L53.48,56.06 L55.8,50.94 L61.41,50.58 L64.89,46.17 L70.43,47.16 L74.87,43.71 L80,46 L85.13,43.71 L89.57,47.16 L95.11,46.17 L98.59,50.58 L104.2,50.94 L106.52,56.06 L111.89,57.75 L112.92,63.28 L117.72,66.2 L117.4,71.82 L121.36,75.81 L119.71,81.18 Z" fill="url(#seal-sm)" opacity=".92"/><path d="M122.6,86 L119.71,90.82 L121.36,96.19 L117.4,100.18 L117.72,105.8 L112.92,108.72 L111.89,114.25 L106.52,115.94 L104.2,121.06 L98.59,121.42 L95.11,125.83 L89.57,124.84 L85.13,128.29 L80,126 L74.87,128.29 L70.43,124.84 L64.89,125.83 L61.41,121.42 L55.8,121.06 L53.48,115.94 L48.11,114.25 L47.08,108.72 L42.28,105.8 L42.6,100.18 L38.64,96.19 L40.29,90.82 L37.4,86 L40.29,81.18 L38.64,75.81 L42.6,71.82 L42.28,66.2 L47.08,63.28 L48.11,57.75 L53.48,56.06 L55.8,50.94 L61.41,50.58 L64.89,46.17 L70.43,47.16 L74.87,43.71 L80,46 L85.13,43.71 L89.57,47.16 L95.11,46.17 L98.59,50.58 L104.2,50.94 L106.52,56.06 L111.89,57.75 L112.92,63.28 L117.72,66.2 L117.4,71.82 L121.36,75.81 L119.71,81.18 Z" fill="none" stroke="rgba(0,0,0,.45)" stroke-width=".5"/><circle cx="80" cy="86" r="31.52" fill="none" stroke="rgba(255,255,255,.32)" stroke-width=".7"/><circle cx="80" cy="86" r="27.27" fill="none" stroke="rgba(255,255,255,.14)" stroke-width=".4"/><path d="M78.15 77.72 L80 56.3 L81.85 77.72 Z M84.55 78.84 L101 65 L87.16 81.45 Z M88.28 84.15 L109.7 86 L88.28 87.85 Z M87.16 90.55 L101 107 L84.55 93.16 Z M81.85 94.28 L80 115.7 L78.15 94.28 Z M75.45 93.16 L59 107 L72.84 90.55 Z M71.72 87.85 L50.3 86 L71.72 84.15 Z M72.84 81.45 L59 65 L75.45 78.84 Z" fill="#c9a6ff" opacity=".55"/><path d="M77.53 81.83 L80 67.82 L82.47 81.83 Z M84.17 83.53 L98.18 86 L84.17 88.47 Z M82.47 90.17 L80 104.18 L77.53 90.17 Z M75.83 88.47 L61.82 86 L75.83 83.53 Z" fill="#fff" opacity=".28"/><circle cx="80" cy="86" r="7.52" fill="url(#gem-sm)"/><circle cx="80" cy="86" r="7.52" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".5"/><rect x="13" y="22" width="134" height="128" rx="3" fill="url(#vig-sm)"/><rect x="13" y="22" width="134" height="128" rx="3" fill="#000" filter="url(#grain-sm)" opacity=".16"/><rect x="13" y="22" width="134" height="128" rx="3" fill="none" stroke="rgba(0,0,0,.75)" stroke-width="1.1"/><rect x="14.2" y="23.2" width="131.6" height="125.6" rx="2.2" fill="none" stroke="rgba(255,255,255,.18)" stroke-width=".5"/><path d="M17.5 35.5 L17.5 26.5 L26.5 26.5 M20.1 32.5 L20.1 29.1 L23.5 29.1" fill="none" stroke="rgba(255,255,255,.34)" stroke-width=".7"/><path d="M17.5 136.5 L17.5 145.5 L26.5 145.5 M20.1 139.5 L20.1 142.9 L23.5 142.9" fill="none" stroke="rgba(255,255,255,.34)" stroke-width=".7"/><path d="M142.5 35.5 L142.5 26.5 L133.5 26.5 M139.9 32.5 L139.9 29.1 L136.5 29.1" fill="none" stroke="rgba(255,255,255,.34)" stroke-width=".7"/><path d="M142.5 136.5 L142.5 145.5 L133.5 145.5 M139.9 139.5 L139.9 142.9 L136.5 142.9" fill="none" stroke="rgba(255,255,255,.34)" stroke-width=".7"/><rect x="13" y="152" width="134" height="18" rx="2" fill="url(#name-sm)"/><rect x="13" y="152" width="134" height="18" rx="2" fill="none" stroke="rgba(0,0,0,.6)" stroke-width=".7"/><rect x="14" y="153" width="132" height="1" fill="rgba(255,255,255,.18)"/><text x="80" y="165.2" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="11.4" letter-spacing=".35" fill="#f3ecff">Baluarte Inamovible</text><path d="M58 182 H67 M93 182 H102 M80 171.86 L90.14 182 L80 192.14 L69.86 182 Z" fill="none" stroke="rgba(255,255,255,.30)" stroke-width=".8"/><path d="M49.18,200.3 L40,205.6 L30.82,200.3 L30.82,189.7 L40,184.4 L49.18,189.7 Z" fill="url(#plate-sm)" stroke="#c9a6ff" stroke-width=".9"/><path d="M47.79,199.5 L40,204 L32.21,199.5 L32.21,190.5 L40,186 L47.79,190.5 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".4"/><text x="40" y="197.6" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#c9a6ff">0</text><path d="M89.18,200.3 L80,205.6 L70.82,200.3 L70.82,189.7 L80,184.4 L89.18,189.7 Z" fill="url(#plate-sm)" stroke="#8ed0ff" stroke-width=".9"/><path d="M87.79,199.5 L80,204 L72.21,199.5 L72.21,190.5 L80,186 L87.79,190.5 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".4"/><text x="80" y="197.6" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#8ed0ff">2</text><path d="M129.18,200.3 L120,205.6 L110.82,200.3 L110.82,189.7 L120,184.4 L129.18,189.7 Z" fill="url(#plate-sm)" stroke="#ff9aa2" stroke-width=".9"/><path d="M127.79,199.5 L120,204 L112.21,199.5 L112.21,190.5 L120,186 L127.79,190.5 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".4"/><text x="120" y="197.6" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#ff9aa2">5</text></svg>
+        <div style="height:8px"></div>
+        <svg width="52" height="78" viewBox="0 0 160 240">
+  <defs>
+    <linearGradient id="steel-tn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8e5cff" stop-opacity=".95"/>
+      <stop offset=".06" stop-color="#c9a6ff" stop-opacity=".75"/>
+      <stop offset=".30" stop-color="#3b1d6b"/>
+      <stop offset=".55" stop-color="#3b1d6b"/>
+      <stop offset=".94" stop-color="#c9a6ff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#3b1d6b"/>
+    </linearGradient>
+    <linearGradient id="plate-tn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#221a30"/>
+      <stop offset=".5" stop-color="#120c1c"/>
+      <stop offset="1" stop-color="#0a0710"/>
+    </linearGradient>
+    <linearGradient id="name-tn" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b1d6b" stop-opacity=".55"/>
+      <stop offset=".18" stop-color="#150c22"/>
+      <stop offset=".82" stop-color="#150c22"/>
+      <stop offset="1" stop-color="#3b1d6b" stop-opacity=".55"/>
+    </linearGradient>
+    <radialGradient id="art-tn" cx=".5" cy=".42" r=".75">
+      <stop offset="0" stop-color="#3b1d6b"/>
+      <stop offset=".55" stop-color="#150c22"/>
+      <stop offset="1" stop-color="#05030a"/>
+    </radialGradient>
+    <radialGradient id="seal-tn" cx=".42" cy=".34" r=".8">
+      <stop offset="0" stop-color="#8e5cff" stop-opacity=".85"/>
+      <stop offset=".65" stop-color="#3b1d6b" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#150c22"/>
+    </radialGradient>
+    <radialGradient id="gem-tn" cx=".35" cy=".3" r=".75">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".35" stop-color="#c9a6ff"/>
+      <stop offset="1" stop-color="#8e5cff"/>
+    </radialGradient>
+    <radialGradient id="vig-tn" cx=".5" cy=".5" r=".72">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".72"/>
+    </radialGradient>
+    <filter id="drop-tn" x="-25%" y="-15%" width="150%" height="135%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".75"/>
+    </filter>
+    <filter id="grain-tn" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="glow-tn" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs><g filter="url(#drop-tn)"><path d="M14 1 H146 L159 14 V226 L146 239 H14 L1 226 V14 Z" fill="url(#steel-tn)"/></g><path d="M14 1 H146 L159 14 V226 L146 239 H14 L1 226 V14 Z" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".6"/><path d="M16.2 3.2 H143.8 L156.8 16.2 V223.8 L143.8 236.8 H16.2 L3.2 223.8 V16.2 Z" fill="none" stroke="rgba(0,0,0,.55)" stroke-width=".8"/><path d="M15 6 H145 L154 15 V225 L145 234 H15 L6 225 V15 Z" fill="url(#plate-tn)"/><path d="M15 6 H145 L154 15 V225 L145 234 H15 L6 225 V15 Z" fill="none" stroke="rgba(0,0,0,.7)" stroke-width=".9"/><path d="M16.4 7.4 H143.6 L152.6 16.4 V223.6 L143.6 232.6 H16.4 L7.4 223.6 V16.4 Z" fill="none" stroke="rgba(255,255,255,.10)" stroke-width=".5"/><path d="M19.6 8.6 H140.4 L151.4 19.6 V220.4 L140.4 231.4 H19.6 L8.6 220.4 V19.6 Z" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width=".45"/><rect x="13" y="22" width="134" height="128" rx="3" fill="url(#art-tn)"/><g opacity=".20" stroke="#c9a6ff" stroke-width=".35"><path d="M88 86 L158 86 M87.92 87.14 L157.21 97.1 M87.68 88.25 L154.84 107.98 M87.28 89.32 L150.95 118.4 M86.73 90.33 L145.62 128.17 M86.05 91.24 L138.95 137.08 M85.24 92.05 L131.08 144.95 M84.33 92.73 L122.17 151.62 M83.32 93.28 L112.4 156.95 M82.25 93.68 L101.98 160.84 M81.14 93.92 L91.1 163.21 M80 94 L80 164 M78.86 93.92 L68.9 163.21 M77.75 93.68 L58.02 160.84 M76.68 93.28 L47.6 156.95 M75.67 92.73 L37.83 151.62 M74.76 92.05 L28.92 144.95 M73.95 91.24 L21.05 137.08 M73.27 90.33 L14.38 128.17 M72.72 89.32 L9.05 118.4 M72.32 88.25 L5.16 107.98 M72.08 87.14 L2.79 97.1 M72 86 L2 86 M72.08 84.86 L2.79 74.9 M72.32 83.75 L5.16 64.02 M72.72 82.68 L9.05 53.6 M73.27 81.67 L14.38 43.83 M73.95 80.76 L21.05 34.92 M74.76 79.95 L28.92 27.05 M75.67 79.27 L37.83 20.38 M76.68 78.72 L47.6 15.05 M77.75 78.32 L58.02 11.16 M78.86 78.08 L68.9 8.79 M80 78 L80 8 M81.14 78.08 L91.1 8.79 M82.25 78.32 L101.98 11.16 M83.32 78.72 L112.4 15.05 M84.33 79.27 L122.17 20.38 M85.24 79.95 L131.08 27.05 M86.05 80.76 L138.95 34.92 M86.73 81.67 L145.62 43.83 M87.28 82.68 L150.95 53.6 M87.68 83.75 L154.84 64.02 M87.92 84.86 L157.21 74.9"/></g><path d="M122.6,86 L119.71,90.82 L121.36,96.19 L117.4,100.18 L117.72,105.8 L112.92,108.72 L111.89,114.25 L106.52,115.94 L104.2,121.06 L98.59,121.42 L95.11,125.83 L89.57,124.84 L85.13,128.29 L80,126 L74.87,128.29 L70.43,124.84 L64.89,125.83 L61.41,121.42 L55.8,121.06 L53.48,115.94 L48.11,114.25 L47.08,108.72 L42.28,105.8 L42.6,100.18 L38.64,96.19 L40.29,90.82 L37.4,86 L40.29,81.18 L38.64,75.81 L42.6,71.82 L42.28,66.2 L47.08,63.28 L48.11,57.75 L53.48,56.06 L55.8,50.94 L61.41,50.58 L64.89,46.17 L70.43,47.16 L74.87,43.71 L80,46 L85.13,43.71 L89.57,47.16 L95.11,46.17 L98.59,50.58 L104.2,50.94 L106.52,56.06 L111.89,57.75 L112.92,63.28 L117.72,66.2 L117.4,71.82 L121.36,75.81 L119.71,81.18 Z" fill="url(#seal-tn)" opacity=".92"/><path d="M122.6,86 L119.71,90.82 L121.36,96.19 L117.4,100.18 L117.72,105.8 L112.92,108.72 L111.89,114.25 L106.52,115.94 L104.2,121.06 L98.59,121.42 L95.11,125.83 L89.57,124.84 L85.13,128.29 L80,126 L74.87,128.29 L70.43,124.84 L64.89,125.83 L61.41,121.42 L55.8,121.06 L53.48,115.94 L48.11,114.25 L47.08,108.72 L42.28,105.8 L42.6,100.18 L38.64,96.19 L40.29,90.82 L37.4,86 L40.29,81.18 L38.64,75.81 L42.6,71.82 L42.28,66.2 L47.08,63.28 L48.11,57.75 L53.48,56.06 L55.8,50.94 L61.41,50.58 L64.89,46.17 L70.43,47.16 L74.87,43.71 L80,46 L85.13,43.71 L89.57,47.16 L95.11,46.17 L98.59,50.58 L104.2,50.94 L106.52,56.06 L111.89,57.75 L112.92,63.28 L117.72,66.2 L117.4,71.82 L121.36,75.81 L119.71,81.18 Z" fill="none" stroke="rgba(0,0,0,.45)" stroke-width=".5"/><circle cx="80" cy="86" r="31.52" fill="none" stroke="rgba(255,255,255,.32)" stroke-width=".7"/><circle cx="80" cy="86" r="27.27" fill="none" stroke="rgba(255,255,255,.14)" stroke-width=".4"/><path d="M78.15 77.72 L80 56.3 L81.85 77.72 Z M84.55 78.84 L101 65 L87.16 81.45 Z M88.28 84.15 L109.7 86 L88.28 87.85 Z M87.16 90.55 L101 107 L84.55 93.16 Z M81.85 94.28 L80 115.7 L78.15 94.28 Z M75.45 93.16 L59 107 L72.84 90.55 Z M71.72 87.85 L50.3 86 L71.72 84.15 Z M72.84 81.45 L59 65 L75.45 78.84 Z" fill="#c9a6ff" opacity=".55"/><path d="M77.53 81.83 L80 67.82 L82.47 81.83 Z M84.17 83.53 L98.18 86 L84.17 88.47 Z M82.47 90.17 L80 104.18 L77.53 90.17 Z M75.83 88.47 L61.82 86 L75.83 83.53 Z" fill="#fff" opacity=".28"/><circle cx="80" cy="86" r="7.52" fill="url(#gem-tn)"/><circle cx="80" cy="86" r="7.52" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".5"/><rect x="13" y="22" width="134" height="128" rx="3" fill="url(#vig-tn)"/><rect x="13" y="22" width="134" height="128" rx="3" fill="#000" filter="url(#grain-tn)" opacity=".16"/><rect x="13" y="22" width="134" height="128" rx="3" fill="none" stroke="rgba(0,0,0,.75)" stroke-width="1.1"/><rect x="14.2" y="23.2" width="131.6" height="125.6" rx="2.2" fill="none" stroke="rgba(255,255,255,.18)" stroke-width=".5"/><path d="M17.5 35.5 L17.5 26.5 L26.5 26.5 M20.1 32.5 L20.1 29.1 L23.5 29.1" fill="none" stroke="rgba(255,255,255,.34)" stroke-width=".7"/><path d="M17.5 136.5 L17.5 145.5 L26.5 145.5 M20.1 139.5 L20.1 142.9 L23.5 142.9" fill="none" stroke="rgba(255,255,255,.34)" stroke-width=".7"/><path d="M142.5 35.5 L142.5 26.5 L133.5 26.5 M139.9 32.5 L139.9 29.1 L136.5 29.1" fill="none" stroke="rgba(255,255,255,.34)" stroke-width=".7"/><path d="M142.5 136.5 L142.5 145.5 L133.5 145.5 M139.9 139.5 L139.9 142.9 L136.5 142.9" fill="none" stroke="rgba(255,255,255,.34)" stroke-width=".7"/><rect x="13" y="152" width="134" height="18" rx="2" fill="url(#name-tn)"/><rect x="13" y="152" width="134" height="18" rx="2" fill="none" stroke="rgba(0,0,0,.6)" stroke-width=".7"/><rect x="14" y="153" width="132" height="1" fill="rgba(255,255,255,.18)"/><text x="80" y="165.2" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="11.4" letter-spacing=".35" fill="#f3ecff">Baluarte Inamovible</text><path d="M58 182 H67 M93 182 H102 M80 171.86 L90.14 182 L80 192.14 L69.86 182 Z" fill="none" stroke="rgba(255,255,255,.30)" stroke-width=".8"/><path d="M49.18,200.3 L40,205.6 L30.82,200.3 L30.82,189.7 L40,184.4 L49.18,189.7 Z" fill="url(#plate-tn)" stroke="#c9a6ff" stroke-width=".9"/><path d="M47.79,199.5 L40,204 L32.21,199.5 L32.21,190.5 L40,186 L47.79,190.5 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".4"/><text x="40" y="197.6" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#c9a6ff">0</text><path d="M89.18,200.3 L80,205.6 L70.82,200.3 L70.82,189.7 L80,184.4 L89.18,189.7 Z" fill="url(#plate-tn)" stroke="#8ed0ff" stroke-width=".9"/><path d="M87.79,199.5 L80,204 L72.21,199.5 L72.21,190.5 L80,186 L87.79,190.5 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".4"/><text x="80" y="197.6" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#8ed0ff">2</text><path d="M129.18,200.3 L120,205.6 L110.82,200.3 L110.82,189.7 L120,184.4 L129.18,189.7 Z" fill="url(#plate-tn)" stroke="#ff9aa2" stroke-width=".9"/><path d="M127.79,199.5 L120,204 L112.21,199.5 L112.21,190.5 L120,186 L127.79,190.5 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".4"/><text x="120" y="197.6" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#ff9aa2">5</text></svg>
+      </div><div class="cap">Tablero (96 px) y sello (52 px) — modo compacto</div>
+    </div>
+  </div>
+
+  <p class="note">
+    <b>Qué se puede generar sin dibujar nada:</b> bisel metálico del marco, orla de esquina,
+    escudo de sello con borde festoneado, roseta heráldica, rayos radiales, gemas, placas
+    hexagonales, tipografía y máscaras de viñeta y grano.<br>
+    <b>Qué no:</b> ilustración pintada dentro de la ventana de arte — eso sigue siendo imagen
+    (generada o dibujada). El marco es lo que hace que la captura lea como «TCG real».<br>
+    <b>Costo:</b> esta carta son ~9 KB de texto SVG, idénticos a 52 px y a 300 dpi.
+  </p>
+</div></body></html>
