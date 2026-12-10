@@ -22,6 +22,8 @@ def can_use_ability(game: GameState, player: int, card: CardInstance,
             return "No es tu turno."
         if game.phase != Phase.ACTIONS and not reactive:
             return "No estás en la fase de acciones."
+        if card.owner != player:
+            return "Solo puedes activar habilidades de tus propias cartas."
         if not card.position or card.position[0] == -1:
             return "La carta no está en el tablero."
 
@@ -67,6 +69,22 @@ def use_ability(game: GameState, player: int, card: CardInstance,
     desc = ability.description
     desc_lower = desc.lower()
     cost = ability.action_cost
+
+    # Card IDs are guessable. A client must not target a hidden reserve,
+    # infiltrated card or opponent hand card and learn its name from the log.
+    target_id = targets.get("target_id")
+    if target_id is not None:
+        try:
+            target = game.all_cards.get(target_id)
+        except TypeError:
+            target = None
+        visible = bool(target and (
+            (target.position and target.position[0] != -1)
+            or any(target is c for pile in game.discard_piles for c in pile)
+            or any(target is c for c in game.hands[player])
+        ))
+        if not visible:
+            return "Carta objetivo no disponible."
 
     # -- Helper: find a card by target_id --
     def get_target_card(key: str = "target_id") -> Optional[CardInstance]:
@@ -276,11 +294,12 @@ def use_ability(game: GameState, player: int, card: CardInstance,
             match = re.search(r'mira\s+(\d+)', desc_lower)
             if match:
                 count = int(match.group(1))
-            # Reveal top N cards to the log
+            # Reveal the cards only to the viewing player.
             top_cards = game.decks[player][-count:] if len(game.decks[player]) >= count else game.decks[player][:]
             names = [c.definition.name for c in reversed(top_cards)]
             game.actions_remaining -= cost
-            game._log(f"  {card.definition.name}: usa habilidad → mira top {len(names)}: {', '.join(names)}")
+            game.record_private_peek(player, card.definition.name, names)
+            game._log(f"  {card.definition.name}: usa habilidad → observa su reserva (privado).")
             return None
 
         # ─── Discard ───
@@ -379,7 +398,7 @@ def use_ability(game: GameState, player: int, card: CardInstance,
             game.hands[player].append(deck_card)
             game.decks[player].append(hand_card)
             game.actions_remaining -= cost
-            game._log(f"  {card.definition.name}: intercambia {hand_card.definition.name} de la mano con reserva")
+            game._log(f"  {card.definition.name}: intercambia una carta de la mano con la reserva.")
             return None
 
         # ─── Swap hand with graveyard ───
@@ -950,10 +969,10 @@ def use_ability(game: GameState, player: int, card: CardInstance,
                     if not dc.definition.is_spy:
                         chosen = game.decks[player].pop(i)
                         game.hands[player].append(chosen)
-                        game._log(f"  {card.definition.name}: busca {chosen.definition.name} de la reserva")
+                        game._log(f"  {card.definition.name}: busca una carta de la reserva.")
                         break
                 else:
-                    game._log(f"  {card.definition.name}: reserva solo tiene espías (sin efecto)")
+                    game._log(f"  {card.definition.name}: sin carta disponible (sin efecto)")
             game.actions_remaining -= cost
             return None
 

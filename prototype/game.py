@@ -664,6 +664,26 @@ class GameState:
 
         return result
 
+    def validate_attack_target(self, player: int, target: str, target_card_id: Optional[int]) -> Optional[str]:
+        """Reject card targets that are not visible enemy board cards."""
+        if target == "grimoire":
+            return None
+        if target != "card":
+            return "Objetivo de ataque no disponible."
+        if target_card_id is None:
+            return "Carta objetivo no disponible."
+        try:
+            card = self.all_cards.get(target_card_id)
+        except TypeError:
+            card = None
+        if not card or card.owner == player or not card.position:
+            return "Carta objetivo no disponible."
+        board_player, layer, meridian = card.position
+        if not (board_player == 1 - player and 1 <= layer <= 3 and 0 <= meridian < 15
+                and self.board.cells[board_player][layer - 1][meridian] == card.card_id):
+            return "Carta objetivo no disponible."
+        return None
+
     def attack(self, attacking_squad: Squad, target: str,
                defending_squad: Optional[Squad] = None,
                target_card_id: Optional[int] = None) -> Optional[str]:

@@ -229,7 +229,7 @@ body.phase-attack .phase-attack{display:flex}
 .private-peek-dialog{width:min(520px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:20px;border:1px solid #c5a66c;background:#211e23;text-align:center;color:#f2e4cc}
 .private-peek-dialog h2{margin:3px 0 8px;color:#ebd29f;font:20px Georgia,serif}
 .private-peek-dialog p{margin:6px 0 12px;font:14px/1.4 Georgia,serif}
-.private-peek-cards{display:flex;justify-content:center;gap:10px;overflow-x:auto}
+.private-peek-cards{display:flex;justify-content:safe center;gap:10px;overflow-x:auto}
 .private-peek-cards figure{flex:0 0 auto;margin:0;max-width:240px}
 .private-peek-cards img{display:block;width:min(215px,45vw,31vh);height:auto;aspect-ratio:2/3;object-fit:contain}
 .private-peek-cards figcaption{margin-top:6px;color:#f1dfbb;font:15px Georgia,serif}
@@ -442,8 +442,8 @@ function renderPrivatePeek(s) {
   displayedPrivatePeek = notice.id;
   document.getElementById('private-peek-source').textContent = notice.source;
   document.getElementById('private-peek-message').textContent = notice.cards.length
-    ? (notice.cards.length === 1 ? 'La primera carta de tu reserva:' : 'Cartas en la parte superior de tu reserva:')
-    : 'Tu reserva está vacía.';
+    ? (notice.cards.length === 1 ? 'La primera carta de tu reserva al activar la habilidad:' : 'Cartas vistas en la parte superior de tu reserva:')
+    : 'Tu reserva estaba vacía.';
   const cards = document.getElementById('private-peek-cards');
   cards.replaceChildren();
   notice.cards.forEach(name => {

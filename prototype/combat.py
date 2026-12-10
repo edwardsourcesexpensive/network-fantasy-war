@@ -67,7 +67,7 @@ class CombatEngine:
     def apply_before_attack_hooks(self, game: GameState, attacking_squad: Squad,
                                    target: str, target_card_id: Optional[int]) -> Optional[str]:
         """Apply before_attack modifiers (sigilo, immunities)."""
-        if target != "card" or not target_card_id:
+        if target != "card" or target_card_id is None:
             return None
 
         defender = 1 - game.active_player
@@ -308,6 +308,9 @@ class CombatEngine:
         err = self.validate_attack(game, attacking_squad)
         if err:
             return err
+        err = game.validate_attack_target(game.active_player, target, target_card_id)
+        if err:
+            return err
 
         # 2. Before-attack hooks
         err = self.apply_before_attack_hooks(game, attacking_squad, target, target_card_id)
@@ -336,7 +339,7 @@ class CombatEngine:
             if cancel:
                 game._attacked_squads.add(frozenset(attacking_squad.members))
                 return None
-        elif target == "card" and target_card_id:
+        elif target == "card" and target_card_id is not None:
             self.resolve_card(game, attack, target_card_id, net_damage)
 
         # 7. Mark squad as attacked

@@ -566,7 +566,12 @@ def on_action(data):
     elif action == 'attack':
         si = args.get('squad_index', 0)
         squads = game.get_player_squads(player_id)
-        if not squads:
+        target = args.get('target', 'grimoire')
+        target_id = args.get('target_id')
+        target_err = game.validate_attack_target(player_id, target, target_id)
+        if target_err:
+            err = target_err
+        elif not squads:
             err = "No tienes escuadrones. Forma triangulos, cuadrados o pentagonos."
         elif 0 <= si < len(squads):
             squad = squads[si]
@@ -574,8 +579,6 @@ def on_action(data):
                 # Solo mode: resolve immediately (defense vs bot not used here)
                 if game.phase != Phase.ATTACK:
                     game.start_attack_phase()
-                target = args.get('target', 'grimoire')
-                target_id = args.get('target_id')
                 print(f"[Room {code}] Attack (solo): player={player_id}, squad={si}/{len(squads)}, target={target}")
                 err = game.attack(squad, target, None, target_id)
                 print(f"[Room {code}] Attack result: err={err}, seals={game.seals}")
@@ -589,8 +592,8 @@ def on_action(data):
                     'attacker': player_id,
                     'squad_idx': si,
                     'members_ids': list(squad.members),  # stable identity across recomputation
-                    'target': args.get('target', 'grimoire'),
-                    'target_id': args.get('target_id'),
+                    'target': target,
+                    'target_id': target_id,
                     'squad_type': squad.squad_type,
                     'squad_damage': squad.base_damage,
                     'squad_color': squad.dominant_color.value if squad.dominant_color else 'incoloro',

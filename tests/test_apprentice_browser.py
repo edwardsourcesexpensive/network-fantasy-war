@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture
-def two_players(tmp_path):
+def two_players(tmp_path, request):
     chrome = shutil.which('google-chrome') or shutil.which('chromium') or shutil.which('chromium-browser')
     if not chrome:
         pytest.skip('Chromium is not installed')
@@ -33,6 +33,8 @@ DECKS['filo']=[cards['Recluta de la Escala']]*15
 random.shuffle=lambda deck: None
 socketio.run(app,host='127.0.0.1',port=int(sys.argv[1]),debug=False,allow_unsafe_werkzeug=True)
 """
+    source = getattr(request, 'param', 'Aprendiz de Alquimia')
+    setup = setup.replace("cards['Aprendiz de Alquimia']]*7", f"cards[{source!r}]]*7")
     server = subprocess.Popen([sys.executable, '-c', setup, str(port)], cwd=ROOT,
                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     browser = None
@@ -69,6 +71,44 @@ socketio.run(app,host='127.0.0.1',port=int(sys.argv[1]),debug=False,allow_unsafe
                     process.kill(); process.wait(timeout=5)
 
 
+@pytest.mark.parametrize('two_players', ['Investigador'], indirect=True)
+def test_active_peek_is_private_in_two_real_browsers(two_players):
+    host, guest = two_players
+    host.wait("state.hand[0].name==='Investigador' && state.active_player===0")
+    host.js("selectHand(0);document.querySelector('[data-drop-player=\"0\"][data-drop-layer=\"1\"][data-drop-meridian=\"0\"]').click();document.querySelector(\"button[onclick=\\\"doAction('play')\\\"]\").click()")
+    host.wait("!!state.board.p0[0][0]")
+    host.js("document.querySelector('[data-cid=\"0,0,0\"]').click()")
+    host.wait("!!document.querySelector('.ability-btn:not([disabled])')")
+    host.js("document.querySelector('.ability-btn').click()")
+    host.wait("!document.querySelector('#private-peek-overlay').hidden && state.pending_private_peeks.length===1")
+    assert host.js("state.pending_private_peeks[0].cards") == ['Abadesa del Voto Eterno'] * 3
+    assert host.js("document.querySelectorAll('#private-peek-cards figure').length") == 3
+    guest.wait("state.log.some(x=>x.includes('observa su reserva'))")
+    assert guest.js("document.querySelector('#private-peek-overlay').hidden")
+    assert 'Abadesa del Voto Eterno' not in guest.js('JSON.stringify(state)')
+    host.cmd('Page.reload')
+    host.wait("!!state && socket.connected && state.pending_private_peeks.length===1")
+    host.js("document.querySelector('#private-peek-close').click()")
+    host.wait("document.querySelector('#private-peek-overlay').hidden && state.pending_private_peeks.length===0")
+
+
+@pytest.mark.parametrize('width,height', [(390, 844), (320, 568)])
+def test_five_card_private_popup_scrolls_to_first_and_last(two_players, width, height):
+    host, guest = two_players
+    host.cmd('Emulation.setDeviceMetricsOverride', width=width, height=height, deviceScaleFactor=1, mobile=True)
+    names = ['Abadesa del Voto Eterno', 'Campeón del Filo Carmesí', 'Estratega de los Cien Hilos', 'Agente del Silencio', 'Sargento de la Escala de Hierro']
+    notice = {'id': 999, 'source': 'Burócrata Imperial', 'cards': names}
+    host.js('renderPrivatePeek(' + json.dumps({'pending_private_peeks': [notice]}, ensure_ascii=False) + ')')
+    host.wait("document.querySelectorAll('#private-peek-cards figure').length===5")
+    first = host.js("(()=>{const c=document.querySelector('#private-peek-cards'),f=c.firstElementChild;return {left:f.getBoundingClientRect().left,edge:c.getBoundingClientRect().left,scroll:c.scrollLeft}})()")
+    assert first['scroll'] == 0
+    assert first['left'] >= first['edge'] - 1
+    last = host.js("(()=>{const c=document.querySelector('#private-peek-cards');c.scrollLeft=c.scrollWidth;return {right:c.lastElementChild.getBoundingClientRect().right,edge:c.getBoundingClientRect().right,scroll:c.scrollLeft}})()")
+    assert last['scroll'] > 0
+    assert last['right'] <= last['edge'] + 1
+    assert guest.js("document.querySelector('#private-peek-overlay').hidden")
+
+
 def test_empty_reserve_popup_is_clear_and_mobile_friendly(two_players):
     host, guest = two_players
     host.cmd('Page.bringToFront')
@@ -76,7 +116,7 @@ def test_empty_reserve_popup_is_clear_and_mobile_friendly(two_players):
     host.cmd('Emulation.setTouchEmulationEnabled', enabled=True, maxTouchPoints=1)
     # Exercise the empty-notice rendering separately; engine behavior is tested independently.
     host.js("renderPrivatePeek({pending_private_peeks:[{id:999,source:'Aprendiz de Alquimia',cards:[]}]})")
-    assert host.js("document.querySelector('#private-peek-message').textContent") == 'Tu reserva está vacía.'
+    assert host.js("document.querySelector('#private-peek-message').textContent") == 'Tu reserva estaba vacía.'
     assert host.js("document.querySelectorAll('#private-peek-cards img').length") == 0
     dims = host.js("(()=>{let r=document.querySelector('.private-peek-dialog').getBoundingClientRect(),b=document.querySelector('#private-peek-close').getBoundingClientRect();return {box:[r.left,r.top,r.right,r.bottom],button:b.height,w:innerWidth,h:innerHeight}})()")
     left, top, right, bottom = dims['box']

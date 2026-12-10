@@ -1026,9 +1026,8 @@ class AbilityRegistry:
             m = re.search(r'(?:mira|scry)\s+(\d+)', desc)
             first_own = bool(re.search(r'\bmira\s+la\s+primera\s+carta\s+de\s+tu\s+reserva\b', desc))
             if m: count = int(m.group(1))
-            elif first_own: count = 1
+            elif first_own or "carta superior" in desc: count = 1
             params = {"count": count}
-            if first_own: params["private_peek"] = True
             return [Modifier(source_card_id=cid, hook="on_enter", effect_type="scry", layer="self",
                     params=params)]
         self._add("on_enter: scry", _oe_scry)
