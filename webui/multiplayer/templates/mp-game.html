@@ -248,12 +248,21 @@ body,body.p0-turn,body.p1-turn{background:#141715;color:var(--ink);font-family:G
 .layer-label{width:25px;flex:0 0 25px;display:flex;align-items:center;justify-content:center;color:#baa780;font-size:10px;font-weight:bold}
 .cell,.cell.occupied.mini-card{flex:1 1 0;width:auto;min-width:44px;height:66px;border-radius:3px}
 .cell{background:var(--slot);border:1px solid #414c42;box-shadow:inset 0 1px 5px #0008}
+.cell.occupied.mini-card{padding:0;align-items:center;justify-content:center;background:#181b17}
+.board-face{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#hand-cards .mtg-card{touch-action:pan-x;user-select:none;-webkit-user-select:none;cursor:grab}
+#hand-cards .mtg-card.drag-source{opacity:.35}
+.drag-ghost{position:fixed;z-index:200;pointer-events:none;width:70px;height:105px;object-fit:contain;transform:translate(-50%,calc(-100% - 12px));filter:drop-shadow(0 6px 7px #000b)}
+.cell.drag-hover,.frontier.drag-hover{outline:3px solid #fff3aa;outline-offset:-3px;background:#71835a!important;box-shadow:inset 0 0 0 2px #fff3aa,0 0 12px #eac75c!important}
+.drag-hint{color:#cbbb9d;font:12px 'Segoe UI',sans-serif;margin:0 12px 5px}
+.board-hp{position:absolute;right:0;bottom:0;background:#421d1b;color:#fff2d8;border:1px solid #e7a394;border-radius:3px;padding:1px 2px;font:bold 9px sans-serif;line-height:1;pointer-events:none}
 .cell:hover{background:#38453c;border-color:var(--gold)}
 .cell.playable{background:#213b38;border:1px dashed var(--cool)}
 .cell.selected,.cell.occupied.mini-card.selected{outline:2px solid #f1d075;outline-offset:-2px;box-shadow:0 0 8px #d7ae54}
 .cell.attack-target,.cell.occupied.mini-card.attack-target{outline:2px dashed #f47e70;outline-offset:-2px}
 .frontier{background:#30251f;color:#e1c396;font-size:10px;letter-spacing:.24em;padding:5px;margin:5px 0;border-color:#735c43;text-align:left}
 .frontier span{position:sticky;left:12px}
+.frontier-spy{display:inline-block;margin:3px 0 0 8px;padding:4px 7px;border:1px solid #997b53;border-radius:3px;background:#352e27;color:#f2dfbb;font:11px 'Segoe UI',sans-serif;letter-spacing:0;text-transform:none;text-decoration:none}.frontier-spy:focus-visible{outline:2px solid #f1d075}
 .board-hint{display:none;color:#d2bf9e;font-size:11px;margin:8px 8px 2px}
 .hand-heading{margin:14px 12px 5px;color:var(--gold);font-size:12px;letter-spacing:.13em;text-transform:uppercase}
 #hand-cards{background:#20231f;border:1px solid #4b4938;margin:0 12px;padding:10px;gap:10px}
@@ -280,33 +289,160 @@ body,body.p0-turn,body.p1-turn{background:#141715;color:var(--ink);font-family:G
   #card-detail{border-color:var(--gold)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* A compact battle table: persistent counters, living territories and a hand-side command rail. */
+@font-face{font-family:'NFW Uncial';src:url('/static/fonts/UncialAntiqua-Regular.ttf') format('truetype');font-display:swap}
+body,body.p0-turn,body.p1-turn{background:radial-gradient(ellipse at 50% 10%,#29242a,#111213 70%);color:#eee2cb}
+#board-container{margin:8px 10px 4px;border-color:#8e775380;border-radius:2px;background:#121417;box-shadow:0 12px 40px #0009}
+#board-stage{padding:7px 9px;isolation:isolate}
+#board-stage::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 18% 35%,#caa56b18,transparent 30%),radial-gradient(circle at 77% 65%,#a574c923,transparent 28%);pointer-events:none;animation:battle-glow 9s ease-in-out infinite alternate;z-index:-1}
+@keyframes battle-glow{from{opacity:.45}to{opacity:1}}
+.territory{position:relative;padding:4px 5px 5px;border-radius:2px;overflow:hidden}
+.territory-own{background:radial-gradient(ellipse at 20% 65%,#695a3c80,transparent 52%),repeating-linear-gradient(135deg,#bba06c09 0 1px,transparent 1px 13px),linear-gradient(95deg,#252821,#17211f 65%,#28251d);border-color:#987a4e75}
+.territory-enemy{background:radial-gradient(ellipse at 80% 35%,#63435c70,transparent 53%),repeating-linear-gradient(45deg,#b387b00a 0 1px,transparent 1px 13px),linear-gradient(95deg,#211e29,#292024 65%,#1c1f28);border-color:#87647a75}
+.territory::before{content:'✧';position:absolute;right:2%;top:7%;font:110px Georgia,serif;color:#d7c090;opacity:.05;pointer-events:none}
+.territory-label{position:sticky;left:10px;width:max-content;max-width:calc(100vw - 35px);z-index:2;margin:0 0 3px;padding:2px 7px;color:#dfcda8;background:#101311bd;font:10px 'NFW Uncial',Georgia,serif;letter-spacing:.08em}
+.territory-enemy .territory-label{color:#dfbfd2;background:#160f16c7}
+.row{gap:3px;margin:2px 0}
+.cell,.cell.occupied.mini-card{height:52px;min-width:44px}
+.cell{background:#262a278a;border:1px solid #b3a27c35;box-shadow:inset 0 0 12px #0007}
+.territory-enemy .cell:not(.occupied){background:#3027338a;border-color:#bb99b334}
+.territory-own .cell.playable{background:#41463892;border:1px solid #a9925960}
+.cell:hover,.territory-own .cell.playable:hover{background:#625a3c!important;border-color:#e9cc88;box-shadow:inset 0 0 16px #f7d68930,0 0 8px #d7ac5a66}
+.frontier{position:relative;margin:3px 0;padding:3px 6px;border-color:#a2825a80;color:#e7c598;background:linear-gradient(90deg,#302522,#493333,#29232d);box-shadow:0 0 12px #d5a16a1e;animation:frontier-glow 5s ease-in-out infinite alternate}
+@keyframes frontier-glow{from{box-shadow:0 0 4px #c18d5b22}to{box-shadow:0 0 15px #e1ad6a55}}
+#board-container svg .formation-area{stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+#board-container svg .formation-area.formation-own{fill:#d6b66c;fill-opacity:.20;stroke:#f3d783;stroke-opacity:.75}
+#board-container svg .formation-area.formation-enemy{fill:#b179c4;fill-opacity:.19;stroke:#e3a4e8;stroke-opacity:.8}
+#board-container svg line{stroke-width:2.5;opacity:.95;filter:drop-shadow(0 0 3px #e2bd75)}
+.board-hint{margin:3px 10px 0;font:10px 'Segoe UI',sans-serif}
+#hand-dock{position:sticky;bottom:0;z-index:35;margin:0 10px;background:linear-gradient(180deg,#1c1a1bf5,#101214fa);border:1px solid #8b755185;border-radius:3px 3px 0 0;box-shadow:0 -6px 25px #000a}
+.duel-hud{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,36px);padding:4px 10px;border-bottom:1px solid #806c4a66;background:linear-gradient(90deg,#25251e,#201d24,#252020);min-height:42px}
+.hud-seals,.hud-actions{display:flex;align-items:center;gap:7px;white-space:nowrap;color:#d5c4a4;font:10px 'NFW Uncial',Georgia,serif;letter-spacing:.06em}
+.hud-seals strong,.hud-actions strong{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border:1px solid #ab9062;border-radius:50%;color:#ffe6af;background:#3c3023;font:16px Georgia,serif;box-shadow:0 0 9px #d6ad6650}
+.hud-enemy strong{border-color:#ac829c;color:#f5d3e3;background:#382432;box-shadow:0 0 9px #bd88b34a}
+.hud-actions strong{border-color:#a4b9a1;color:#e8f4d9;background:#29362c}
+#player-indicator{margin:0;color:#e4d2a9!important;font:10px 'NFW Uncial',Georgia,serif;letter-spacing:.08em;white-space:nowrap}
+.hand-workspace{display:grid;grid-template-columns:minmax(0,1fr) 200px;align-items:stretch;gap:8px;padding:5px 8px 7px}
+.hand-main{min-width:0}
+.hand-heading{margin:0 0 2px;color:#d9be87;font:11px 'NFW Uncial',Georgia,serif;letter-spacing:.13em}
+.drag-hint{margin:0 0 3px;font:10px 'Segoe UI',sans-serif;color:#c8bda9}
+#hand-cards{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;margin:0;padding:5px;gap:7px;min-height:0;background:#151616a0;border-color:#84755855;-webkit-overflow-scrolling:touch}
+#hand-cards .mtg-card{width:104px;height:156px}
+#hand-cards .mtg-card:hover{transform:translateY(-2px);box-shadow:0 0 12px #ddb86d85}
+#controls{position:relative;top:auto;display:block;width:auto;padding:0;border:0;background:transparent;box-shadow:none;align-self:start;min-width:0}
+.controls-actions{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px;overflow:visible;width:100%;padding:0}
+.controls-actions .phase-actions,.controls-actions .phase-attack{display:contents}
+#controls .btn{width:auto;min-height:36px;max-width:100%;padding:5px 8px;font:11px 'NFW Uncial',Georgia,serif;border-radius:2px;white-space:nowrap;background:#302e29;color:#eee1c8}
+#controls .btn.primary{background:#705731;color:#fff1d5;border-color:#bd9b65}
+#controls .btn:hover{background:#76603b;color:#fff;border-color:#ecd49a}
+#controls .btn:disabled{opacity:.4}
+.utility-menu{position:relative;display:inline-block;font:11px 'NFW Uncial',Georgia,serif;color:#d5c4a4}
+.utility-menu summary{cursor:pointer;min-height:36px;padding:10px 7px;border:1px solid #655944;list-style:none;white-space:nowrap}
+.utility-menu summary:focus-visible{outline:2px solid #e7cb8d}
+.utility-menu[open]{position:absolute;z-index:51;right:0;bottom:0;background:#25231f;border:1px solid #8b7754;padding:4px;box-shadow:0 5px 20px #000}
+.utility-menu[open] .btn{display:block;width:100%;text-align:left;margin:2px 0}
+#squads-panel{margin:0 8px 7px;padding:4px 7px;border-color:#8a775155;border-radius:2px;background:#171817}
+#squads-panel h3{display:inline-block;margin:0 8px 0 0;font:10px 'NFW Uncial',Georgia,serif;vertical-align:middle}
+#squads-list{display:inline-flex;vertical-align:middle;gap:5px;max-width:calc(100% - 100px);overflow-x:auto;align-items:center}
+#squads-list>div,#squads-list>button{flex:0 0 auto}
+.squad-entry{display:inline-block;margin:0;padding:6px;border-color:#8d7857;background:#302c26;font-size:11px}
+.game-details{margin:4px 12px;color:#b7a88f;font:11px 'Segoe UI',sans-serif}
+.game-details summary{cursor:pointer;padding:6px;min-height:32px}
+#status-bar{color:#b7a88f}
+#log{margin:4px 0}
+.wait-overlay{position:absolute;top:auto;right:auto;bottom:auto;left:auto;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);background:none;pointer-events:none}
+#card-detail{bottom:12px;right:12px;z-index:50;max-height:min(52vh,480px);background:#211e21;border-color:#c8a76a}
+@media(max-width:768px){
+ #board-container{margin:5px 4px 3px} #board-stage{min-width:800px;padding:5px}
+ .cell,.cell.occupied.mini-card{height:47px;min-width:44px}
+ .territory-label{font-size:9px}.frontier{font-size:9px;padding:3px}
+ #hand-dock{margin:0 4px}.duel-hud{gap:5px;justify-content:space-around;padding:4px 3px;min-height:39px}
+ .hud-seals,.hud-actions{gap:3px;font-size:8px;letter-spacing:0}.hud-seals strong,.hud-actions strong{min-width:26px;height:26px;font-size:14px}
+ #player-indicator{font-size:9px;padding:2px;max-width:78px;white-space:normal;text-align:center}
+ .hand-workspace{grid-template-columns:minmax(0,1fr) 119px;gap:4px;padding:4px}
+ .hand-heading{font-size:10px}.drag-hint{font-size:9px;line-height:1.2}
+ #hand-cards{margin:0;padding:4px;gap:5px}#hand-cards .mtg-card{width:84px;height:126px}
+ #controls{padding:0}.controls-actions{gap:3px;white-space:normal}
+ .controls-actions .phase-actions,.controls-actions .phase-attack{white-space:normal}
+ #controls .btn{min-height:44px;padding:4px 6px;font-size:10px;white-space:normal}
+ .utility-menu summary{min-height:44px;padding:13px 5px;font-size:10px}
+ #squads-panel{margin:0 4px 4px}#squads-list{max-width:calc(100% - 85px)}.squad-entry{min-height:38px}
+ #card-detail{left:4px;right:4px;bottom:0;max-width:none;max-height:45vh;border-radius:6px 6px 0 0}
+}
+@media(max-width:360px){.hand-workspace{grid-template-columns:minmax(0,1fr) 108px}.hud-seals,.hud-actions{font-size:7px}.hud-seals strong,.hud-actions strong{min-width:24px;height:24px}}
+@media(prefers-reduced-motion:reduce){ #board-stage::before,.frontier{animation:none!important}}
+
+
+/* Distinct arcane realms, drawn behind the playable cells. */
+.territory-own{background:radial-gradient(circle at 16% 50%,transparent 0 63px,#c8af7940 64px 65px,transparent 66px 81px,#c8af7922 82px 83px,transparent 84px),radial-gradient(ellipse at 24% 65%,#8b795055,transparent 55%),repeating-linear-gradient(135deg,#d2bd8a10 0 1px,transparent 1px 14px),linear-gradient(95deg,#302c21,#172622 65%,#302b20)}
+.territory-enemy{background:radial-gradient(circle at 83% 50%,transparent 0 63px,#c58ac640 64px 65px,transparent 66px 81px,#c58ac626 82px 83px,transparent 84px),radial-gradient(ellipse at 78% 35%,#81507055,transparent 55%),repeating-linear-gradient(45deg,#cc91c011 0 1px,transparent 1px 14px),linear-gradient(95deg,#211d2d,#32222e 65%,#242035)}
+.territory::before{content:'✧';top:50%;right:auto;left:16%;transform:translate(-50%,-50%);font:140px Georgia,serif;color:#e8cf8f;opacity:.12}
+.territory-enemy::before{content:'✣';left:83%;color:#e9b9e6}
+.territory::after{content:'';position:absolute;left:16%;top:50%;width:138px;height:138px;border:1px solid #c7a76e55;transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 16px #d8b16e22,inset 0 0 18px #d8b16e11;pointer-events:none}
+.territory-enemy::after{left:83%;border-color:#c989c466;box-shadow:0 0 16px #c989c422,inset 0 0 18px #c989c411}
+.cell,.cell.occupied.mini-card{height:clamp(52px,7vh,64px)}
+#hand-cards .mtg-card{width:112px;height:168px}
+@media(max-width:768px){.cell,.cell.occupied.mini-card{height:clamp(47px,6.6vh,56px)}#hand-cards .mtg-card{width:90px;height:135px}}
+
+@media(max-width:768px){
+  .controls-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(44px,auto);align-items:stretch}
+  #controls .btn{width:100%;min-width:0;line-height:1.1;text-align:center}
+  .utility-menu{min-width:0}.utility-menu summary{height:100%;padding:5px 3px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;line-height:1.1}
+}
+
+
+#board-container svg .formation-area{animation:formation-glimmer 4s ease-in-out infinite alternate}
+@keyframes formation-glimmer{from{opacity:.75}to{opacity:1}}
+.hud-flash{animation:hud-impact .8s ease-out}
+@keyframes hud-impact{0%{transform:scale(1.18);filter:brightness(1.9);box-shadow:0 0 18px #f6d68d}100%{transform:scale(1);filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){ #board-container svg .formation-area,.hud-flash{animation:none!important}}
+
+
+#board-container svg .formation-area{stroke-width:7;filter:drop-shadow(0 0 5px currentColor)}
+#board-container svg .formation-area.formation-own{fill-opacity:.34;stroke:#f6df9a}
+#board-container svg .formation-area.formation-enemy{fill-opacity:.34;stroke:#e7adf3}
+.cell.formation-node::after{content:attr(data-formation-symbol);position:absolute;top:1px;left:1px;z-index:3;display:flex;align-items:center;justify-content:center;width:19px;height:19px;background:#241b19e8;border:1px solid #efce87;color:#ffe5a4;border-radius:50%;font:bold 14px/1 Georgia,serif;text-shadow:0 0 7px #efc36a;pointer-events:none}
+.cell.formation-node-enemy::after{background:#291c2be8;border-color:#e0a6e6;color:#ffe0ff;text-shadow:0 0 7px #d898dd}
+#board-container::-webkit-scrollbar,#hand-cards::-webkit-scrollbar{height:6px}
+#board-container::-webkit-scrollbar-track,#hand-cards::-webkit-scrollbar-track{background:#1b1b1b}
+#board-container::-webkit-scrollbar-thumb,#hand-cards::-webkit-scrollbar-thumb{background:#a38a5f;border-radius:4px}
+@media(max-height:720px) and (max-width:768px){ #hand-dock{position:relative}}
+
+
+.squad-entry:focus-visible,.def-opt:focus-visible{outline:2px solid #f3d388;outline-offset:2px}
+#squads-panel button.squad-entry{min-height:44px;font-family:Georgia,serif}
+
+.def-opt{display:block;width:100%;min-height:44px;font-family:Georgia,serif}
+
+/* A full-size card and readable rules, outside the clipped board/hand scrollers. */
+#card-hover-preview[hidden]{display:none}
+#card-hover-preview{position:fixed;z-index:60;display:flex;gap:10px;width:min(530px,calc(100vw - 16px));padding:8px;background:#1b191ceF;border:1px solid #c9a86d;box-shadow:0 12px 35px #000c;pointer-events:none;box-sizing:border-box;color:#f4e6ce}
+#card-hover-preview img{display:block;width:min(280px,36vh,46vw);height:auto;aspect-ratio:2/3;object-fit:contain;flex:none;filter:drop-shadow(0 5px 8px #0008)}
+#card-hover-preview .preview-reading{flex:1;min-width:0;overflow:hidden;padding:8px 4px;font:13px/1.42 'Segoe UI',sans-serif}
+#card-hover-preview h2{margin:0 0 7px;color:#efd3a0;font:18px/1.15 Georgia,serif}
+#card-hover-preview .preview-stats{color:#d8c299;font-size:12px;margin-bottom:10px}
+#card-hover-preview .preview-abilities{margin:0;padding-left:16px}
+#card-hover-preview .preview-abilities li{margin-bottom:8px}
+@media(max-width:520px){ #card-hover-preview{gap:5px;padding:5px} #card-hover-preview h2{font-size:15px} #card-hover-preview .preview-reading{font-size:11px;padding:3px 1px} }
+
+#private-peek-overlay[hidden]{display:none}
+#private-peek-overlay{position:fixed;inset:0;z-index:170;display:flex;align-items:center;justify-content:center;padding:16px;background:#08090de8}
+.private-peek-dialog{width:min(520px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:20px;border:1px solid #c5a66c;background:radial-gradient(ellipse at top,#433445,#1a181c 65%);box-shadow:0 18px 45px #000c;text-align:center;color:#eee3d1}
+.private-peek-dialog h2{margin:3px 0 8px;color:#ebd29f;font:20px 'NFW Uncial',Georgia,serif}
+.private-peek-dialog p{margin:6px 0 12px;font:14px/1.4 Georgia,serif;color:#d7c7ac}
+.private-peek-cards{display:flex;justify-content:center;gap:10px;overflow-x:auto}
+.private-peek-cards figure{flex:0 0 auto;margin:0;max-width:240px}
+.private-peek-cards img{display:block;width:min(215px,45vw,31vh);height:auto;aspect-ratio:2/3;object-fit:contain;filter:drop-shadow(0 8px 9px #000a)}
+.private-peek-cards figcaption{margin-top:6px;color:#f1dfbb;font:15px Georgia,serif}
+.private-peek-description{margin:7px 0 0;text-align:left;color:#e9dcc8;font:13px/1.35 'Segoe UI',sans-serif}
+.private-peek-description p{margin:4px 0;font:inherit;color:inherit}
+#private-peek-close{min-height:44px;min-width:130px;margin-top:16px;padding:8px 22px;background:#8b6a3d;border:1px solid #d1b37a;color:#fff3d6;font:14px 'NFW Uncial',Georgia,serif;cursor:pointer}
+#private-peek-close:hover{background:#a9834c}#private-peek-close:focus-visible{outline:2px solid #ffe2a3;outline-offset:3px}
+
 </style>
 </head>
 <body>
-
-<div id="controls">
-  <div id="status-bar" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:11px"></div>
-  <div class="controls-actions">
-  <span id="actions-counter" style="color:#4fc3f7;font-size:12px;padding:4px 8px;background:#0f3460;border-radius:3px;margin-right:8px">Acciones: -</span>
-  <span class="phase-actions">
-    <button class="btn primary" onclick="doAction('play')">Jugar carta</button>
-    <button class="btn" onclick="doAction('link')">Vincular</button>
-    <button class="btn" onclick="doAction('ascend')">Ascender</button>
-    <button class="btn" onclick="doAction('next_phase')">Atacar →</button>
-  </span>
-  <span class="phase-attack">
-    <button class="btn" onclick="doAction('next_phase')">Finalizar ataque</button>
-  </span>
-  <button class="btn" onclick="doAction('end_turn')">Fin Turno</button>
-  <button class="btn" onclick="surrender()" style="background:#8b0000;color:#fff;border-color:#8b0000">🏳️ Rendirse</button>
-  <button class="btn" onclick="location.reload()">Refresh</button>
-  <button class="btn" onclick="flipBoard()">🔄 Flip</button>
-  <button class="btn" onclick="window.open('/rules','_blank')" style="background:#0f3460;color:#4fc3f7;font-size:10px">📜 Reglas</button>
-  <button class="btn" onclick="showDecks()" style="background:#0f3460;color:#ffd700;font-size:10px">📚 Decks</button>
-  <button class="btn" onclick="showHelp()" style="background:#0f3460;color:#4fc3f7;font-size:10px">❓ Ayuda</button>
-  <span id="player-indicator"></span>
-</div>
-</div>
 
 <!-- Decks modal -->
 <div id="decks-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:100;overflow-y:auto;padding:20px">
@@ -348,10 +484,63 @@ body,body.p0-turn,body.p1-turn{background:#141715;color:var(--ink);font-family:G
   </div>
 </div>
 
-<h2 class="hand-heading">Tu mano</h2>
-<div id="hand-cards"></div>
-<div id="squads-panel"><h3>Escuadrones</h3><div id="squads-list"></div></div>
-<div id="log"></div>
+<section id="hand-dock" aria-label="Mano y controles de partida">
+  <div class="duel-hud" aria-label="Estado de la partida">
+    <div class="hud-seals hud-own"><span>TUS SELLOS</span><strong id="hud-self-seals">—</strong></div>
+    <div class="hud-actions"><span id="hud-actions-label">ACCIONES</span><strong id="actions-counter">—</strong></div>
+    <div class="hud-seals hud-enemy"><span>SELLOS RIVAL</span><strong id="hud-enemy-seals">—</strong></div>
+    <div id="player-indicator" role="status"></div>
+  </div>
+  <div class="hand-workspace">
+    <div class="hand-main">
+      <h2 class="hand-heading">Tu mano</h2>
+      <p class="drag-hint" id="drag-hint" role="status" aria-live="polite">Arrastra una carta al tablero o selecciónala y usa Jugar carta.</p>
+      <div id="hand-cards"></div>
+    </div>
+    <div id="controls" aria-label="Acciones de partida">
+  <div class="controls-actions">
+    <span class="phase-actions">
+      <button class="btn primary" onclick="doAction('play')">Jugar carta</button>
+      <button class="btn" onclick="doAction('link')">Vincular</button>
+      <button class="btn" onclick="doAction('ascend')">Ascender</button>
+      <button class="btn" onclick="doAction('next_phase')">Atacar →</button>
+    </span>
+    <span class="phase-attack"><button class="btn" onclick="doAction('next_phase')">Finalizar ataque</button></span>
+    <button class="btn" onclick="doAction('end_turn')">Fin Turno</button>
+    <details class="utility-menu"><summary>Más opciones</summary>
+      <button class="btn" onclick="surrender()">Rendirse</button>
+      <button class="btn" onclick="location.reload()">Refresh</button>
+      <button class="btn" onclick="flipBoard()">🔄 Flip</button>
+      <button class="btn" onclick="window.open('/rules','_blank')">Reglas</button>
+      <button class="btn" onclick="showDecks()">Decks</button>
+      <button class="btn" onclick="showHelp()">Ayuda</button>
+    </details>
+  </div>
+</div>
+
+  </div>
+  <div id="squads-panel"><h3>Escuadrones</h3><div id="squads-list"></div></div>
+</section>
+<details class="game-details"><summary>Estado y registro</summary><div id="status-bar"></div><div id="log"></div></details>
+
+<div id="private-peek-overlay" role="dialog" aria-modal="true" aria-labelledby="private-peek-title" hidden>
+  <div class="private-peek-dialog">
+    <h2 id="private-peek-title">Mirar la reserva</h2>
+    <p id="private-peek-source"></p>
+    <p id="private-peek-message"></p>
+    <div class="private-peek-cards" id="private-peek-cards"></div>
+    <button type="button" id="private-peek-close">Continuar</button>
+  </div>
+</div>
+
+<div id="card-hover-preview" role="tooltip" hidden>
+  <img alt="" draggable="false">
+  <div class="preview-reading">
+    <h2 class="preview-name"></h2>
+    <div class="preview-stats"></div>
+    <ul class="preview-abilities"></ul>
+  </div>
+</div>
 
 <div id="card-detail">
   <span class="close" onclick="document.getElementById('card-detail').style.display='none'">X</span>
@@ -364,9 +553,10 @@ body,body.p0-turn,body.p1-turn{background:#141715;color:var(--ink);font-family:G
 <div id="victory-overlay"><h1 id="victory-title"></h1><div id="victory-stats"></div><button onclick="location.href='/'">Nueva partida</button></div>
 <div class="wait-overlay" id="wait-overlay">Esperando al oponente...</div>
 
-<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script src="/static/vendor/socket.io-4.7.2.min.js"></script>
 <script>
 const socket = io();
+const dismissedPrivatePeeks = new Set();
 // Get player info from URL params or sessionStorage
 const urlParams = new URLSearchParams(window.location.search);
 const MY_ID = parseInt(sessionStorage.getItem('nfw_player_id') || urlParams.get('pid') || '0');
@@ -378,6 +568,7 @@ if (urlParams.get('pid')) sessionStorage.setItem('nfw_player_id', urlParams.get(
 
 // Rejoin the game room on connect (new socket after page navigation)
 socket.on('connect', () => {
+  dismissedPrivatePeeks.clear();
   if (ROOM_CODE) {
     setTimeout(() => {
       socket.emit('rejoin_game', {code: ROOM_CODE, player_id: MY_ID, token: sessionStorage.getItem('nfw_token') || ''});
@@ -385,6 +576,106 @@ socket.on('connect', () => {
   }
 });
 let state = null;
+let previewSource = null;
+let pointerFocusInProgress = false;
+const cardPreview = document.getElementById('card-hover-preview');
+const previewSelector = '#hand-cards .mtg-card[data-hand-index], #board-inner .cell[data-cid]';
+
+function hideCardPreview() {
+  cardPreview.hidden = true;
+  previewSource = null;
+}
+
+function cardForPreview(source) {
+  if (!state) return null;
+  if (source.dataset.handIndex !== undefined) {
+    const index = Number(source.dataset.handIndex);
+    return (state.hand || []).find(card => card.index === index) || null;
+  }
+  const [player, layer, meridian] = (source.dataset.cid || '').split(',').map(Number);
+  return state.board?.['p' + player]?.[layer]?.[meridian] || null;
+}
+
+function showCardPreview(source) {
+  const card = cardForPreview(source);
+  if (!card) return;
+  // Native titles would obscure the illustrated preview after a short delay.
+  if (source.title) { source.setAttribute('aria-label', source.title); source.removeAttribute('title'); }
+  previewSource = source;
+  cardPreview.querySelector('img').src = '/api/card-svg/' + encodeURIComponent(card.name);
+  cardPreview.querySelector('.preview-name').textContent = card.name;
+  const hp = card.max_hp !== undefined ? card.hp + '/' + card.max_hp : card.hp;
+  const damage = card.damage_bonus ?? card.d ?? 0;
+  const links = card.link_capacity ?? card.v ?? 0;
+  const linkText = card.v_used !== undefined ? card.v_used + '/' + links : links;
+  cardPreview.querySelector('.preview-stats').textContent = card.color + ' · HP ' + hp + ' · D ' + damage + ' · V ' + linkText;
+  const list = cardPreview.querySelector('.preview-abilities');
+  list.replaceChildren();
+  const abilities = (card.abilities && card.abilities.length) ? card.abilities : ['Sin habilidades'];
+  abilities.forEach(ability => {
+    const item = document.createElement('li');
+    item.textContent = typeof ability === 'string' ? ability : (ability.description || '');
+    list.appendChild(item);
+  });
+  cardPreview.hidden = false;
+  const sourceRect = source.getBoundingClientRect();
+  const box = cardPreview.getBoundingClientRect();
+  const edge = 8, gap = 12;
+  let x = sourceRect.right + gap;
+  if (x + box.width > innerWidth - edge) x = sourceRect.left - box.width - gap;
+  x = Math.max(edge, Math.min(x, innerWidth - box.width - edge));
+  const y = Math.max(edge, Math.min(sourceRect.top + (sourceRect.height - box.height) / 2, innerHeight - box.height - edge));
+  cardPreview.style.left = x + 'px';
+  cardPreview.style.top = y + 'px';
+}
+
+document.addEventListener('pointerover', event => {
+  if (event.pointerType !== 'mouse' || event.buttons) return;
+  const source = event.target.closest(previewSelector);
+  if (source && source !== previewSource) showCardPreview(source);
+});
+document.addEventListener('pointerout', event => {
+  const source = event.target.closest(previewSelector);
+  if (source && source === previewSource && !source.contains(event.relatedTarget)) hideCardPreview();
+});
+document.addEventListener('pointerdown', () => { pointerFocusInProgress = true; hideCardPreview(); }, true);
+document.addEventListener('pointerup', () => { pointerFocusInProgress = false; }, true);
+document.addEventListener('pointercancel', () => { pointerFocusInProgress = false; hideCardPreview(); }, true);
+document.addEventListener('focusin', event => {
+  const source = event.target.closest(previewSelector);
+  if (source && !pointerFocusInProgress) showCardPreview(source);
+});
+document.addEventListener('focusout', event => {
+  if (event.target === previewSource) hideCardPreview();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') { hideCardPreview(); return; }
+  const source = event.target.closest(previewSelector);
+  if (!source || (event.key !== 'Enter' && event.key !== ' ')) return;
+  event.preventDefault();
+  const selector = source.dataset.cid !== undefined
+    ? '[data-cid="' + source.dataset.cid + '"]'
+    : '[data-hand-index="' + source.dataset.handIndex + '"]';
+  hideCardPreview();
+  source.click();
+  const replacement = document.querySelector(selector);
+  if (replacement) {
+    pointerFocusInProgress = true;
+    replacement.focus({preventScroll:true});
+    pointerFocusInProgress = false;
+  }
+});
+document.addEventListener('scroll', () => {
+  const source = previewSource;
+  if (!source || source !== document.activeElement || pointerFocusInProgress) { hideCardPreview(); return; }
+  // A keyboard-focused card can scroll into view after focusin. Follow it.
+  requestAnimationFrame(() => {
+    if (previewSource === source && source.isConnected && document.activeElement === source) showCardPreview(source);
+  });
+}, true);
+window.addEventListener('resize', hideCardPreview);
+window.addEventListener('blur', hideCardPreview);
+
 let selectedBoard = null;
 let selectedHand = null;
 let linkTarget = null;
@@ -403,18 +694,34 @@ function updateControls(s) {
 // ═══ Render ═══
 function renderBoard(s) {
   const c = document.getElementById('board-inner');
+  if (previewSource && c.contains(previewSource)) hideCardPreview();
   const topPlayer = flipped ? 0 : 1;
   const botPlayer = flipped ? 1 : 0;
   c.innerHTML = territoryHtml(topPlayer, s.seals[topPlayer], s) +
-                '<div class="frontier"><span>FRONTERA</span></div>' +
+                '<div class="frontier" data-drop-frontier><span>FRONTERA</span></div>' +
                 territoryHtml(botPlayer, s.seals[botPlayer], s);
+  renderFrontierSpies(s);
   // Post-render: apply attack targeting classes
   applyAttackTargeting();
 }
 
+function renderFrontierSpies(s) {
+  const frontier = document.querySelector('[data-drop-frontier]');
+  (s.frontier || []).forEach(spy => {
+    const card = document.createElement('a');
+    card.className = 'frontier-spy';
+    card.href = '/api/card-svg/' + encodeURIComponent(spy.name);
+    card.target = '_blank'; card.rel = 'noopener';
+    card.title = 'J' + (spy.owner + 1) + ': ' + spy.name;
+    card.textContent = 'J' + (spy.owner + 1) + ' · ' + spy.name;
+    frontier.appendChild(card);
+  });
+}
+
 function territoryHtml(player, seals, s) {
   const playerAtTop = flipped ? player === 0 : player === 1;
-  let h = '<div class="territory"><div class="territory-label">J' + (player+1) + ' — Sellos: ' + seals + ' | Mazo: ' + (s.deck_sizes ? s.deck_sizes[player] : '?') + ' cartas</div>';
+  const realm = player === MY_ID ? 'own' : 'enemy';
+  let h = '<div class="territory territory-' + realm + '"><div class="territory-label">' + (realm === 'own' ? 'TU TERRITORIO' : 'TERRITORIO RIVAL') + ' · J' + (player+1) + ' · MAZO ' + (s.deck_sizes ? s.deck_sizes[player] : '?') + '</div>';
   for (let dl = 1; dl <= 3; dl++) {
     const gameLayer = playerAtTop ? dl : 4 - dl;
     h += '<div class="row"><span class="layer-label">L' + gameLayer + '</span>';
@@ -427,52 +734,15 @@ function territoryHtml(player, seals, s) {
         const max = cell.v || 0;
         const abils = cell.abilities ? cell.abilities.map(a => a.length > 40 ? a.substring(0,37)+'...' : a).join(' | ') : '';
         const tt = cell.name + ' | ' + cell.color + ' | HP:' + cell.hp + '/' + cell.max_hp + ' | D:' + (cell.d || 0) + ' | V:' + used + '/' + max + ' | G:' + (cell.grado || '?') + (abils ? ' | ' + abils : '');
-        // Mini card on board
+        // Printed face is static; live health remains visible when damaged.
         const colorClass = cell.is_logistron ? 'logistron' : cell.color.toLowerCase();
-        const spyIcon = cell.is_spy ? '🕵️' : '';
-        const logiIcon = cell.is_logistron ? '🔌' : '';
-        const artEmoji = factionArt[cell.color] || '🎴';
-        
-        // Layer dots
-        const layerDots = [1,2,3].map(l => 
-          '<span style="display:inline-block;width:8px;height:8px;border-radius:1px;background:' + 
-          ((cell.allowed_layers||[]).includes(l) ? '#4fc3f7' : 'rgba(255,255,255,0.15)') + 
-          ';border:1px solid ' + ((cell.allowed_layers||[]).includes(l) ? '#4fc3f7' : 'rgba(255,255,255,0.2)') + 
-          ';margin-right:1px;font-size:4px;color:' + ((cell.allowed_layers||[]).includes(l) ? '#000' : 'rgba(255,255,255,0.4)') + 
-          ';text-align:center;line-height:8px">L' + l + '</span>'
-        ).join('');
-        
-        // Formation icons
-        const formIcons = [
-          {key:'triangle', icon:'△'},
-          {key:'square', icon:'□'},
-          {key:'pentagon', icon:'⬠'}
-        ].map(f => 
-          '<span style="display:inline-block;width:10px;height:10px;border-radius:1px;background:' + 
-          ((cell.allowed_formations||[]).includes(f.key) ? 'rgba(233,69,96,0.4)' : 'rgba(0,0,0,0.5)') + 
-          ';border:1px solid ' + ((cell.allowed_formations||[]).includes(f.key) ? '#e94560' : 'rgba(255,255,255,0.2)') + 
-          ';margin-right:1px;font-size:5px;color:' + ((cell.allowed_formations||[]).includes(f.key) ? '#ff6b81' : 'rgba(255,255,255,0.3)') + 
-          ';text-align:center;line-height:10px">' + f.icon + '</span>'
-        ).join('');
-        
-        h += '<div class="cell occupied mini-card ' + colorClass + sel + '" data-cid="' + cid + '" title="' + tt + '" onclick="selectBoard(\'' + cid + '\')">' +
-             '<div class="mini-card-header">' +
-               '<span class="mini-card-name">' + cell.name.substring(0, 10) + '</span>' +
-               '<span class="mini-card-v">V' + max + '</span>' +
-             '</div>' +
-             '<div class="mini-card-art icon">' + artEmoji + spyIcon + logiIcon + '</div>' +
-             '<div class="mini-card-stats">' +
-               '<span class="mini-hp">HP:' + cell.hp + '</span>' +
-               '<span class="mini-dmg">D:' + (cell.d || 0) + '</span>' +
-             '</div>' +
-             '<div class="mini-card-footer">' +
-               '<div class="mini-layers">' + layerDots + '</div>' +
-               '<div class="mini-formations">' + formIcons + '</div>' +
-             '</div>' +
-             '</div>';
+        const damageBadge = cell.hp < cell.max_hp
+          ? '<span class="board-hp">' + cell.hp + '/' + cell.max_hp + '</span>' : '';
+        h += '<div class="cell occupied mini-card ' + colorClass + sel + '" data-cid="' + cid + '" role="button" tabindex="0" aria-describedby="card-hover-preview" title="' + tt + '" onclick="selectBoard(\'' + cid + '\')">' +
+             '<img class="board-face" src="/api/card-svg/' + encodeURIComponent(cell.name) + '?variant=compact" alt="" draggable="false">' + damageBadge + '</div>';
       } else {
         const isPlayable = myTurn && !isAttack && player === MY_ID && gameLayer === 1;  // base layer; all cells remain selectable
-        h += '<div class="cell' + (isPlayable ? ' playable' : '') + '" onclick="selectBoardCell(' + player + ',' + gameLayer + ',' + m + ')"></div>';
+        h += '<div class="cell' + (isPlayable ? ' playable' : '') + '" data-drop-player="' + player + '" data-drop-layer="' + gameLayer + '" data-drop-meridian="' + m + '" onclick="selectBoardCell(' + player + ',' + gameLayer + ',' + m + ',this)"></div>';
       }
     }
     h += '</div>';
@@ -489,6 +759,7 @@ const factionArt = {
 
 function renderHand(s) {
   const div = document.getElementById('hand-cards');
+  if (previewSource && div.contains(previewSource)) hideCardPreview();
   if (!s.hand || !s.hand.length) { div.innerHTML = '<div style="color:#888;font-size:9px">Mano vacia</div>'; return; }
   div.innerHTML = s.hand.map(c => {
     const sel = selectedHand === c.index ? ' selected' : '';
@@ -520,7 +791,7 @@ function renderHand(s) {
     // Type line
     const typeLine = c.is_spy ? 'Espía' : (c.is_logistron ? 'Logistrón' : 'Unidad');
     
-    return '<div class="mtg-card ' + colorClass + sel + '" onclick="selectHand(' + c.index + ')" title="' + tooltip + '">' +
+    return '<div class="mtg-card ' + colorClass + sel + '" data-hand-index="' + c.index + '" role="button" tabindex="0" aria-describedby="card-hover-preview" onclick="selectHand(' + c.index + ')" title="' + tooltip + '">' +
       spyIcon + logiIcon +
       '<img src="/api/card-svg/' + encodeURIComponent(c.name) + '" style="width:100%; height:100%; object-fit:contain; pointer-events:none; border-radius:inherit;">' +
     '</div>';
@@ -528,33 +799,98 @@ function renderHand(s) {
   div.innerHTML += '<div style="color:#888;font-size:9px;margin-left:8px;align-self:center">Oponente: ' + (s.opponent_hand_size || 0) + ' cartas</div>';
 }
 
+// Find an actual closed link cycle; never infer a formation from proximity.
+function formationCycle(squad, player, pairs) {
+  const kind = String(squad.type || '').split('_')[0];
+  const size = {triangle: 3, square: 4, pentagon: 5}[kind];
+  if (!size || !Array.isArray(squad.members)) return [];
+  const keys = [...new Set(squad.members.map(m => player + ',' + (m.layer - 1) + ',' + m.meridian))];
+  const adj = new Map(keys.map(k => [k, new Set()]));
+  (pairs || []).forEach(({from, to}) => {
+    if (adj.has(from) && adj.has(to)) { adj.get(from).add(to); adj.get(to).add(from); }
+  });
+  function walk(start, path) {
+    const last = path[path.length - 1];
+    if (path.length === size) {
+      const layers = new Set(path.map(k => k.split(',')[1]));
+      return adj.get(last).has(start) && layers.size >= 2 ? path : null;
+    }
+    for (const next of adj.get(last)) {
+      if (!path.includes(next)) {
+        const result = walk(start, [...path, next]);
+        if (result) return result;
+      }
+    }
+    return null;
+  }
+  for (const start of keys) {
+    const cycle = walk(start, [start]);
+    if (cycle) return cycle;
+  }
+  return [];
+}
+
 function renderLinks(s) {
   const svg = document.getElementById('svg-links');
   if (!s.links_pairs || !s.links_pairs.length) { svg.innerHTML = ''; return; }
   const container = document.getElementById('board-stage');
   const rect = container.getBoundingClientRect();
-  const w = rect.width;
-  const h = rect.height;
+  const w = rect.width, h = rect.height;
   svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-  svg.style.width = w + 'px';
-  svg.style.height = h + 'px';
+  svg.style.width = w + 'px'; svg.style.height = h + 'px';
+  const boxes = new Map(), nodes = new Map();
+  document.querySelectorAll('#board-inner [data-cid]').forEach(el => {
+    el.classList.remove('formation-node', 'formation-node-own', 'formation-node-enemy');
+    el.removeAttribute('data-formation-symbol');
+    const r = el.getBoundingClientRect();
+    boxes.set(el.dataset.cid, {x:r.left - rect.left, y:r.top - rect.top, w:r.width, h:r.height});
+    nodes.set(el.dataset.cid, el);
+  });
+  [0, 1].forEach(player => {
+    ((s.squads && s.squads['p' + player]) || []).forEach(sq => {
+      const kind = String(sq.type || '').split('_')[0];
+      const symbol = {triangle:'△', square:'□', pentagon:'⬠'}[kind];
+      if (!symbol || !Array.isArray(sq.members)) return;
+      sq.members.forEach(m => {
+        const el = nodes.get(player + ',' + (m.layer - 1) + ',' + m.meridian);
+        if (el) {
+          el.classList.add('formation-node', player === MY_ID ? 'formation-node-own' : 'formation-node-enemy');
+          el.setAttribute('data-formation-symbol', symbol);
+        }
+      });
+    });
+  });
+  const center = key => { const b = boxes.get(key); return b && {x:b.x+b.w/2, y:b.y+b.h/2}; };
+  let masks = '<rect width="' + w + '" height="' + h + '" fill="white"/>';
+  boxes.forEach(b => { masks += '<rect x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '" fill="black"/>'; });
+  let areas = '';
+  [0, 1].forEach(player => {
+    ((s.squads && s.squads['p' + player]) || []).forEach(sq => {
+      const keys = formationCycle(sq, player, s.links_pairs);
+      const points = keys.map(center);
+      if (points.length < 3 || points.some(p => !p)) return;
+      // Degenerate or offscreen geometry has no honest area to tint.
+      let twiceArea = 0;
+      points.forEach((p, i) => { const q = points[(i + 1) % points.length]; twiceArea += p.x * q.y - q.x * p.y; });
+      if (Math.abs(twiceArea) < 1) return;
+      const coords = points.map(p => p.x + ',' + p.y).join(' ');
+      areas += '<polygon class="formation-area formation-' + (player === MY_ID ? 'own' : 'enemy') + '" points="' + coords + '"/>';
+    });
+  });
   let lines = '';
   s.links_pairs.forEach(lp => {
-    const elA = document.querySelector('[data-cid="' + lp.from + '"]');
-    const elB = document.querySelector('[data-cid="' + lp.to + '"]');
-    if (!elA || !elB) return;
-    const ra = elA.getBoundingClientRect();
-    const rb = elB.getBoundingClientRect();
-    const x1 = ra.left + ra.width/2 - rect.left;
-    const y1 = ra.top + ra.height/2 - rect.top;
-    const x2 = rb.left + rb.width/2 - rect.left;
-    const y2 = rb.top + rb.height/2 - rect.top;
+    const a = center(lp.from), b = center(lp.to);
+    if (!a || !b) return;
     const cross = lp.from.split(',')[0] !== lp.to.split(',')[0];
-    const logi = lp.has_logistron;
-    const cls = logi ? ' class="logi"' : (cross ? ' class="cross"' : '');
-    lines += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' + cls + '/>';
+    const cls = lp.has_logistron ? ' class="logi"' : (cross ? ' class="cross"' : '');
+    lines += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '"' + cls + '/>';
   });
-  svg.innerHTML = lines;
+  svg.innerHTML = '<defs><mask id="formation-card-mask" maskUnits="userSpaceOnUse">' + masks + '</mask></defs>' +
+                  '<g mask="url(#formation-card-mask)">' + areas + lines + '</g>';
+}
+
+function formationName(type) {
+  return ({line:'Línea', triangle:'Triángulo', square:'Cuadrado', pentagon:'Pentágono', triangle_ampliado:'Triángulo ampliado', square_ampliado:'Cuadrado ampliado', pentagon_ampliado:'Pentágono ampliado'})[type] || type;
 }
 
 function renderSquads(s) {
@@ -567,8 +903,8 @@ function renderSquads(s) {
   if (mySquads.length) {
     h += '<div style="color:#4fc3f7;font-size:10px;margin-bottom:3px">Tus escuadrones (click para atacar):</div>';
     mySquads.forEach((sq, i) => {
-      h += '<div class="squad-entry" onclick="startAttackTargeting(' + i + ')">' +
-           '<span class="type">[' + (sq.color || '?') + '] ' + sq.type + '</span> | daño:' + sq.damage + ' | pot:' + sq.potenciamiento + '</div>';
+      h += '<button type="button" class="squad-entry" onclick="startAttackTargeting(' + i + ')">' +
+           '<span class="type">[' + (sq.color || '?') + '] ' + formationName(sq.type) + '</span> | daño:' + sq.damage + ' | pot:' + sq.potenciamiento + '</button>';
     });
     // Grimoire attack button + cancel + enemy-card (node) targets
     if (window._attackSquad !== undefined) {
@@ -597,7 +933,7 @@ function renderSquads(s) {
   if (oppSquads.length) {
     h += '<div style="color:#888;font-size:10px;margin:4px 0 2px">Escuadrones enemigos:</div>';
     oppSquads.forEach(sq => {
-      h += '<div class="squad-entry" style="border-color:#555">' + sq.type + ' | daño:' + sq.damage + ' | pot:' + sq.potenciamiento + '</div>';
+      h += '<div class="squad-entry" style="border-color:#555">' + formationName(sq.type) + ' | daño:' + sq.damage + ' | pot:' + sq.potenciamiento + '</div>';
     });
   }
   list.innerHTML = h || '<div style="color:#888">Sin escuadrones</div>';
@@ -607,9 +943,9 @@ function renderSquads(s) {
     const defSquads = s.squads['p' + MY_ID] || [];
     let dh = '<p style="color:#ccc;margin-bottom:8px">El oponente esta atacando. Elige defensor:</p>';
     defSquads.forEach((sq, i) => {
-      dh += '<div class="def-opt" onclick="doAction(\'defend\',{defender_squad_index:' + i + '});document.getElementById(\'defense-popup\').style.display=\'none\'">[' + (sq.color || '?') + '] ' + sq.type + ' | daño:' + sq.damage + '</div>';
+      dh += '<button type="button" class="def-opt" onclick="doAction(\'defend\',{defender_squad_index:' + i + '});document.getElementById(\'defense-popup\').style.display=\'none\'">[' + (sq.color || '?') + '] ' + formationName(sq.type) + ' | daño:' + sq.damage + '</button>';
     });
-    dh += '<div class="def-opt" style="color:#e94560;font-weight:bold" onclick="doAction(\'defend\',{defender_squad_index:-1});document.getElementById(\'defense-popup\').style.display=\'none\'">Sin defensor (recibir daño)</div>';
+    dh += '<button type="button" class="def-opt" style="color:#e94560;font-weight:bold" onclick="doAction(\'defend\',{defender_squad_index:-1});document.getElementById(\'defense-popup\').style.display=\'none\'">Sin defensor (recibir daño)</button>';
     document.getElementById('defense-options').innerHTML = dh;
     document.getElementById('defense-popup').style.display = 'flex';
   }
@@ -621,6 +957,101 @@ function renderLog(s) {
   div.innerHTML = s.log.slice(-6).map(e => '<div class="entry">' + e + '</div>').join('');
 }
 
+function updateHudValue(id, value) {
+  const el = document.getElementById(id);
+  const next = String(value);
+  const changed = el.textContent !== '—' && el.textContent !== next;
+  el.textContent = next;
+  if (changed && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.classList.remove('hud-flash');
+    void el.offsetWidth;
+    el.classList.add('hud-flash');
+  }
+}
+document.querySelectorAll('.duel-hud strong').forEach(el => el.addEventListener('animationend', () => el.classList.remove('hud-flash')));
+
+let displayedPrivatePeek = null;
+let privatePeekPreviousFocus = null;
+let privatePeekCatalogue = null;
+const privatePeekOverlay = document.getElementById('private-peek-overlay');
+const privatePeekClose = document.getElementById('private-peek-close');
+
+function renderPrivatePeek(s) {
+  const notices = Array.isArray(s.pending_private_peeks) ? s.pending_private_peeks : [];
+  const pendingIds = new Set(notices.map(notice => notice.id));
+  dismissedPrivatePeeks.forEach(id => { if (!pendingIds.has(id)) dismissedPrivatePeeks.delete(id); });
+  const notice = notices.find(item => !dismissedPrivatePeeks.has(item.id));
+  if (!notice) {
+    privatePeekOverlay.hidden = true;
+    displayedPrivatePeek = null;
+    return;
+  }
+  if (displayedPrivatePeek === notice.id && !privatePeekOverlay.hidden) return;
+  if (privatePeekOverlay.hidden) privatePeekPreviousFocus = document.activeElement;
+  displayedPrivatePeek = notice.id;
+  document.getElementById('private-peek-source').textContent = notice.source;
+  document.getElementById('private-peek-message').textContent = notice.cards.length
+    ? (notice.cards.length === 1 ? 'La primera carta de tu reserva:' : 'Cartas en la parte superior de tu reserva:')
+    : 'Tu reserva está vacía.';
+  const cards = document.getElementById('private-peek-cards');
+  cards.replaceChildren();
+  notice.cards.forEach(name => {
+    const figure = document.createElement('figure');
+    const image = document.createElement('img');
+    image.src = '/api/card-svg/' + encodeURIComponent(name);
+    image.alt = '';
+    const caption = document.createElement('figcaption');
+    caption.textContent = name;
+    const description = document.createElement('div');
+    description.className = 'private-peek-description';
+    description.dataset.cardName = name;
+    figure.append(image, caption, description);
+    cards.appendChild(figure);
+  });
+  if (notice.cards.length) {
+    if (!privatePeekCatalogue) {
+      privatePeekCatalogue = fetch('/api/cartas').then(response => {
+        if (!response.ok) throw new Error('No se pudo cargar la descripción');
+        return response.json();
+      }).catch(() => { privatePeekCatalogue = null; return []; });
+    }
+    privatePeekCatalogue.then(allCards => {
+      if (displayedPrivatePeek !== notice.id || privatePeekOverlay.hidden) return;
+      cards.querySelectorAll('.private-peek-description').forEach(description => {
+        const definition = allCards.find(card => card.name === description.dataset.cardName);
+        if (!definition) return;
+        const stats = document.createElement('p');
+        stats.textContent = definition.color + ' · HP ' + definition.hp + ' · D ' + definition.d + ' · V ' + definition.v;
+        description.appendChild(stats);
+        (definition.abilities_detail || []).forEach(ability => {
+          const text = document.createElement('p'); text.textContent = ability.desc;
+          description.appendChild(text);
+        });
+      });
+    });
+  }
+  hideCardPreview();
+  privatePeekOverlay.hidden = false;
+  privatePeekClose.focus({preventScroll:true});
+}
+
+function dismissPrivatePeek() {
+  if (displayedPrivatePeek === null) return;
+  const id = displayedPrivatePeek;
+  dismissedPrivatePeeks.add(id);
+  if (socket.connected) socket.emit('ack_private_peek', {id});
+  renderPrivatePeek(state);
+  if (privatePeekOverlay.hidden && privatePeekPreviousFocus?.isConnected) {
+    privatePeekPreviousFocus.focus({preventScroll:true});
+  }
+}
+privatePeekClose.addEventListener('click', dismissPrivatePeek);
+document.addEventListener('keydown', event => {
+  if (privatePeekOverlay.hidden) return;
+  if (event.key === 'Escape') { event.preventDefault(); dismissPrivatePeek(); }
+  else if (event.key === 'Tab') { event.preventDefault(); privatePeekClose.focus(); }
+});
+
 function loadState(s) {
   state = s;
   const myTurn = s.active_player === MY_ID;
@@ -628,7 +1059,10 @@ function loadState(s) {
   updateControls(s);
   document.body.className = 'p' + s.active_player + '-turn';
   
-  document.getElementById('actions-counter').textContent = 'Acciones: ' + (s.actions !== undefined ? s.actions : '-');
+  document.getElementById('hud-actions-label').textContent = s.active_player === MY_ID ? 'TUS ACC.' : 'ACC. RIVAL';
+  updateHudValue('actions-counter', s.actions !== undefined ? s.actions : '—');
+  updateHudValue('hud-self-seals', s.seals[MY_ID]);
+  updateHudValue('hud-enemy-seals', s.seals[1 - MY_ID]);
   
   // Status bar with emojis (matching single-player UI)
   const statusBar = document.getElementById('status-bar');
@@ -648,7 +1082,7 @@ function loadState(s) {
   renderBoard(s);
   renderLinks(s);
   // Fallback: re-render links after layout settles
-  setTimeout(() => renderLinks(s), 300);
+  setTimeout(() => { if (state === s) renderLinks(s); }, 300);
   renderHand(s);
   renderSquads(s);
 
@@ -660,6 +1094,7 @@ function loadState(s) {
 
   renderFactionChoice(s);
   renderPoliticoSwap(s);
+  renderPrivatePeek(s);
 }
 
 // ═══ Faction effects pickers (audit #7: Saboteador/Monstruo/Político) ═══
@@ -792,6 +1227,7 @@ function selectBoard(cid) {
     linkTarget = null;
     document.getElementById('card-detail').style.display = 'none';
     renderBoard(state);
+    renderLinks(state);
     return;
   }
   selectedBoard = cid;
@@ -804,16 +1240,17 @@ function selectBoard(cid) {
     showCardDetail(cell);
   }
   renderBoard(state);
+  renderLinks(state);
 }
 
-function selectBoardCell(player, gameLayer, m) {
+function selectBoardCell(player, gameLayer, m, cell) {
   selectedBoard = null;
   linkTarget = null;
   document.getElementById('card-detail').style.display = 'none';
   if (myTurn && !isAttack) {
     // Select as play target
     document.querySelectorAll('.cell').forEach(el => el.classList.remove('playable'));
-    event.target.classList.add('playable');
+    cell.classList.add('playable');
     // Store target for play action
     window._playTarget = {player: player, gameLayer: gameLayer, meridian: m};
   }
@@ -1010,6 +1447,7 @@ function doAction(act, extraArgs = {}) {
   if (act === 'link' && !args.card_a && selectedBoard) {
     linkTarget = selectedBoard;
     renderBoard(state);
+    renderLinks(state);
     return;
   }
 
@@ -1029,8 +1467,121 @@ function flipBoard() {
   renderLinks(state);
 }
 
+// ═══ Drag a hand card to the board (mouse, pen and touch) ═══
+// The server remains authoritative for layer, adjacency, cost and other rules.
+let cardDrag = null;
+let suppressDragClick = false;
+const dragHint = document.getElementById('drag-hint');
+const normalDragHint = dragHint.textContent;
+
+function dragTargetAt(x, y, card) {
+  const hit = document.elementFromPoint(x, y);
+  if (!hit) return null;
+  if (card.is_spy) return hit.closest('[data-drop-frontier]');
+  const cell = hit.closest('.cell[data-drop-player]');
+  return cell && Number(cell.dataset.dropPlayer) === MY_ID ? cell : null;
+}
+
+function updateCardDrag() {
+  if (!cardDrag || !cardDrag.dragging) return;
+  const d = cardDrag;
+  d.ghost.style.left = d.x + 'px'; d.ghost.style.top = d.y + 'px';
+  if (d.hover) d.hover.classList.remove('drag-hover');
+  d.hover = dragTargetAt(d.x, d.y, d.card);
+  if (d.hover) d.hover.classList.add('drag-hover');
+}
+
+function dragScrollFrame() {
+  if (!cardDrag || !cardDrag.dragging) return;
+  const d = cardDrag;
+  // On phones, the hand and target may not fit in the same viewport.
+  const edge = 55;
+  if (d.y < edge) window.scrollBy(0, -14);
+  else if (d.y > innerHeight - edge) window.scrollBy(0, 14);
+  const board = document.getElementById('board-container');
+  const r = board.getBoundingClientRect();
+  if (d.y >= r.top && d.y <= r.bottom) {
+    if (d.x < r.left + 35) board.scrollLeft -= 12;
+    else if (d.x > r.right - 35) board.scrollLeft += 12;
+  }
+  updateCardDrag();
+  d.frame = requestAnimationFrame(dragScrollFrame);
+}
+
+function clearCardDrag() {
+  if (!cardDrag) return;
+  if (cardDrag.frame) cancelAnimationFrame(cardDrag.frame);
+  if (cardDrag.hover) cardDrag.hover.classList.remove('drag-hover');
+  if (cardDrag.ghost) cardDrag.ghost.remove();
+  if (cardDrag.source) cardDrag.source.classList.remove('drag-source');
+  cardDrag = null;
+}
+
+document.getElementById('hand-cards').addEventListener('pointerdown', e => {
+  if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  const source = e.target.closest('.mtg-card[data-hand-index]');
+  if (!source || !state || !myTurn || state.phase !== 'actions' || !socket.connected) return;
+  const index = Number(source.dataset.handIndex);
+  const card = state.hand.find(c => c.index === index);
+  if (!card) return;
+  clearCardDrag();
+  cardDrag = {pointerId:e.pointerId, source, index, card, startX:e.clientX, startY:e.clientY,
+              x:e.clientX, y:e.clientY, dragging:false, hover:null, ghost:null, frame:null};
+});
+
+document.addEventListener('pointermove', e => {
+  if (!cardDrag || cardDrag.pointerId !== e.pointerId) return;
+  const d = cardDrag;
+  d.x = e.clientX; d.y = e.clientY;
+  if (!d.dragging && Math.hypot(d.x - d.startX, d.y - d.startY) >= 10) {
+    d.dragging = true;
+    d.source.classList.add('drag-source');
+    document.getElementById('card-detail').style.display = 'none';
+    d.source.setPointerCapture(e.pointerId);
+    d.ghost = document.createElement('img');
+    d.ghost.className = 'drag-ghost'; d.ghost.alt = '';
+    d.ghost.src = d.source.querySelector('img').src;
+    document.body.appendChild(d.ghost);
+    dragHint.textContent = d.card.is_spy ? 'Suelta el espía en la frontera.' : 'Suelta la carta en una casilla vacía de tu tablero.';
+    d.frame = requestAnimationFrame(dragScrollFrame);
+  }
+  if (d.dragging) { e.preventDefault(); updateCardDrag(); }
+});
+
+document.addEventListener('pointerup', e => {
+  if (!cardDrag || cardDrag.pointerId !== e.pointerId) return;
+  const d = cardDrag;
+  if (!d.dragging) { clearCardDrag(); return; }
+  const target = dragTargetAt(e.clientX, e.clientY, d.card);
+  const index = d.index;
+  const args = target ? {hand_index:index, layer:target.dataset.dropLayer ? Number(target.dataset.dropLayer) : 1,
+                         meridian:target.dataset.dropMeridian ? Number(target.dataset.dropMeridian) : 0} : null;
+  suppressDragClick = true;
+  setTimeout(() => { suppressDragClick = false; }, 0);
+  clearCardDrag();
+  if (!target || !state || !myTurn || state.phase !== 'actions' || !socket.connected) {
+    dragHint.textContent = 'Movimiento cancelado. Suelta en una casilla vacía de tu tablero o en la frontera para espías.';
+    return;
+  }
+  dragHint.textContent = normalDragHint;
+  selectedHand = null; selectedBoard = null; linkTarget = null; window._playTarget = null;
+  renderHand(state);
+  socket.emit('game_action', { action: 'play', args });
+});
+
+document.addEventListener('pointercancel', e => {
+  if (cardDrag && cardDrag.pointerId === e.pointerId) { clearCardDrag(); dragHint.textContent = normalDragHint; }
+});
+document.addEventListener('click', e => {
+  if (suppressDragClick) { e.preventDefault(); e.stopImmediatePropagation(); suppressDragClick = false; }
+}, true);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && cardDrag) { clearCardDrag(); dragHint.textContent = normalDragHint; }
+});
+
 // ═══ Socket Events ═══
 socket.on('state_update', s => {
+  clearCardDrag();
   myTurn = s.active_player === MY_ID;
   isAttack = s.phase === 'attack';
   loadState(s);
@@ -1158,7 +1709,7 @@ async function toggleDeckDetail(key, el) {
   const btn = document.createElement('button');
   btn.id = 'fullscreen-btn';
   btn.title = 'Pantalla completa';
-  btn.textContent = '⛶';
+  btn.textContent = '⛶ Pantalla';
   btn.className = 'btn';
   btn.setAttribute('aria-label', 'Pantalla completa');
   btn.addEventListener('click', function() {
@@ -1179,9 +1730,9 @@ async function toggleDeckDetail(key, el) {
   function updateBtn() {
     const fs = document.fullscreenElement || document.webkitFullscreenElement;
     btn.title = fs ? 'Salir de pantalla completa' : 'Pantalla completa';
-    btn.style.background = fs ? '#e94560' : '#16213e';
-    btn.style.color = fs ? '#fff' : '#4fc3f7';
-    btn.style.borderColor = fs ? '#e94560' : '#4fc3f7';
+    btn.style.background = fs ? '#80623a' : '#302e29';
+    btn.style.color = fs ? '#fff1d5' : '#eee1c8';
+    btn.style.borderColor = fs ? '#d3b67d' : '#6c604b';
   }
   document.addEventListener('fullscreenchange', updateBtn);
   document.addEventListener('webkitfullscreenchange', updateBtn);

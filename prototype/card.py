@@ -1468,8 +1468,8 @@ MINI_SET = ALL_CARDS
 # Regla nueva: cartas entran por defecto en L1
 # Vanguardia: permite entrada directa en L2 (~30% de cartas con L2)
 # Línea de fuego: permite entrada directa en L3 (~30% de cartas con L3)
-import random as _random
-_random.seed(42)
+from random import Random as _Random
+_random = _Random(42)  # Stable card abilities without seeding gameplay randomness.
 
 _l2_cards = [c for c in ALL_CARDS if 2 in c.allowed_layers and not c.is_spy and not c.is_logistron]
 _l3_cards = [c for c in ALL_CARDS if 3 in c.allowed_layers and not c.is_spy and not c.is_logistron]

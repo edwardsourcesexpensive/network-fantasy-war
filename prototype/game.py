@@ -92,6 +92,9 @@ class GameState:
 
         # Event log for UI
         self.log: list[str] = []
+        # Private reserve views stay with their owner until acknowledged.
+        self.pending_private_peeks: dict[int, list[dict]] = {0: [], 1: []}
+        self._private_peek_sequence = 0
 
         self._build_deck(0, decklist_player0)
         self._build_deck(1, decklist_player1)
@@ -124,6 +127,20 @@ class GameState:
 
     def _log(self, msg: str):
         self.log.append(msg)
+
+    def record_private_peek(self, player: int, source: str, cards: list[str]) -> None:
+        self._private_peek_sequence += 1
+        self.pending_private_peeks[player].append({
+            "id": self._private_peek_sequence, "source": source, "cards": list(cards),
+        })
+
+    def acknowledge_private_peek(self, player: int, notice_id: int) -> bool:
+        notices = self.pending_private_peeks[player]
+        for index, notice in enumerate(notices):
+            if notice["id"] == notice_id:
+                notices.pop(index)
+                return True
+        return False
 
     def _get_color_overrides(self) -> dict[int, Color]:
         return self.modifiers.get_color_overrides(self)

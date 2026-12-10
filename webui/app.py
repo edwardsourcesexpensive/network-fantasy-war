@@ -187,6 +187,21 @@ def api_state():
         return jsonify({"error": "No active game"}), 404
     return jsonify(game_state(game))
 
+@app.route('/api/private-peek/ack', methods=['POST'])
+def api_ack_private_peek():
+    """Dismiss the current local player's pending reserve view."""
+    game = get_game()
+    if not game:
+        return jsonify({"error": "No active game"}), 404
+    data = request.get_json(silent=True)
+    notice_id = data.get('id') if isinstance(data, dict) else None
+    if type(notice_id) is not int:
+        return jsonify({"error": "Aviso inválido"}), 400
+    if not game.acknowledge_private_peek(game.active_player, notice_id):
+        return jsonify({"error": "Aviso no encontrado"}), 404
+    return jsonify({"ok": True, "state": game_state(game)})
+
+
 @app.route('/api/action', methods=['POST'])
 def api_action():
     """Execute a game action."""

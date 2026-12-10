@@ -57,26 +57,252 @@ button.secondary:hover{background:#1a3a5c}
   .panel{width:90%;max-width:500px}
   #cartas-content{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 }
+
+#cartas-modal{background:#191e1b!important}
+#decks-modal>div,#help-modal>div{background:#242923!important;border-color:#6f6248!important;color:#f0e7d3}
+#decks-modal h2,#help-modal h2,#cartas-modal h2{color:#d9bb7d!important;font:normal 23px Georgia,serif}
+#decks-modal button,#help-modal button,#cartas-modal button{width:44px;height:44px;min-width:44px;color:#d9bb7d!important;border-color:#6f6248!important}
+#cartas-content{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;align-items:start}
+.catalog-card{width:150px;color:#cfc2a9;font:11px/1.4 'Segoe UI',sans-serif}
+.catalog-card img{display:block;width:150px;height:225px;object-fit:contain}
+.catalog-status{padding:4px 2px}
+@media(max-width:480px){ #cartas-content{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))!important}.catalog-card,.catalog-card img{width:120px}.catalog-card img{height:180px}}
+
+/* Tabletop lobby: configure a game first, inspect decks second. */
+:root{--surface:#242923;--ink:#f0e7d3;--muted:#b9aa8e;--gold:#d9bb7d;--edge:#6f6248}
+body{justify-content:flex-start;background:#191e1b;color:var(--ink);font:16px/1.45 Georgia,'Times New Roman',serif;padding:clamp(20px,5vw,54px) 16px}
+h1{font-size:clamp(28px,5vw,42px);color:var(--ink);letter-spacing:.025em;margin:0;text-align:center}
+.sub{font:11px/1.4 'Segoe UI',sans-serif;color:var(--gold);letter-spacing:.19em;text-transform:uppercase;margin:8px 0 28px}
+.panel{width:min(100%,660px);max-width:660px;background:var(--surface);border:1px solid var(--edge);border-radius:5px;padding:clamp(16px,3vw,28px);box-shadow:0 12px 35px #0006}
+.panel h2{font:normal 23px Georgia,serif;color:var(--gold);margin:0 0 16px}
+.panel input,.panel button{font:600 14px 'Segoe UI',sans-serif;min-height:44px}
+.panel input{background:#171c19;border:1px solid #766a52;color:var(--ink)}
+.panel button{background:#80623a;border:1px solid #c4a56a;color:#fff;margin:6px 0;padding:10px 14px}
+.panel button:hover:not(:disabled){background:#987749}
+.panel button:disabled{opacity:.4;cursor:not-allowed}
+.panel button.secondary{background:#30372f;color:#e3d5b8;border:1px solid #746a52}
+.panel button.secondary:hover{background:#414a3e}
+button:focus-visible,input:focus-visible{outline:3px solid #f1d075;outline-offset:2px}
+.mode-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode-actions button:first-child{grid-column:1/-1}
+.mode-actions button{margin:0}
+.resource-actions{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid #5e5846;margin-top:20px;padding-top:16px}
+.resource-actions button{flex:1 1 120px;width:auto;margin:0;background:transparent;color:#ded0b2;border-color:#655f4b;font-size:12px}
+.deck-option{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:#30372f!important;color:var(--ink)!important;border:1px solid #5c5b4a!important;font:600 14px 'Segoe UI',sans-serif!important}
+.deck-option small{font-weight:400;color:#c8b99c;white-space:nowrap}
+.deck-option:hover,.deck-option.selected{background:#494b38!important;border-color:var(--gold)!important}
+.deck-option.selected{box-shadow:inset 3px 0 var(--gold)}
+.deck-preview{margin:16px 0;background:#1b211d;border:1px solid #4d5041;padding:12px;color:var(--muted);font:13px 'Segoe UI',sans-serif;min-height:60px}
+.deck-preview strong{display:block;color:var(--gold);margin-bottom:8px}
+.preview-cards{display:flex;gap:8px;overflow-x:auto}
+.preview-cards img{width:96px;height:144px;object-fit:contain;flex:none}
+.error{color:#ff9b8d}.wait-msg,.status{color:var(--muted)}
+@media(max-width:480px){.mode-actions{grid-template-columns:1fr}.mode-actions button:first-child{grid-column:auto}.preview-cards img{width:82px;height:123px}.resource-actions button{flex-basis:calc(50% - 8px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* A quiet arcane folio: illustrated masthead, engraved action panel. */
+html{background:#141714}
+body{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,500px);grid-template-rows:auto;gap:0;align-items:stretch;justify-content:center;max-width:1340px;min-height:100vh;margin:0 auto;padding:clamp(24px,5vw,64px);background:radial-gradient(ellipse at 50% 20%,#252820 0%,#171a17 66%);color:#f0e7d3}
+.lobby-masthead{grid-column:1;grid-row:1;position:relative;min-height:620px;overflow:hidden;border:1px solid #5f5743;background:#151815 url('/card-art/sellador/_m1@2x.webp') center center/cover no-repeat;box-shadow:0 18px 45px #0008}
+.lobby-masthead::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,15,13,.08) 12%,rgba(14,16,14,.38) 52%,rgba(13,16,14,.94) 100%);pointer-events:none}
+.lobby-masthead::after{content:'';position:absolute;inset:10px;border:1px solid #d3b47a55;pointer-events:none}
+.masthead-copy{position:absolute;left:clamp(28px,5vw,58px);right:30px;bottom:clamp(30px,5vw,58px);z-index:1}
+.masthead-kicker,.panel-eyebrow,.resource-label{font:600 10px/1.4 'Segoe UI',sans-serif;letter-spacing:.21em;color:#d7bc84;text-transform:uppercase}
+.masthead-kicker{margin-bottom:14px}
+.lobby-masthead h1{margin:0;color:#f6eedc;font:normal clamp(37px,5vw,64px)/1.04 Georgia,'Times New Roman',serif;text-align:left;letter-spacing:.015em;text-shadow:0 2px 16px #000}
+.masthead-rule{display:flex;align-items:center;gap:9px;color:#d7bc84;width:155px;margin:20px 0 12px;font-size:12px}
+.masthead-rule::before,.masthead-rule::after{content:'';height:1px;background:#c6a66e;flex:1}
+.lobby-masthead .sub{color:#e0d4bb;font:italic 16px/1.4 Georgia,serif;text-transform:none;letter-spacing:.02em;margin:0}
+.panel{grid-column:2;grid-row:1;align-self:stretch;width:100%;max-width:none;margin:0;background:#20241f;border:1px solid #5f5743;border-left:0;border-radius:0;padding:clamp(24px,3.5vw,46px);box-shadow:0 18px 45px #0008}
+.panel h2{font:normal clamp(24px,2.7vw,32px)/1.2 Georgia,serif;color:#f1e5cd;margin:13px 0 24px}
+.panel-eyebrow span{font-size:13px;margin-right:6px}.resource-label{margin-top:29px;color:#ad9b79}
+.mode-actions{display:flex;flex-direction:column;gap:9px}
+.panel .mode-button{display:flex;align-items:center;gap:15px;min-height:76px;text-align:left;margin:0;padding:12px 15px;border:1px solid #625e4b;background:#292d26;color:#eee5d3;box-shadow:inset 0 0 0 3px #ffffff06}
+.panel .mode-button.mode-primary{background:#49412f;border-color:#a08c62}
+.panel .mode-button:hover:not(:disabled){background:#494735;border-color:#d1b57e}
+.mode-number{width:25px;flex:0 0 25px;border-right:1px solid #9f8f6d;color:#d6bc86;font:normal 15px Georgia,serif}
+.mode-copy{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
+.mode-title{font:600 15px 'Segoe UI',sans-serif}.mode-description{font:normal 12px 'Segoe UI',sans-serif;color:#c5bba6}.mode-arrow{font:20px Georgia,serif;color:#d1b680}
+.resource-actions{border-top:1px solid #595543;margin-top:10px;padding-top:13px;gap:5px}
+.panel .resource-actions button{flex:1 1 110px;min-height:44px;margin:0;padding:8px 5px;background:transparent;border:1px solid transparent;color:#d8ccb4;font:12px 'Segoe UI',sans-serif}
+.panel .resource-actions button:hover{background:#30352d;border-color:#756b50;color:#fff}
+.deck-option{background:#292e27!important;border-color:#625e4b!important}.deck-option.selected,.deck-option:hover{background:#454735!important}
+.deck-preview{background:#191e1a;border-color:#555443}.code{color:#e5c68a}
+@media(max-width:760px){body{display:flex;flex-direction:column;gap:0;padding:12px;min-height:100vh}.lobby-masthead{width:100%;min-height:245px;background-position:center 52%}.masthead-copy{left:26px;bottom:24px}.masthead-kicker{font-size:9px;margin-bottom:8px}.lobby-masthead h1{font-size:38px}.masthead-rule{margin:10px 0 7px;width:125px}.lobby-masthead .sub{font-size:14px}.panel{width:100%;padding:24px 20px;border-left:1px solid #5f5743;border-top:0;box-shadow:0 12px 26px #0006}.panel h2{margin-bottom:18px}.panel .mode-button{min-height:66px}.resource-label{margin-top:22px}}
+@media(max-width:360px){.lobby-masthead h1{font-size:33px}.panel{padding:22px 15px}}
+
+
+.mode-description{font-size:13px;color:#d5cbb7}
+.panel .resource-actions button{font-size:13px;color:#e2d6c0}
+.deck-option.selected::after{content:'✓';color:#f2d795;font-size:16px;font-weight:bold}
+@media(max-width:760px){body.configuring .lobby-masthead{min-height:128px}body.configuring .masthead-copy{bottom:16px}body.configuring .masthead-kicker{display:none}body.configuring .lobby-masthead h1{font-size:27px;line-height:1.05}body.configuring .masthead-rule{margin:6px 0 4px;width:90px}body.configuring .sub{font-size:12px}}
+
+
+/* Game title screen: an inhabited place, not a website panel. */
+html{background:#0c0d0e}
+body{position:relative;display:grid;grid-template-columns:minmax(320px,520px) minmax(0,1fr);grid-template-rows:auto auto 1fr;justify-content:initial;align-content:start;align-items:start;gap:0;max-width:none;margin:0;min-height:100vh;padding:clamp(32px,5vw,76px) clamp(28px,6vw,90px);background:#101112;isolation:isolate}
+.menu-scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.scene-art,.scene-shade,.scene-light,.scene-motes{position:absolute;inset:0}
+.scene-art{background:#141418 url('/card-art/sellador/_m2@2x.webp') center center/cover no-repeat;transform:scale(1.035);animation:scene-breathe 28s ease-in-out infinite alternate}
+.scene-shade{background:linear-gradient(90deg,rgba(7,8,11,.96) 0%,rgba(8,9,12,.89) 25%,rgba(8,9,12,.53) 53%,rgba(7,8,10,.14) 100%),linear-gradient(0deg,rgba(6,7,9,.65),transparent 45%,rgba(7,8,10,.25))}
+.scene-light{background:radial-gradient(ellipse at 77% 42%,rgba(174,129,223,.10),transparent 40%);mix-blend-mode:screen;animation:arcane-light 8s ease-in-out infinite alternate}
+.scene-motes i{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:50%;background:#e0c394;box-shadow:0 0 7px 2px #d3ac77a0;opacity:0;animation:mote-rise var(--duration) linear var(--delay) infinite}
+.scene-sigil{position:absolute;right:8%;top:14%;width:min(33vw,440px);aspect-ratio:1;color:#cab8d4;opacity:.20;filter:drop-shadow(0 0 7px #a477b0)}
+.scene-sigil svg{width:100%;height:100%;stroke-width:.7}
+.sigil-outer,.sigil-inner{transform-origin:200px 200px}.sigil-outer{animation:sigil-turn 75s linear infinite}.sigil-inner{animation:sigil-turn 53s linear infinite reverse}
+@keyframes scene-breathe{from{transform:scale(1.035) translateX(0)}to{transform:scale(1.08) translateX(-.6%)}}
+@keyframes arcane-light{from{opacity:.25}to{opacity:.9}}
+@keyframes sigil-turn{to{transform:rotate(360deg)}}
+@keyframes mote-rise{0%{transform:translate(0,0) scale(.5);opacity:0}14%{opacity:.68}75%{opacity:.4}100%{transform:translate(28px,-33vh) scale(1.15);opacity:0}}
+.lobby-masthead{grid-column:1;grid-row:1;position:relative;min-height:0;width:auto;border:0;background:none;box-shadow:none;overflow:visible;margin:0 0 38px}
+.lobby-masthead::before,.lobby-masthead::after{display:none}
+.masthead-copy{position:static;margin:0}
+.masthead-kicker{font:600 10px/1.4 'Segoe UI',sans-serif;letter-spacing:.23em;color:#d2b98a;margin-bottom:14px}
+.lobby-masthead h1{font:normal clamp(42px,5.6vw,70px)/.98 Georgia,'Times New Roman',serif;color:#f7efdf;letter-spacing:.015em;text-shadow:0 3px 20px #000;text-align:left}
+.masthead-rule{width:190px;margin:21px 0 12px;color:#cfae77}
+.lobby-masthead .sub{font:italic 16px Georgia,serif;color:#ddd0b9}
+.panel{grid-column:1;grid-row:2;align-self:start;width:100%;max-width:520px;margin:0;border:1px solid #7e6d4c;background:rgba(17,18,17,.95);box-shadow:0 15px 45px #0009;border-radius:0;padding:25px}
+#phase-mode{background:transparent;border:0;box-shadow:none;padding:0;max-width:480px}
+#phase-mode h2{font:normal 16px Georgia,serif;letter-spacing:.04em;color:#d5c5a6;margin:0 0 16px}
+.panel-eyebrow{display:none}
+.mode-actions{display:flex;gap:0;flex-direction:column}
+.panel .mode-button,.panel .mode-button.mode-primary{position:relative;display:flex;align-items:center;gap:15px;min-height:71px;margin:0;padding:10px 8px 10px 0;border:0;border-bottom:1px solid #a8956d55;background:transparent;box-shadow:none;color:#f2e7d0;border-radius:0;text-align:left;transition:color .22s,transform .22s,border-color .22s}
+.panel .mode-button:first-child{border-top:1px solid #a8956d55}
+.panel .mode-button:hover:not(:disabled),.panel .mode-button:focus-visible{background:transparent;color:#fff;border-color:#d7b77e;transform:translateX(6px)}
+.mode-number{flex:0 0 31px;width:31px;border:0;color:#c8aa75;font:normal 15px Georgia,serif}
+.mode-title{font:normal 22px/1.1 Georgia,serif;letter-spacing:.01em}.mode-description{font:normal 12px 'Segoe UI',sans-serif;color:#c0b19a;margin-top:3px}
+.mode-arrow{font:22px Georgia,serif;color:#c9ad7c;transition:transform .2s}.mode-button:hover .mode-arrow{transform:translateX(5px)}
+.resource-label{margin-top:28px;color:#c8b795;font-size:10px}.resource-actions{display:flex;justify-content:flex-start;gap:0;border:0;margin:9px 0 0;padding:0}
+.panel .resource-actions button{flex:0 0 auto;width:auto;min-height:44px;margin:0 18px 0 0;padding:4px 0;color:#e0d1bb;border:0;background:transparent;font:13px 'Segoe UI',sans-serif}
+.panel .resource-actions button:hover{color:#fff;background:transparent;border:0;text-decoration:underline;text-underline-offset:5px}
+button:focus-visible,input:focus-visible{outline:2px solid #f2d090;outline-offset:4px}
+body.configuring .lobby-masthead{margin-bottom:25px}body.configuring .lobby-masthead h1{font-size:clamp(32px,4vw,48px)}
+body.configuring .masthead-rule,body.configuring .sub{display:none}
+@media(max-width:760px){body{display:flex;flex-direction:column;align-items:stretch;min-height:100vh;padding:36px 24px 24px}.menu-scene{position:fixed}.scene-art{background-position:60% center}.scene-shade{background:linear-gradient(90deg,rgba(7,8,11,.92),rgba(8,9,12,.63) 64%,rgba(8,9,12,.4)),linear-gradient(0deg,rgba(5,6,8,.8),transparent 65%)}.scene-sigil{width:68vw;right:-20%;top:3%;opacity:.14}.lobby-masthead{min-height:0;width:100%;margin:12px 0 32px;background:none;border:0;box-shadow:none;overflow:visible}.masthead-copy{position:static}.masthead-kicker{font-size:9px;margin:0 0 10px}.lobby-masthead h1{font-size:clamp(38px,11vw,52px)}.masthead-rule{width:145px;margin:14px 0 9px}.lobby-masthead .sub{font-size:14px}.panel,#phase-mode{width:100%;max-width:none;border:0;border-radius:0;box-shadow:none;padding:0;background:transparent}.panel:not(#phase-mode){background:rgba(17,18,17,.94);border:1px solid #746649;padding:18px}.panel .mode-button,.panel .mode-button.mode-primary{min-height:65px}.mode-title{font-size:20px}.resource-label{margin-top:22px}.panel .resource-actions button{margin-right:16px}.resource-actions{justify-content:flex-start}}
+@media(max-width:360px){body{padding:30px 17px 20px}.lobby-masthead h1{font-size:37px}.mode-title{font-size:19px}.panel .resource-actions button{margin-right:12px}}
+@media(prefers-reduced-motion:reduce){.scene-art,.scene-light,.scene-motes i,.sigil-outer,.sigil-inner{animation:none!important}.scene-motes i{opacity:.25}}
+
+
+/* A moving veil and a distinct first action give the scene a game-menu cadence. */
+.scene-fog{position:absolute;inset:35% -25% -20%;background:radial-gradient(ellipse at 67% 67%,rgba(186,168,192,.12),transparent 45%),radial-gradient(ellipse at 26% 80%,rgba(205,185,150,.08),transparent 35%);filter:blur(24px);animation:fog-drift 22s ease-in-out infinite alternate}
+@keyframes fog-drift{from{transform:translate3d(-5%,4%,0);opacity:.35}to{transform:translate3d(6%,-3%,0);opacity:.8}}
+.mode-button.mode-primary .mode-title{color:#f4dca9}
+.mode-button.mode-primary .mode-number{color:#f0d39b;text-shadow:0 0 12px #e4b96c}
+.mode-description{font-size:13px;color:#d3c4aa}
+.resource-actions{display:grid;grid-template-columns:repeat(3,max-content);justify-content:start;max-width:430px;column-gap:20px;row-gap:0}
+.panel .resource-actions button{margin:0;font-size:13px;color:#e9ddc9}
+@media(prefers-reduced-motion:reduce){.scene-fog{animation:none!important;opacity:.35}}
+
+
+/* A game-title menu: legible Latin letters with a runic/uncial character. */
+@font-face{font-family:'NFW Uncial';src:url('/static/fonts/UncialAntiqua-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'NFW Inscription';src:url('/static/fonts/CinzelDecorative-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+body{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:100vh;padding:clamp(26px,4vw,58px) clamp(20px,5vw,60px)}
+.lobby-masthead{width:100%;margin:0;text-align:center}
+.masthead-copy{text-align:center}
+.masthead-kicker{font-size:9px;letter-spacing:.25em;margin-bottom:12px}
+.lobby-masthead h1{font:normal clamp(28px,4vw,45px)/1.18 'NFW Inscription',Georgia,serif;text-align:center;letter-spacing:.04em}
+.lobby-masthead h1 br{display:none}
+.masthead-rule{margin:14px auto 9px;width:150px}
+.lobby-masthead .sub{font:italic 13px Georgia,serif;text-align:center;color:#d8cab3}
+#phase-mode{align-self:center;width:min(100%,940px);max-width:940px;margin:auto 0 0;padding:0 0 2vh;text-align:center}
+#phase-mode h2{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.game-menu-horizontal{display:flex;flex-direction:row;align-items:stretch;justify-content:center;gap:clamp(4px,2vw,30px)}
+.panel .game-menu-horizontal .mode-button,.panel .game-menu-horizontal .mode-button.mode-primary{flex:1 1 0;width:auto;min-width:0;min-height:68px;display:flex;align-items:center;justify-content:center;position:relative;margin:0;padding:12px 4px;border:0;background:transparent;box-shadow:none;color:#d9c7a6;transform:none;text-align:center;opacity:.55;transition:opacity .22s ease,color .22s ease,text-shadow .22s ease,transform .22s ease}
+.panel .game-menu-horizontal .mode-button:first-child{border:0}
+.mode-number,.mode-description,.mode-arrow{display:none}
+.mode-copy{flex:initial;display:block;min-width:0}
+.mode-title,.mode-button.mode-primary .mode-title{font:normal clamp(14px,1.5vw,18px)/1.3 'NFW Uncial',Georgia,serif;letter-spacing:.055em;color:inherit;text-transform:uppercase}
+.game-menu-horizontal .mode-button::after{content:'◆';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);font:8px Georgia,serif;color:#e4c995;opacity:0;transition:opacity .22s,text-shadow .22s}
+@media(hover:hover){.panel .game-menu-horizontal .mode-button:hover:not(:disabled){opacity:1;color:#fff1c8;text-shadow:0 0 8px #e3c386,0 0 24px #ba81b9;transform:translateY(-3px)}.game-menu-horizontal .mode-button:hover::after{opacity:1;text-shadow:0 0 8px #ead098}.panel .resource-actions button{opacity:.62;transition:opacity .22s,color .22s,text-shadow .22s}.panel .resource-actions button:hover{opacity:1;color:#fff1c8;text-shadow:0 0 9px #e3c386;text-decoration:none}}
+.panel .game-menu-horizontal .mode-button:focus-visible,.panel .resource-actions button:focus-visible{opacity:1;color:#fff1c8;text-shadow:0 0 8px #e3c386;outline:2px solid #e4c995;outline-offset:3px}
+.game-menu-horizontal .mode-button:focus-visible::after{opacity:1}
+.resource-label{margin:18px 0 0;text-align:center;font:10px 'NFW Inscription',Georgia,serif;letter-spacing:.15em;color:#c4b395}
+.resource-actions{display:flex;flex-flow:row wrap;justify-content:center;gap:0 22px;max-width:none;margin:4px auto 0}
+.panel .resource-actions button{font:13px 'NFW Uncial',Georgia,serif;letter-spacing:.03em;color:#d5c4a5;min-height:44px;margin:0}
+body.configuring .lobby-masthead{margin:0 0 25px}
+body.configuring .lobby-masthead h1{font:normal clamp(26px,3vw,36px)/1.2 'NFW Inscription',Georgia,serif}
+body.configuring .panel:not(#phase-mode){align-self:center;width:min(100%,520px);margin:0 auto}
+@media(hover:none){.panel .game-menu-horizontal .mode-button,.panel .game-menu-horizontal .mode-button.mode-primary,.panel .resource-actions button{opacity:.92;color:#f2e4c9}}
+@media(max-width:760px){body{padding:32px 16px 18px;align-items:center}.lobby-masthead{margin:4px 0 0}.lobby-masthead h1{font-size:clamp(24px,7vw,34px)}.lobby-masthead .sub{font-size:12px}.masthead-kicker{font-size:9px}.masthead-rule{margin:10px auto 8px;width:120px}#phase-mode{width:100%;margin:auto 0 0;padding-bottom:0}.game-menu-horizontal{gap:2px}.panel .game-menu-horizontal .mode-button,.panel .game-menu-horizontal .mode-button.mode-primary{min-height:64px;padding:10px 2px}.mode-title,.mode-button.mode-primary .mode-title{font-size:13px;letter-spacing:.015em}.resource-actions{gap:0 14px}.panel .resource-actions button{font-size:12px;margin:0}body.configuring .lobby-masthead{margin:0 0 18px}body.configuring .lobby-masthead h1{font-size:26px}}
+@media(max-width:360px){.lobby-masthead h1{font-size:24px}.mode-title,.mode-button.mode-primary .mode-title{font-size:12px}.resource-actions{gap:0 10px}}
+@media(prefers-reduced-motion:reduce){.panel .game-menu-horizontal .mode-button,.game-menu-horizontal .mode-button::after,.panel .resource-actions button{transition:none!important}}
+
+@media(max-width:760px){body.configuring .lobby-masthead{padding:0 38px}body.configuring .lobby-masthead h1{font-size:22px;line-height:1.15}body.configuring .lobby-masthead h1 br{display:block}}
+
+
+/* Deck selection lives inside the same world as the title screen. */
+body.configuring{padding-top:22px}
+body.configuring .lobby-masthead{margin:0 0 16px}
+body.configuring .masthead-kicker{display:none}
+body.configuring .lobby-masthead h1{font-size:clamp(24px,3vw,34px)}
+body.configuring .panel.deck-chooser:not(#phase-mode):not(.hidden){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:'title title' 'decks preview' 'action preview' 'back preview';align-items:start;column-gap:clamp(24px,4vw,52px);row-gap:10px;align-self:center;width:min(100%,1040px);max-width:1040px;margin:0 auto;padding:28px clamp(24px,4vw,46px) 32px;border:1px solid #967b504d;border-radius:0;background:linear-gradient(145deg,rgba(13,13,16,.94),rgba(18,17,21,.89));box-shadow:0 18px 70px #000a}
+.deck-chooser h2{grid-area:title;margin:0 0 15px;text-align:center;color:#eee0c4;font:normal 21px/1.3 'NFW Inscription',Georgia,serif;letter-spacing:.07em}
+.deck-chooser h2::after{content:'◆';display:block;margin:11px auto 0;color:#ad8f64;font:9px Georgia,serif}
+.deck-list{grid-area:decks;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.deck-list-label{grid-column:1/-1;margin:0 0 5px;text-align:center;color:#b9a98c;font:12px 'NFW Uncial',Georgia,serif;letter-spacing:.1em;text-transform:uppercase}
+.deck-chooser .deck-option{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:73px;margin:0;padding:12px 16px;text-align:center;border:1px solid #8c77514d!important;border-radius:0;background:rgba(31,28,30,.55)!important;color:#dbcab0!important;box-shadow:none;font:14px/1.25 'NFW Uncial',Georgia,serif!important;transition:border-color .2s,background .2s,color .2s,box-shadow .2s}
+.deck-chooser .deck-option::before{content:'✧';color:#af9872;font:13px Georgia,serif;line-height:1}
+.deck-chooser .deck-factions{font:10px/1.25 'Segoe UI',sans-serif;color:#c2b29a}
+.deck-chooser .deck-option small{font:10px 'Segoe UI',sans-serif;letter-spacing:.04em;color:#b8aa95}
+.deck-chooser .deck-option:hover,.deck-chooser .deck-option:focus-visible{background:rgba(72,57,61,.78)!important;border-color:#d2b889!important;color:#fff2d5!important;outline-offset:2px}
+.deck-chooser .deck-option.selected{background:rgba(75,56,52,.85)!important;border-color:#d8bd82!important;color:#fff2d5!important;box-shadow:inset 0 0 22px #d8b87a20,0 0 12px #d8b87a15}
+.deck-chooser .deck-option.selected::after{position:absolute;top:7px;right:9px;color:#f0d49c;font:14px Georgia,serif}
+.deck-chooser .deck-preview{grid-area:preview;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;margin:0;padding:24px 14px;border:1px solid #806b4c55;background:radial-gradient(ellipse at 50% 42%,#6d536a45,transparent 65%),rgba(9,10,13,.65);color:#b8aa95;text-align:center;font:14px/1.5 Georgia,serif}
+.deck-chooser .deck-preview strong{display:block;margin:0 0 18px;color:#d4bc91;font:12px 'NFW Uncial',Georgia,serif;letter-spacing:.1em;text-transform:uppercase}
+.deck-chooser .preview-cards{width:100%;display:flex;justify-content:center;gap:8px;overflow-x:auto;padding:2px 0 8px}
+.deck-chooser .preview-cards a{display:block;flex:0 0 auto;transition:transform .2s;outline-offset:3px}
+.deck-chooser .preview-cards a:hover,.deck-chooser .preview-cards a:focus-visible{transform:translateY(-5px)}
+.deck-chooser .preview-cards img{display:block;width:clamp(96px,10.5vw,132px);height:auto;aspect-ratio:2/3;object-fit:contain;filter:drop-shadow(0 8px 8px #0009)}
+.deck-chooser > button:not(.secondary){grid-area:action;min-height:46px;margin:5px 0 0;border:1px solid #bb9b68;background:#9b7845;color:#14120e;font:14px 'NFW Uncial',Georgia,serif;letter-spacing:.04em}
+.deck-chooser > button:not(.secondary):hover:not(:disabled){background:#d2b580;color:#14120e}
+.deck-chooser > button:not(.secondary):disabled{background:#292725;color:#aaa098;border-color:#635a4e;opacity:.65}
+.deck-chooser > button.secondary{grid-area:back;min-height:44px;margin:0;border:0;background:transparent;color:#c5b294;font:13px 'NFW Uncial',Georgia,serif}
+.deck-chooser > button.secondary:hover{background:transparent;color:#fff0d1}
+body.configuring #phase-join.deck-chooser:not(#phase-mode):not(.hidden){grid-template-areas:'title title' 'code preview' 'decks preview' 'action preview' 'back preview' 'error preview'}
+#join-code{grid-area:code;width:100%;min-height:46px;margin:0 0 6px;border:1px solid #8c775166;background:#141317;color:#f2dfbe;border-radius:0}
+#join-error{grid-area:error}
+@media(max-width:760px){body.configuring{padding:20px 14px}body.configuring .lobby-masthead{margin:0 0 14px}body.configuring .panel.deck-chooser:not(#phase-mode):not(.hidden){grid-template-columns:minmax(0,1fr);grid-template-areas:'title' 'decks' 'preview' 'action' 'back';gap:8px;padding:20px 14px 16px}body.configuring #phase-join.deck-chooser:not(#phase-mode):not(.hidden){grid-template-areas:'title' 'code' 'decks' 'preview' 'action' 'back' 'error'} .deck-chooser h2{font-size:18px;margin-bottom:4px}.deck-chooser h2::after{margin-top:7px}.deck-list{gap:6px}.deck-chooser .deck-option{min-height:59px;padding:8px 13px;font-size:13px!important}.deck-chooser .deck-preview{min-height:90px;padding:12px 8px}.deck-chooser .deck-preview strong{margin-bottom:8px;font-size:11px}.deck-chooser .preview-cards{gap:8px}.deck-chooser .preview-cards img{width:clamp(76px,24vw,96px)}.deck-chooser > button:not(.secondary){margin-top:2px}}
+@media(prefers-reduced-motion:reduce){.deck-chooser .deck-option,.deck-chooser .preview-cards a{transition:none!important}}
+
 </style>
 </head>
 <body>
+<div class="menu-scene" aria-hidden="true">
+  <div class="scene-art"></div><div class="scene-shade"></div><div class="scene-light"></div><div class="scene-fog"></div>
+  <div class="scene-motes"><i style="--x:4%;--y:91%;--delay:-2s;--duration:13s;--size:3px"></i><i style="--x:12%;--y:80%;--delay:-8s;--duration:19s;--size:2px"></i><i style="--x:23%;--y:96%;--delay:-6s;--duration:16s;--size:3px"></i><i style="--x:30%;--y:75%;--delay:-4s;--duration:21s;--size:2px"></i><i style="--x:39%;--y:88%;--delay:-11s;--duration:17s;--size:2px"></i><i style="--x:47%;--y:94%;--delay:-3s;--duration:22s;--size:3px"></i><i style="--x:56%;--y:82%;--delay:-15s;--duration:19s;--size:2px"></i><i style="--x:64%;--y:96%;--delay:-6s;--duration:15s;--size:3px"></i><i style="--x:73%;--y:88%;--delay:-12s;--duration:22s;--size:2px"></i><i style="--x:81%;--y:93%;--delay:-5s;--duration:18s;--size:3px"></i><i style="--x:89%;--y:77%;--delay:-11s;--duration:20s;--size:2px"></i><i style="--x:96%;--y:96%;--delay:-2s;--duration:16s;--size:3px"></i><i style="--x:8%;--y:56%;--delay:-8s;--duration:23s;--size:2px"></i><i style="--x:19%;--y:70%;--delay:-4s;--duration:18s;--size:2px"></i><i style="--x:34%;--y:64%;--delay:-13s;--duration:24s;--size:2px"></i><i style="--x:51%;--y:68%;--delay:-9s;--duration:17s;--size:2px"></i><i style="--x:67%;--y:72%;--delay:-3s;--duration:21s;--size:2px"></i><i style="--x:78%;--y:54%;--delay:-11s;--duration:25s;--size:2px"></i><i style="--x:93%;--y:62%;--delay:-6s;--duration:18s;--size:2px"></i><i style="--x:58%;--y:50%;--delay:-5s;--duration:22s;--size:2px"></i></div>
+  <div class="scene-sigil"><svg viewBox="0 0 400 400" focusable="false" aria-hidden="true">
+    <g class="sigil-outer" fill="none" stroke="currentColor"><circle cx="200" cy="200" r="188"/><circle cx="200" cy="200" r="178" stroke-dasharray="2 12"/><path d="M200 12V44 M200 356V388 M12 200H44 M356 200H388"/><path d="M68 68l24 24 M308 308l24 24 M332 68l-24 24 M92 308l-24 24"/></g>
+    <g class="sigil-inner" fill="none" stroke="currentColor"><circle cx="200" cy="200" r="135"/><path d="M200 65L317 267H83Z M200 335L83 133H317Z"/><circle cx="200" cy="200" r="63"/><path d="M200 133V267 M133 200H267"/></g>
+  </svg></div>
+</div>
 
-<h1>Network Fantasy War</h1>
-<div class="sub">Modo Multijugador Online</div>
+<header class="lobby-masthead">
+  <div class="masthead-copy">
+    <p class="masthead-kicker">Juego de cartas y estrategia</p>
+    <h1>Network <br>Fantasy War</h1>
+    <div class="masthead-rule" aria-hidden="true"><span>✦</span></div>
+    <p class="sub">Un mundo de vínculos y sellos</p>
+  </div>
+</header>
 
 <!-- Phase 1: Mode selection -->
 <div id="phase-mode" class="panel">
-  <h2>Elige como jugar</h2>
-  <button onclick="showSolo()" style="background:#1a3a1a;border-color:#4caf50;color:#4caf50">Jugar vs IA</button>
-  <button onclick="showCreate()">Crear sala (2 jugadores)</button>
-  <button class="secondary" onclick="showJoin()">Unirse a sala</button>
-  <div style="margin-top:12px;display:flex;gap:6px">
-    <button onclick="window.open('/rules','_blank')" style="flex:1;background:#0f3460;color:#4fc3f7;font-size:11px;padding:6px">📜 Reglas (PDF)</button>
-    <button onclick="window.open('/tutorial','_blank')" style="flex:1;background:#0f3460;color:#54ae72;font-size:11px;padding:6px">📖 Tutorial</button>
-    <button onclick="window.open('/tutorial-ataque','_blank')" style="flex:1;background:#0f3460;color:#ef5350;font-size:11px;padding:6px">⚔️ Tutorial Ataque</button>
-    <button onclick="showDecks()" style="flex:1;background:#0f3460;color:#ffd700;font-size:11px;padding:6px">📚 Ver Decks</button>
-    <button onclick="showCartas()" style="flex:1;background:#0f3460;color:#ba68c8;font-size:11px;padding:6px">🎴 Cartas</button>
-    <button onclick="showHelp()" style="flex:1;background:#0f3460;color:#4fc3f7;font-size:11px;padding:6px">❓ Ayuda</button>
+  <div class="panel-eyebrow"><span>✦</span> COMENZAR UNA PARTIDA</div>
+  <h2>Elige cómo jugar</h2>
+  <div class="mode-actions game-menu-horizontal">
+    <button class="mode-button mode-primary" onclick="showSolo()"><span class="mode-number">I</span><span class="mode-copy"><span class="mode-title">Jugar vs IA</span><span class="mode-description">Una partida en solitario</span></span><span class="mode-arrow" aria-hidden="true">→</span></button>
+    <button class="mode-button" onclick="showCreate()"><span class="mode-number">II</span><span class="mode-copy"><span class="mode-title">Crear sala</span><span class="mode-description">Invita a un oponente</span></span><span class="mode-arrow" aria-hidden="true">→</span></button>
+    <button class="mode-button" onclick="showJoin()"><span class="mode-number">III</span><span class="mode-copy"><span class="mode-title">Unirse a sala</span><span class="mode-description">Entra con un código</span></span><span class="mode-arrow" aria-hidden="true">→</span></button>
+  </div>
+  <div class="resource-label">EXPLORAR EL JUEGO</div>
+  <div class="resource-actions">
+    <button onclick="window.open('/rules','_blank')">Reglas (PDF)</button>
+    <button onclick="window.open('/tutorial','_blank')">Tutorial</button>
+    <button onclick="window.open('/tutorial-ataque','_blank')">Tutorial Ataque</button>
+    <button onclick="showDecks()">Ver Decks</button>
+    <button onclick="showCartas()">Cartas</button>
+    <button onclick="showHelp()">Ayuda</button>
   </div>
 </div>
 
@@ -123,9 +349,10 @@ button.secondary:hover{background:#1a3a5c}
 </div>
 
 <!-- Create room -->
-<div id="phase-create" class="panel hidden">
+<div id="phase-create" class="panel deck-chooser hidden">
   <h2>Crear Sala</h2>
   <div id="deck-options-host"></div>
+  <div id="deck-preview-host" class="deck-preview" aria-live="polite">Elige un mazo para ver algunas de sus cartas.</div>
   <button onclick="createRoom()" id="btn-create" disabled>Crear sala</button>
   <button class="secondary" onclick="back()">Volver</button>
 </div>
@@ -139,72 +366,121 @@ button.secondary:hover{background:#1a3a5c}
 </div>
 
 <!-- Solo vs AI -->
-<div id="phase-solo" class="panel hidden">
+<div id="phase-solo" class="panel deck-chooser hidden">
   <h2>Jugar vs IA</h2>
   <div id="deck-options-solo"></div>
+  <div id="deck-preview-solo" class="deck-preview" aria-live="polite">Elige un mazo para ver algunas de sus cartas.</div>
+  <button id="btn-solo" onclick="createSoloRoom()" disabled>Comenzar partida</button>
+  <button class="secondary" onclick="back()">Volver</button>
 </div>
 
 <!-- Join room -->
-<div id="phase-join" class="panel hidden">
+<div id="phase-join" class="panel deck-chooser hidden">
   <h2>Unirse a Sala</h2>
   <input type="text" id="join-code" placeholder="Codigo de 4 letras/digitos" maxlength="4" autocomplete="off" style="text-align:center;font-size:20px;letter-spacing:4px">
   <div id="deck-options-joiner"></div>
+  <div id="deck-preview-joiner" class="deck-preview" aria-live="polite">Elige un mazo para ver algunas de sus cartas.</div>
   <button onclick="joinRoom()" id="btn-join" disabled>Unirse</button>
   <button class="secondary" onclick="back()">Volver</button>
   <div class="error" id="join-error"></div>
 </div>
 
-<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script src="/static/vendor/socket.io-4.7.2.min.js"></script>
 <script>
 const socket = io();
 let selectedDeckHost = null;
 let selectedDeckJoiner = null;
 let decksData = null;
 
-// Load decks
+// Deck selection and previews are shared by the three game modes.
+const previewCache = new Map();
 fetch('/api/decks')
-  .then(r => r.json())
+  .then(r => { if (!r.ok) throw new Error(); return r.json(); })
   .then(d => {
     decksData = d;
-    renderDecks('deck-options-host', k => {
-      selectedDeckHost = k;
-      document.querySelectorAll('#deck-options-host .deck-option').forEach(el => el.classList.remove('selected'));
-      event.target.classList.add('selected');
-      document.getElementById('btn-create').disabled = false;
-    });
-    renderDecks('deck-options-joiner', k => {
-      selectedDeckJoiner = k;
-      document.querySelectorAll('#deck-options-joiner .deck-option').forEach(el => el.classList.remove('selected'));
-      event.target.classList.add('selected');
-      document.getElementById('btn-join').disabled = false;
+    renderDecks('host', k => { selectedDeckHost = k; document.getElementById('btn-create').disabled = false; });
+    renderDecks('joiner', k => { selectedDeckJoiner = k; document.getElementById('btn-join').disabled = false; });
+    renderDecks('solo', k => { selectedDeckSolo = k; document.getElementById('btn-solo').disabled = false; });
+  })
+  .catch(() => {
+    ['host','joiner','solo'].forEach(mode => {
+      document.getElementById('deck-options-' + mode).textContent = 'No se pudieron cargar los mazos. Recarga la página.';
     });
   });
 
-function renderDecks(containerId, onPick) {
-  if (!decksData) return;
-  const keys = Object.keys(decksData);
-  const div = document.getElementById(containerId);
-  div.innerHTML = '<p style="color:#888;font-size:11px;margin-bottom:4px">Elige tu mazo:</p>';
-  keys.forEach(k => {
-    const btn = document.createElement('div');
+function renderDecks(mode, onPick) {
+  const div = document.getElementById('deck-options-' + mode);
+  div.replaceChildren();
+  div.classList.add('deck-list');
+  const label = document.createElement('p');
+  label.textContent = 'Elige tu mazo';
+  label.className = 'deck-list-label';
+  div.appendChild(label);
+  Object.entries(decksData).forEach(([key, deck]) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
     btn.className = 'deck-option';
-    btn.textContent = decksData[k].name + ' (' + decksData[k].count + ' cartas)';
-    btn.onclick = () => onPick(k);
+    btn.setAttribute('aria-pressed', 'false');
+    const parts = deck.name.match(/^(.*?)\s*\((.*)\)$/);
+    const name = document.createElement('span'); name.className = 'deck-name'; name.textContent = parts ? parts[1] : deck.name;
+    const faction = document.createElement('span'); faction.className = 'deck-factions'; faction.textContent = parts ? '(' + parts[2] + ')' : '';
+    const count = document.createElement('small'); count.textContent = deck.count + ' cartas';
+    btn.append(name, faction, count);
+    btn.onclick = () => {
+      div.querySelectorAll('.deck-option').forEach(el => { el.classList.remove('selected'); el.setAttribute('aria-pressed', 'false'); });
+      btn.classList.add('selected'); btn.setAttribute('aria-pressed', 'true');
+      onPick(key);
+      previewDeck(mode, key);
+    };
     div.appendChild(btn);
   });
 }
 
+async function previewDeck(mode, key) {
+  const preview = document.getElementById('deck-preview-' + mode);
+  preview.dataset.deck = key;
+  preview.textContent = 'Cargando cartas…';
+  try {
+    let deck = previewCache.get(key);
+    if (!deck) {
+      const response = await fetch('/api/decks/' + encodeURIComponent(key));
+      if (!response.ok) throw new Error('No se pudo cargar');
+      deck = await response.json(); previewCache.set(key, deck);
+    }
+    if (preview.dataset.deck !== key) return;
+    preview.replaceChildren();
+    const heading = document.createElement('strong'); heading.textContent = 'Algunas cartas del mazo';
+    const cards = document.createElement('div'); cards.className = 'preview-cards';
+    const names = [...new Set(deck.cards.filter(c => !c.is_logistron).map(c => c.name))].slice(0, 3);
+    names.forEach(name => {
+      const img = document.createElement('img');
+      img.src = '/api/card-svg/' + encodeURIComponent(name) + '?variant=compact';
+      img.alt = name; img.title = name;
+      const link = document.createElement('a');
+      link.href = '/api/card-svg/' + encodeURIComponent(name);
+      link.target = '_blank'; link.rel = 'noopener'; link.setAttribute('aria-label', 'Ver carta: ' + name);
+      link.appendChild(img); cards.appendChild(link);
+    });
+    preview.append(heading, cards);
+  } catch (error) {
+    if (preview.dataset.deck === key) preview.textContent = 'No se pudo cargar la vista previa.';
+  }
+}
+
 function showCreate() {
+  document.body.classList.add('configuring');
   document.getElementById('phase-mode').classList.add('hidden');
   document.getElementById('phase-create').classList.remove('hidden');
 }
 
 function showJoin() {
+  document.body.classList.add('configuring');
   document.getElementById('phase-mode').classList.add('hidden');
   document.getElementById('phase-join').classList.remove('hidden');
 }
 
 function back() {
+  document.body.classList.remove('configuring');
   document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden'));
   document.getElementById('phase-mode').classList.remove('hidden');
 }
@@ -224,24 +500,9 @@ function joinRoom() {
 let selectedDeckSolo = null;
 
 function showSolo() {
+  document.body.classList.add('configuring');
   document.getElementById('phase-mode').classList.add('hidden');
   document.getElementById('phase-solo').classList.remove('hidden');
-  if (!decksData) return;
-  const keys = Object.keys(decksData);
-  const div = document.getElementById('deck-options-solo');
-  div.innerHTML = '<p style="color:#888;font-size:11px;margin-bottom:4px">Elige tu mazo:</p>';
-  keys.forEach(k => {
-    const btn = document.createElement('div');
-    btn.className = 'deck-option';
-    btn.textContent = decksData[k].name + ' (' + decksData[k].count + ' cartas)';
-    btn.onclick = () => {
-      selectedDeckSolo = k;
-      document.querySelectorAll('#deck-options-solo .deck-option').forEach(el => el.classList.remove('selected'));
-      btn.classList.add('selected');
-      createSoloRoom();
-    };
-    div.appendChild(btn);
-  });
 }
 
 function createSoloRoom() {
@@ -423,75 +684,35 @@ async function showCartas() {
   const modal = document.getElementById('cartas-modal');
   const content = document.getElementById('cartas-content');
   modal.style.display = 'block';
-  content.innerHTML = 'Cargando...';
+  content.textContent = 'Cargando...';
   try {
-    const r = await fetch('/api/cartas');
-    const cartas = await r.json();
-    // Sort alphabetically by name
+    const response = await fetch('/api/cartas');
+    if (!response.ok) throw new Error();
+    const cartas = await response.json();
     cartas.sort((a,b) => a.name.localeCompare(b.name));
-    let html = '';
-    const colorMap = {
-      'Saboteador': '#e94560', 'Espía': '#9b59b6', 'Monstruo': '#e67e22',
-      'Militar': '#3498db', 'Guerrero': '#e74c3c', 'Sellador': '#f1c40f',
-      'Festivo': '#1abc9c', 'Político': '#2ecc71', 'Incoloro': '#95a5a6',
-      'Naturaleza': '#27ae60', 'Alquimista': '#8e44ad', 'Sabio': '#2980b9',
-      'Logistrón': '#7f8c8d'
-    };
-    for (const c of cartas) {
-      const clr = colorMap[c.color] || '#aaa';
-      const spyIcon = c.is_spy ? '🕵️' : '';
-      const logiIcon = c.is_logistron ? '🔌' : '';
-      
-      // Layer dots
-      const layerDots = [1,2,3].map(l => 
-        '<div style="width:12px;height:12px;border-radius:2px;background:' + 
-        (c.layers.includes(l) ? '#4fc3f7' : 'rgba(255,255,255,0.15)') + 
-        ';border:1px solid ' + (c.layers.includes(l) ? '#4fc3f7' : 'rgba(255,255,255,0.2)') + 
-        ';display:flex;align-items:center;justify-content:center;font-size:6px;color:' + 
-        (c.layers.includes(l) ? '#000' : 'rgba(255,255,255,0.4)') + '">L' + l + '</div>'
-      ).join('');
-      
-      // Formation icons
-      const formIcons = [
-        {key:'triangle', icon:'△'},
-        {key:'square', icon:'□'},
-        {key:'pentagon', icon:'⬠'}
-      ].map(f => 
-        '<div style="width:16px;height:16px;border-radius:3px;background:' + 
-        (c.formations.includes(f.key) ? 'rgba(233,69,96,0.4)' : 'rgba(0,0,0,0.5)') + 
-        ';border:1px solid ' + (c.formations.includes(f.key) ? '#e94560' : 'rgba(255,255,255,0.2)') + 
-        ';display:flex;align-items:center;justify-content:center;font-size:8px;color:' + 
-        (c.formations.includes(f.key) ? '#ff6b81' : 'rgba(255,255,255,0.3)') + '">' + f.icon + '</div>'
-      ).join('');
-      
-      const typeLine = c.is_spy ? 'Espía' : (c.is_logistron ? 'Logistrón' : 'Unidad');
-      const abils = c.abilities_detail ? c.abilities_detail.map(a => {
-        const dot = a.status === 'implemented' ? '●' : a.status === 'partial' ? '◐' : '○';
-        return dot + ' ' + a.desc;
-      }).join('<br>') : (c.abilities || []).join('<br>');
-      
-      html += '<div style="width:160px;height:260px;border-radius:10px;position:relative;box-shadow:0 3px 8px rgba(0,0,0,0.4);display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(135deg,#1a1a2e 0%,#0f0f1a 100%);border:2px solid ' + clr + '">' +
-        '<div style="padding:6px;display:flex;flex-direction:column;height:100%;position:relative">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,0.4);border-radius:4px;padding:3px 6px;margin-bottom:4px">' +
-            '<span style="font-weight:bold;font-size:10px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,0.8);flex:1">' + c.name + '</span>' +
-            '<span style="width:18px;height:18px;border-radius:3px;background:#0f3460;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:9px;color:#4fc3f7;border:1px solid #4fc3f7">V' + c.v + '</span>' +
-          '</div>' +
-          '<div style="flex:1;background:rgba(0,0,0,0.3);border-radius:4px;margin-bottom:4px;display:flex;align-items:center;justify-content:center;font-size:28px;min-height:50px" class="icon">' + (factionArt[c.color] || '🎴') + '</div>' +
-          '<div style="font-size:8px;color:rgba(255,255,255,0.7);font-style:italic;margin-bottom:3px;padding:1px 3px;background:rgba(0,0,0,0.3);border-radius:2px;display:inline-block">' + typeLine + ' — ' + c.color + '</div>' +
-          '<div style="font-size:8px;color:#e0e0e0;line-height:1.25;background:rgba(0,0,0,0.3);border-radius:4px;padding:4px;min-height:30px;flex-shrink:0;max-height:50px;overflow-y:auto">' + abils + '</div>' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:3px">' +
-            '<div style="display:flex;gap:2px">' + layerDots + '</div>' +
-            '<div style="display:flex;gap:2px">' + formIcons + '</div>' +
-            '<div style="background:rgba(0,0,0,0.5);border-radius:3px;padding:1px 4px;font-weight:bold;font-size:9px;color:#fff;border:1px solid rgba(255,255,255,0.2)">' + c.hp + ' / ' + c.d + '</div>' +
-          '</div>' +
-        '</div>' +
-        (spyIcon ? '<div style="position:absolute;top:4px;right:4px;font-size:11px;z-index:5" class="icon">' + spyIcon + '</div>' : '') +
-        (logiIcon ? '<div style="position:absolute;top:4px;right:4px;font-size:11px;z-index:5" class="icon">' + logiIcon + '</div>' : '') +
-      '</div>';
-    }
-    content.innerHTML = html;
+    content.replaceChildren();
+    cartas.forEach(card => {
+      const item = document.createElement('div'); item.className = 'catalog-card';
+      const link = document.createElement('a');
+      link.href = '/api/card-svg/' + encodeURIComponent(card.name);
+      link.target = '_blank'; link.rel = 'noopener'; link.setAttribute('aria-label', 'Ver carta: ' + card.name);
+      const img = document.createElement('img');
+      img.src = link.href; img.alt = card.name; img.loading = 'lazy';
+      link.appendChild(img); item.appendChild(link);
+      if (card.abilities_detail && card.abilities_detail.length) {
+        const statuses = document.createElement('div'); statuses.className = 'catalog-status';
+        card.abilities_detail.forEach(ability => {
+          const line = document.createElement('div');
+          const symbol = ability.status === 'implemented' ? '●' : ability.status === 'partial' ? '◐' : '○';
+          line.textContent = symbol + ' ' + ability.desc;
+          statuses.appendChild(line);
+        });
+        item.appendChild(statuses);
+      }
+      content.appendChild(item);
+    });
   } catch(e) {
-    content.innerHTML = '<span style="color:#e94560">Error al cargar cartas: ' + e.message + '</span>';
+    content.textContent = 'Error al cargar cartas.';
   }
 }
 
@@ -501,7 +722,7 @@ async function showCartas() {
   btn.id = 'fullscreen-btn';
   btn.title = 'Pantalla completa';
   btn.textContent = '⛶';
-  btn.style.cssText = 'position:fixed;top:8px;right:8px;z-index:300;width:36px;height:36px;font-size:18px;background:#16213e;color:#4fc3f7;border:1px solid #4fc3f7;border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1';
+  btn.style.cssText = 'position:absolute;top:8px;right:8px;z-index:90;width:44px;height:44px;font-size:18px;background:#242923;color:#d9bb7d;border:1px solid #6f6248;border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1';
   btn.addEventListener('click', function() {
     const d = document;
     const fsEl = d.fullscreenElement || d.webkitFullscreenElement;
@@ -520,9 +741,9 @@ async function showCartas() {
   function updateBtn() {
     const fs = document.fullscreenElement || document.webkitFullscreenElement;
     btn.title = fs ? 'Salir de pantalla completa' : 'Pantalla completa';
-    btn.style.background = fs ? '#e94560' : '#16213e';
-    btn.style.color = fs ? '#fff' : '#4fc3f7';
-    btn.style.borderColor = fs ? '#e94560' : '#4fc3f7';
+    btn.style.background = fs ? '#80623a' : '#242923';
+    btn.style.color = fs ? '#fff' : '#d9bb7d';
+    btn.style.borderColor = fs ? '#c4a56a' : '#6f6248';
   }
   document.addEventListener('fullscreenchange', updateBtn);
   document.addEventListener('webkitfullscreenchange', updateBtn);

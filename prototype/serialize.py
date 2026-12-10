@@ -224,7 +224,15 @@ def serialize_state(game: 'GameState', player_id: Optional[int] = None,
             "pairs": [[a_id, b_id] for a_id, b_id in pairs],
         }
 
+    private_player = player_id if player_id is not None else game.active_player
+    state["pending_private_peeks"] = [
+        {"id": notice["id"], "source": notice["source"], "cards": list(notice["cards"])}
+        for notice in game.pending_private_peeks[private_player]
+    ]
+
     if player_id is not None:
+        # Multiplayer clients must never receive the opponent's hidden hand.
+        del state["hands"]
         state["hand"] = hand
         state["opponent_hand_size"] = opponent_hand_size
         state["player_id"] = player_id

@@ -720,7 +720,57 @@ header p{
   .seal-number{font-size:26px}
   .rules-grid{grid-template-columns:1fr}
 }
+
+/* NFW — tema de partida guiada: la misma atmósfera que el juego. */
+@font-face{font-family:'NFW Uncial';src:url('/static/fonts/UncialAntiqua-Regular.ttf') format('truetype'),url('webui/multiplayer/static/fonts/UncialAntiqua-Regular.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'NFW Inscription';src:url('/static/fonts/CinzelDecorative-Regular.ttf') format('truetype'),url('webui/multiplayer/static/fonts/CinzelDecorative-Regular.ttf') format('truetype');font-display:swap}
+:root{--bg:#101112;--panel:#201e20;--panel2:#171719;--line:#756349;--text:#f2e8d6;--muted:#c1b39c;--gold:#dfc28d;--attack:#e7c785;--defense:#9bcdd3;--target:#ec8a7e;--redirect:#d2a8e6}
+body{color:var(--text);font-family:Georgia,'Times New Roman',serif;background:linear-gradient(90deg,rgba(8,9,11,.96),rgba(11,10,13,.86)),var(--nfw-scene) center center/cover fixed no-repeat}
+h1,h2,h3,.deck-name,.eyebrow,.board-title strong,.grimoire-name{font-family:'NFW Inscription',Georgia,serif;letter-spacing:.025em}
+h1{color:#f5e6c6;font-size:clamp(25px,3vw,38px);text-shadow:0 3px 16px #000}
+header p{color:#d4c5ad}
+.panel,.board-panel,.side-panel,.rules,.grimoire{background:linear-gradient(145deg,rgba(28,27,29,.97),rgba(16,18,18,.97));border-color:#887250;border-radius:3px;box-shadow:0 12px 30px #0008}
+.scoreboard,.board-title,.combat-summary{background:linear-gradient(90deg,#302b24,#211e25,#292220);border-color:#806c4a}
+.seals,.seal-number,.vs,.eyebrow{color:#e7c88c}
+.board-wrap,.board,.board-canvas{background:#121516}
+.layer--shadow,.layer.s1,.layer.s2,.layer.s3{background:radial-gradient(ellipse at 75% 50%,#69446255,transparent 55%),repeating-linear-gradient(45deg,#c38cba15 0 1px,transparent 1px 13px),linear-gradient(90deg,#201c29,#2e222d);border-color:#876579}
+.layer--garden,.layer.j1,.layer.j2,.layer.j3{background:radial-gradient(ellipse at 22% 50%,#8b795055,transparent 55%),repeating-linear-gradient(135deg,#d1ba8615 0 1px,transparent 1px 13px),linear-gradient(90deg,#2c2b20,#172621);border-color:#8e7950}
+.layer-label{font-family:'NFW Uncial',Georgia,serif;color:#dec9a4;background:#141513c9}
+.frontier,.layer.frontier{background:linear-gradient(90deg,#302522,#4b3531,#29232d);border-color:#b89665;color:#ecd19b;box-shadow:0 0 12px #d7aa6d30;animation:nfw-frontier-glow 5s ease-in-out infinite alternate}
+@keyframes nfw-frontier-glow{from{box-shadow:0 0 4px #c99b6430}to{box-shadow:0 0 15px #e1b27770}}
+.link{stroke:#e5c785;filter:drop-shadow(0 0 3px #be914f)}
+.link.enemy{stroke:#ed9687}
+.control,.controls button{font-family:'NFW Uncial',Georgia,serif;min-height:44px;color:#eadcc2;border-color:#8d7855;background:#373127;border-radius:3px}
+.control:hover,.controls button:hover{color:#fff1d0;background:#6c5635;border-color:#e5c788}
+button:focus-visible,summary:focus-visible{outline:2px solid #f1d48e;outline-offset:3px}
+.card-modal__sheet,.modal-sheet{background:#211e20;border-color:#ac9062;color:#f2e5d0}
+.demo-card-art{display:none;flex:0 0 30px;width:30px;height:53px;object-fit:contain;pointer-events:none}
+.has-art .demo-card-art{display:block}
+.demo-node-copy{min-width:0;position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.frontier,.layer.frontier{animation:none!important}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+main{padding:16px 12px 26px}.scoreboard{margin:10px auto}.app{gap:10px}.board-title{padding:8px 12px;min-height:42px}
+.board,.board-canvas{min-height:0}.board-canvas{padding:7px;min-width:1080px}.layer{height:70px}.layer.frontier{height:34px}
+.card{height:65px;min-height:65px;width:82px;display:flex;align-items:center;gap:2px;padding:1px;border-radius:3px}
+.card .demo-node-copy{flex:1;overflow:hidden}.card .card-name{font-size:8px;line-height:1.08;padding-bottom:0;max-width:none;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.card .card-stats{font-size:8px;line-height:1.1}.card-badge,.card-role{z-index:3}
+.card.sombras{background:#372839;border-color:#aa8aaf}.card.jardin{background:#253e2d;border-color:#86a477}.card.espia{background:#423725;border-color:#d5b36f}.card.logistron{background:#38343a;border-color:#ada1ad}
+.side-panel,.rules{border-radius:3px}.combat-chip{background:#292723;border-color:#756448;color:#ebddc2}.controls .next{background:#7d6137;border-color:#cfb079;color:#fff0d0}
+@media(max-width:720px){main{padding:12px 8px}.controls button{min-height:44px}}
+
+.demo-card-art.offline-art{object-fit:cover;border:1px solid #aa9169;border-radius:2px}
+
 </style>
+<script>
+  // Conserva la visualización local del HTML sin depender del servidor.
+  const nfwScenePath = location.protocol === 'file:' ? 'webui/static/card-art/sellador/_m2@2x.webp' : '/card-art/sellador/_m2@2x.webp';
+  document.documentElement.style.setProperty('--nfw-scene', 'url("' + nfwScenePath + '")');
+  function nfwDemoArt(card) {
+    if (location.protocol !== 'file:') return '/api/card-svg/' + encodeURIComponent(card.name) + '?variant=compact';
+    const slug = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\-_ ]/g, '').replace(/[\s-]+/g, '-');
+    return 'webui/static/card-art/' + slug(card.faction) + '/' + slug(card.name) + '.webp';
+  }
+</script>
 </head>
 
 <body>
@@ -1873,9 +1923,18 @@ function buildBoard(stateName,step){
     element.innerHTML = `
       ${item.badge ? `<span class="card-badge">${item.badge}</span>` : ""}
       ${role ? `<span class="card-role">${role[0]}</span>` : ""}
-      <div class="card-name">${card.name}</div>
-      <div class="card-stats">HP ${currentHp} · D ${card.d} · V ${card.v}</div>
+      <div class="demo-node-copy"><div class="card-name">${card.name}</div>
+      <div class="card-stats">HP ${currentHp} · D ${card.d} · V ${card.v}</div></div>
     `;
+    element.setAttribute("aria-label", card.name + " · HP " + currentHp + " · D " + card.d + " · V " + card.v);
+    {
+      const art = document.createElement("img");
+      art.className = "demo-card-art" + (location.protocol === 'file:' ? ' offline-art' : ''); art.alt = "";
+      art.onload = () => element.classList.add("has-art");
+      art.onerror = () => art.remove();
+      art.src = nfwDemoArt(card);
+      element.prepend(art);
+    }
 
     element.addEventListener("click",() => showCard(item.card));
 
@@ -1884,8 +1943,9 @@ function buildBoard(stateName,step){
       .appendChild(element);
   }
 
+  const scheduledStep = current;
   requestAnimationFrame(() => {
-    requestAnimationFrame(() => drawLinks(state,step));
+    requestAnimationFrame(() => { if (current === scheduledStep) drawLinks(state,step); });
   });
 }
 

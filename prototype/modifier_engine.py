@@ -390,9 +390,13 @@ class ModifierEngine:
 
         elif effect_type == "scry":
             count = params.get("count", 2)
-            top_cards = game.decks[player][-count:] if len(game.decks[player]) >= count else game.decks[player][:]
+            top_cards = game.decks[player][-count:] if count > 0 else []
             names = [c.definition.name for c in reversed(top_cards)]
-            game._log(f"  {card.definition.name} (on_enter): mira top {len(names)}: {', '.join(names)}")
+            if params.get("private_peek"):
+                game.record_private_peek(player, card.definition.name, names)
+                game._log(f"  {card.definition.name} (on_enter): observa su reserva.")
+            else:
+                game._log(f"  {card.definition.name} (on_enter): mira top {len(names)}: {', '.join(names)}")
 
         elif effect_type == "heal_ally":
             amount = params.get("amount", 1)

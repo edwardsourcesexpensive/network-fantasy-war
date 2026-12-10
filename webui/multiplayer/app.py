@@ -24,7 +24,7 @@ rooms = {}  # code -> {players: {sid: {player_id, deck}}, game: GameState, activ
 
 def gen_code():
     """4-char room code."""
-    return ''.join(random.choices(string.ascii_uppercase + string.digits, k=4))
+    return ''.join(secrets.choice(string.ascii_uppercase + string.digits) for _ in range(4))
 
 
 def filtered_state(game, player_id, pending_attack=None):
@@ -183,7 +183,7 @@ def serve_card_svg(card_name):
     if not target:
         return "Card not found", 404
 
-    svg_data = card_to_svg(target)
+    svg_data = card_to_svg(target, compact=request.args.get('variant') == 'compact')
     from flask import Response
     return Response(svg_data, mimetype='image/svg+xml')
 
@@ -428,6 +428,23 @@ def on_rejoin(data):
     s["room_code"] = code
     emit('state_update', s, to=request.sid)
     print(f"[Room {code}] Player {player_id} rejoined (new SID: {request.sid})")
+
+
+@socketio.on('ack_private_peek')
+def on_ack_private_peek(data):
+    """A player may dismiss only their own queued reserve notification."""
+    if not isinstance(data, dict) or type(data.get('id')) is not int:
+        return
+    for room in rooms.values():
+        player = room['players'].get(request.sid)
+        game = room.get('game')
+        if not player or game is None:
+            continue
+        player_id = player['player_id']
+        if game.acknowledge_private_peek(player_id, data['id']):
+            state = filtered_state(game, player_id, room.get('pending_attack'))
+            emit('state_update', state, to=request.sid)
+        return
 
 
 @socketio.on('game_action')

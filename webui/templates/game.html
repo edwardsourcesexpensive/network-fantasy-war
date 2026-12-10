@@ -224,9 +224,31 @@ body.phase-attack .phase-attack{display:flex}
 @media (min-width: 769px) {
   .cell{flex:1 1 0;min-width:44px}
 }
+#private-peek-overlay[hidden]{display:none}
+#private-peek-overlay{position:fixed;inset:0;z-index:170;display:flex;align-items:center;justify-content:center;padding:16px;background:#090b10e8}
+.private-peek-dialog{width:min(520px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:20px;border:1px solid #c5a66c;background:#211e23;text-align:center;color:#f2e4cc}
+.private-peek-dialog h2{margin:3px 0 8px;color:#ebd29f;font:20px Georgia,serif}
+.private-peek-dialog p{margin:6px 0 12px;font:14px/1.4 Georgia,serif}
+.private-peek-cards{display:flex;justify-content:center;gap:10px;overflow-x:auto}
+.private-peek-cards figure{flex:0 0 auto;margin:0;max-width:240px}
+.private-peek-cards img{display:block;width:min(215px,45vw,31vh);height:auto;aspect-ratio:2/3;object-fit:contain}
+.private-peek-cards figcaption{margin-top:6px;color:#f1dfbb;font:15px Georgia,serif}
+.private-peek-description{margin:7px 0 0;text-align:left;color:#e9dcc8;font:13px/1.35 'Segoe UI',sans-serif}
+.private-peek-description p{margin:4px 0;font:inherit;color:inherit}
+#private-peek-close{min-height:44px;min-width:130px;margin-top:16px;padding:8px 22px;background:#8b6a3d;border:1px solid #d1b37a;color:#fff3d6;font:14px Georgia,serif;cursor:pointer}
+#private-peek-close:focus-visible{outline:2px solid #ffe2a3;outline-offset:3px}
 </style>
 </head>
 <body class="phase-actions">
+<div id="private-peek-overlay" role="dialog" aria-modal="true" aria-labelledby="private-peek-title" hidden>
+  <div class="private-peek-dialog">
+    <h2 id="private-peek-title">Mirar la reserva</h2>
+    <p id="private-peek-source"></p>
+    <p id="private-peek-message"></p>
+    <div class="private-peek-cards" id="private-peek-cards"></div>
+    <button type="button" id="private-peek-close">Continuar</button>
+  </div>
+</div>
 <div id="app">
  <div class="header">
   <h1>⚔️ Network Fantasy War</h1>
@@ -407,6 +429,67 @@ async function startMatch() {
   }
 }
 
+let displayedPrivatePeek = null;
+let privatePeekPreviousFocus = null;
+const privatePeekOverlay = document.getElementById('private-peek-overlay');
+const privatePeekClose = document.getElementById('private-peek-close');
+
+function renderPrivatePeek(s) {
+  const notice = (gameMode === 'ai' && s.active_player !== 0) ? null : (s.pending_private_peeks || [])[0];
+  if (!notice) { privatePeekOverlay.hidden = true; displayedPrivatePeek = null; return; }
+  if (!privatePeekOverlay.hidden && displayedPrivatePeek === notice.id) return;
+  if (privatePeekOverlay.hidden) privatePeekPreviousFocus = document.activeElement;
+  displayedPrivatePeek = notice.id;
+  document.getElementById('private-peek-source').textContent = notice.source;
+  document.getElementById('private-peek-message').textContent = notice.cards.length
+    ? (notice.cards.length === 1 ? 'La primera carta de tu reserva:' : 'Cartas en la parte superior de tu reserva:')
+    : 'Tu reserva está vacía.';
+  const cards = document.getElementById('private-peek-cards');
+  cards.replaceChildren();
+  notice.cards.forEach(name => {
+    const figure = document.createElement('figure');
+    const image = document.createElement('img'); image.src = '/api/card-svg/' + encodeURIComponent(name); image.alt = '';
+    const caption = document.createElement('figcaption'); caption.textContent = name;
+    const description = document.createElement('div'); description.className = 'private-peek-description'; description.dataset.cardName = name;
+    figure.append(image, caption, description); cards.appendChild(figure);
+  });
+  const deckKey = s.active_player === 0 ? playerDeck1 : playerDeck2;
+  if (notice.cards.length && deckKey) {
+    api('/api/decks/' + encodeURIComponent(deckKey)).then(deck => {
+      if (privatePeekOverlay.hidden || displayedPrivatePeek !== notice.id) return;
+      cards.querySelectorAll('.private-peek-description').forEach(description => {
+        const card = deck.cards.find(c => c.name === description.dataset.cardName);
+        if (!card) return;
+        const stats = document.createElement('p'); stats.textContent = card.color + ' · HP ' + card.hp + ' · D ' + card.d + ' · V ' + card.v;
+        description.appendChild(stats);
+        (card.abilities || []).forEach(ability => { const text = document.createElement('p'); text.textContent = ability; description.appendChild(text); });
+      });
+    }).catch(() => {});
+  }
+  privatePeekOverlay.hidden = false;
+  privatePeekClose.focus({preventScroll:true});
+}
+
+async function dismissPrivatePeek() {
+  if (displayedPrivatePeek === null || privatePeekClose.disabled) return;
+  privatePeekClose.disabled = true;
+  try {
+    const result = await api('/api/private-peek/ack', {id: displayedPrivatePeek});
+    loadState(result.state);
+    if (privatePeekOverlay.hidden && privatePeekPreviousFocus?.isConnected) privatePeekPreviousFocus.focus({preventScroll:true});
+  } catch (error) {
+    document.getElementById('private-peek-message').textContent = 'No se pudo cerrar el aviso. Inténtalo de nuevo.';
+  } finally {
+    privatePeekClose.disabled = false;
+  }
+}
+privatePeekClose.addEventListener('click', dismissPrivatePeek);
+document.addEventListener('keydown', event => {
+  if (privatePeekOverlay.hidden) return;
+  if (event.key === 'Escape') { event.preventDefault(); dismissPrivatePeek(); }
+  else if (event.key === 'Tab') { event.preventDefault(); privatePeekClose.focus(); }
+});
+
 function loadState(s) {
   state = s;
   document.body.className = 'phase-' + s.phase + ' p' + s.active_player + '-turn';
@@ -420,6 +503,7 @@ function loadState(s) {
   updatePlayerIndicator(s);
   renderFactionChoice(s);
   renderPoliticoSwap(s);
+  renderPrivatePeek(s);
 }
 
 // ═══ Faction effects pickers (audit #7: Saboteador/Monstruo/Político) ═══

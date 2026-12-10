@@ -665,7 +665,66 @@
         padding: 9px;
       }
     }
-  </style>
+
+/* NFW — tema de partida guiada: la misma atmósfera que el juego. */
+@font-face{font-family:'NFW Uncial';src:url('/static/fonts/UncialAntiqua-Regular.ttf') format('truetype'),url('webui/multiplayer/static/fonts/UncialAntiqua-Regular.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'NFW Inscription';src:url('/static/fonts/CinzelDecorative-Regular.ttf') format('truetype'),url('webui/multiplayer/static/fonts/CinzelDecorative-Regular.ttf') format('truetype');font-display:swap}
+:root{--bg:#101112;--panel:#201e20;--panel2:#171719;--line:#756349;--text:#f2e8d6;--muted:#c1b39c;--gold:#dfc28d;--attack:#e7c785;--defense:#9bcdd3;--target:#ec8a7e;--redirect:#d2a8e6}
+body{color:var(--text);font-family:Georgia,'Times New Roman',serif;background:linear-gradient(90deg,rgba(8,9,11,.96),rgba(11,10,13,.86)),var(--nfw-scene) center center/cover fixed no-repeat}
+h1,h2,h3,.deck-name,.eyebrow,.board-title strong,.grimoire-name{font-family:'NFW Inscription',Georgia,serif;letter-spacing:.025em}
+h1{color:#f5e6c6;font-size:clamp(25px,3vw,38px);text-shadow:0 3px 16px #000}
+header p{color:#d4c5ad}
+.panel,.board-panel,.side-panel,.rules,.grimoire{background:linear-gradient(145deg,rgba(28,27,29,.97),rgba(16,18,18,.97));border-color:#887250;border-radius:3px;box-shadow:0 12px 30px #0008}
+.scoreboard,.board-title,.combat-summary{background:linear-gradient(90deg,#302b24,#211e25,#292220);border-color:#806c4a}
+.seals,.seal-number,.vs,.eyebrow{color:#e7c88c}
+.board-wrap,.board,.board-canvas{background:#121516}
+.layer--shadow,.layer.s1,.layer.s2,.layer.s3{background:radial-gradient(ellipse at 75% 50%,#69446255,transparent 55%),repeating-linear-gradient(45deg,#c38cba15 0 1px,transparent 1px 13px),linear-gradient(90deg,#201c29,#2e222d);border-color:#876579}
+.layer--garden,.layer.j1,.layer.j2,.layer.j3{background:radial-gradient(ellipse at 22% 50%,#8b795055,transparent 55%),repeating-linear-gradient(135deg,#d1ba8615 0 1px,transparent 1px 13px),linear-gradient(90deg,#2c2b20,#172621);border-color:#8e7950}
+.layer-label{font-family:'NFW Uncial',Georgia,serif;color:#dec9a4;background:#141513c9}
+.frontier,.layer.frontier{background:linear-gradient(90deg,#302522,#4b3531,#29232d);border-color:#b89665;color:#ecd19b;box-shadow:0 0 12px #d7aa6d30;animation:nfw-frontier-glow 5s ease-in-out infinite alternate}
+@keyframes nfw-frontier-glow{from{box-shadow:0 0 4px #c99b6430}to{box-shadow:0 0 15px #e1b27770}}
+.link{stroke:#e5c785;filter:drop-shadow(0 0 3px #be914f)}
+.link.enemy{stroke:#ed9687}
+.control,.controls button{font-family:'NFW Uncial',Georgia,serif;min-height:44px;color:#eadcc2;border-color:#8d7855;background:#373127;border-radius:3px}
+.control:hover,.controls button:hover{color:#fff1d0;background:#6c5635;border-color:#e5c788}
+button:focus-visible,summary:focus-visible{outline:2px solid #f1d48e;outline-offset:3px}
+.card-modal__sheet,.modal-sheet{background:#211e20;border-color:#ac9062;color:#f2e5d0}
+.demo-card-art{display:none;flex:0 0 30px;width:30px;height:53px;object-fit:contain;pointer-events:none}
+.has-art .demo-card-art{display:block}
+.demo-node-copy{min-width:0;position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.frontier,.layer.frontier{animation:none!important}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+header{padding:18px 20px 8px}header p{font-size:13px;line-height:1.4}
+.app{padding:5px 20px 26px;gap:12px;grid-template-columns:minmax(650px,1.7fr) minmax(300px,.78fr)}
+.scoreboard{padding:9px 14px}.board-wrap{min-height:0;padding:8px}.board{grid-template-rows:repeat(3,70px) 34px repeat(3,70px);gap:3px}
+.layer{border-radius:2px}.node{min-height:64px;height:64px;border-radius:3px;padding:2px;display:flex;align-items:center;gap:2px;background:#211d20;font-size:.63rem;font-weight:600}
+.node.garden{background:#283d2c;border-color:#88a474}.node.shadow{background:#362b39;border-color:#b794ba}.node.spy{background:#403525;border-color:#d0af72}.node.logistron{background:#343239;border-color:#a999ad}
+.node .demo-node-copy{flex:1;display:flex;flex-direction:column;justify-content:center;max-height:60px;overflow:hidden}.node .demo-node-name{font-size:9px;line-height:1.08;overflow-wrap:anywhere}.node .demo-node-copy small{font-size:8px;line-height:1.05;margin-top:2px}
+.node em{position:absolute;bottom:1px;right:2px;background:#4c2221;padding:1px 2px;z-index:3}
+.tutorial-panel{padding:15px}.legend{padding:9px 12px}.event-box,.card-info,.counter{border-color:#77664c;background:#1d1c1b}
+#stepTitle{font-size:1.13rem;color:#e8d3aa}#stepText{color:#e3d8c5}.eyebrow{color:#d8be8e}
+@media(max-width:980px){.app{grid-template-columns:1fr}}
+@media(max-width:560px){header,.app{padding-left:10px;padding-right:10px}.board-wrap{padding:6px}.scoreboard{padding:8px}.control{min-height:44px}}
+
+
+.demo-formation{fill:#dfc076;fill-opacity:.29;stroke:#f3d58c;stroke-opacity:.75;stroke-width:5;stroke-linejoin:round;pointer-events:none}
+.demo-formation.shadow{fill:#c18ecc;stroke:#e5b1ee}
+.node.demo-formation-node::after{content:'△';position:absolute;top:1px;left:1px;z-index:4;width:18px;height:18px;border-radius:50%;background:#29221be8;border:1px solid #e6c57f;color:#ffe3a0;font:bold 13px/17px Georgia,serif;pointer-events:none}
+.node.shadow.demo-formation-node::after{border-color:#e0a5e7;color:#f9d6ff;background:#291b2de8}
+
+.demo-card-art.offline-art{object-fit:cover;border:1px solid #aa9169;border-radius:2px}
+
+</style>
+<script>
+  // Conserva la visualización local del HTML sin depender del servidor.
+  const nfwScenePath = location.protocol === 'file:' ? 'webui/static/card-art/sellador/_m2@2x.webp' : '/card-art/sellador/_m2@2x.webp';
+  document.documentElement.style.setProperty('--nfw-scene', 'url("' + nfwScenePath + '")');
+  function nfwDemoArt(card) {
+    if (location.protocol !== 'file:') return '/api/card-svg/' + encodeURIComponent(card.name) + '?variant=compact';
+    const slug = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\-_ ]/g, '').replace(/[\s-]+/g, '-');
+    return 'webui/static/card-art/' + slug(card.faction) + '/' + slug(card.name) + '.webp';
+  }
+</script>
 </head>
 
 <body>
@@ -2359,10 +2418,19 @@
           : "";
 
         button.innerHTML = `
-          ${node.name}
-          <small>${node.stat}<br>${node.row} · m${node.col}</small>
+          <span class="demo-node-copy"><span class="demo-node-name">${node.name}</span>
+          <small>${node.stat}<br>${node.row} · m${node.col}</small></span>
           ${damageText}
         `;
+        button.setAttribute("aria-label", card.name + " · " + node.row + " · meridiano " + node.col);
+        {
+          const art = document.createElement("img");
+          art.className = "demo-card-art" + (location.protocol === 'file:' ? ' offline-art' : ''); art.alt = "";
+          art.onload = () => button.classList.add("has-art");
+          art.onerror = () => art.remove();
+          art.src = nfwDemoArt(card);
+          button.prepend(art);
+        }
 
         button.addEventListener("click", () => {
           document.querySelectorAll(".node.selected")
@@ -2384,6 +2452,7 @@
     }
 
     function drawLinks(state) {
+      document.querySelectorAll(".node.demo-formation-node").forEach(node => node.classList.remove("demo-formation-node"));
       svg.innerHTML = "";
 
       const boardRect = board.getBoundingClientRect();
@@ -2391,6 +2460,25 @@
       const height = boardRect.height;
 
       svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+
+      // Ilumina únicamente triángulos cerrados por vínculos aliados reales.
+      const eligible = Object.values(state.nodes).filter(n => n.type === "garden" || n.type === "shadow");
+      const linked = (a, b) => state.links.some(l => l.type === "ally" && ((l.a === a && l.b === b) || (l.a === b && l.b === a)));
+      for (let i = 0; i < eligible.length; i++) for (let j = i + 1; j < eligible.length; j++) for (let k = j + 1; k < eligible.length; k++) {
+        const trio = [eligible[i], eligible[j], eligible[k]];
+        if (!trio.every(n => n.type === trio[0].type) || new Set(trio.map(n => n.row)).size < 2 ||
+            !linked(trio[0].id, trio[1].id) || !linked(trio[1].id, trio[2].id) || !linked(trio[2].id, trio[0].id)) continue;
+        const els = trio.map(n => document.getElementById(`node-${n.id}`));
+        if (els.some(el => !el)) continue;
+        const points = els.map(el => { const r = el.getBoundingClientRect(); return [r.left + r.width/2 - boardRect.left, r.top + r.height/2 - boardRect.top]; });
+        const area = points[0][0]*(points[1][1]-points[2][1]) + points[1][0]*(points[2][1]-points[0][1]) + points[2][0]*(points[0][1]-points[1][1]);
+        if (Math.abs(area) < 1) continue;
+        const polygon = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+        polygon.setAttribute("class", "demo-formation " + trio[0].type);
+        polygon.setAttribute("points", points.map(p => p.join(",")).join(" "));
+        svg.appendChild(polygon);
+        els.forEach(el => el.classList.add("demo-formation-node"));
+      }
 
       state.links.forEach(connection => {
         const from = document.getElementById(`node-${connection.a}`);
@@ -2486,7 +2574,8 @@
         ? state.activeEffects.join(" · ")
         : "Sin efectos persistentes.";
 
-      requestAnimationFrame(() => drawLinks(state));
+      const scheduledStep = currentStep;
+      requestAnimationFrame(() => { if (currentStep === scheduledStep) drawLinks(state); });
 
       document.querySelector(".legend").setAttribute("data-effects", effects);
     }
