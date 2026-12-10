@@ -42,6 +42,12 @@ def index():
 def mp_game():
     return render_template('mp-game.html')
 
+@app.route('/game-assets/reserve-choices.js')
+def reserve_choices_script():
+    from flask import send_from_directory
+    return send_from_directory(os.path.join(os.path.dirname(os.path.dirname(__file__)), 'static'),
+                               'reserve-choices.js', max_age=0)
+
 @app.route('/api/decks')
 def api_decks():
     from collections import Counter
@@ -326,6 +332,7 @@ def on_create_solo(data):
     deck1 = DECKS[deck_key][:]
     deck2 = DECKS[ai_deck_key][:]
     game = GameState(deck1, deck2)
+    game.interactive_choice_players = {0}
     game.start_turn()
     game.entry_phase(auto_resolve=False)  # P0 human — Político picker
     room["game"] = game
@@ -372,6 +379,7 @@ def on_join(data):
     deck2 = DECKS[joiner["deck"]][:]
 
     game = GameState(deck1, deck2)
+    game.interactive_choice_players = {0, 1}
     game.start_turn()
     game.entry_phase(auto_resolve=False)  # P0 human — Político picker
     room["game"] = game
@@ -472,6 +480,10 @@ def on_action(data):
     action = data.get('action')
     args = data.get('args', {})
 
+    if game.pending_card_choices and action not in ('resolve_card_choice', 'surrender'):
+        emit('error', {"message": "Resuelve la elección de carta pendiente primero."})
+        return
+
     # Pending faction/politico choices must be resolved first (audit #7)
     if action != 'surrender' and (
             getattr(game, "pending_faction_choices", None)
@@ -487,7 +499,10 @@ def on_action(data):
     result = {}
     err = None
 
-    if action == 'play':
+    if action == 'resolve_card_choice':
+        err = game.resolve_card_choice(player_id, args)
+
+    elif action == 'play':
         hi = args.get('hand_index', 0)
         layer = args.get('layer', 1)
         meridian = args.get('meridian', 0)
@@ -513,8 +528,8 @@ def on_action(data):
             pb = _parse_cell(cb)
             cid_a = game.board.cells[pa[0]][pa[1]][pa[2]] if pa else None
             cid_b = game.board.cells[pb[0]][pb[1]][pb[2]] if pb else None
-            card_a = game.all_cards.get(cid_a) if cid_a else None
-            card_b = game.all_cards.get(cid_b) if cid_b else None
+            card_a = game.all_cards.get(cid_a) if cid_a is not None else None
+            card_b = game.all_cards.get(cid_b) if cid_b is not None else None
             if card_a and card_b:
                 err = game.link_cards(player_id, card_a, card_b)
             else:
@@ -528,7 +543,7 @@ def on_action(data):
             li, m = int(parts[1]), int(parts[2])
             if 0 <= li < 3 and 0 <= m < 15:
                 cell_cid = game.board.cells[player_id][li][m]
-                card = game.all_cards.get(cell_cid) if cell_cid else None
+                card = game.all_cards.get(cell_cid) if cell_cid is not None else None
         except (ValueError, TypeError, IndexError):
             card = None
         if card:
@@ -544,7 +559,7 @@ def on_action(data):
             li, m = int(parts[1]), int(parts[2])
             if 0 <= li < 3 and 0 <= m < 15:
                 cell_cid = game.board.cells[player_id][li][m]
-                card = game.all_cards.get(cell_cid) if cell_cid else None
+                card = game.all_cards.get(cell_cid) if cell_cid is not None else None
         except (ValueError, TypeError, IndexError):
             card = None
         direction = args.get('direction', 0)

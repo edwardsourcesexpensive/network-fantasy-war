@@ -37,10 +37,25 @@ def entry_phase(game: GameState, auto_resolve: bool = True) -> None:
     for the host to render a picker, then apply_politico_swap().
     """
     player = game.active_player
-    game.pending_politico_swap = None
-    squads = game.get_player_squads(player)
+    resume = game._entry_resume
+    if resume:
+        if game.pending_card_choices:
+            return
+        squads = resume['squads']
+        auto_resolve = resume['auto_resolve']
+        start_index = resume['next_index']
+    else:
+        game.pending_politico_swap = None
+        squads = game.get_player_squads(player)
+        start_index = 0
 
-    game.modifiers.dispatch_squad_hook("start_of_turn", game)
+    next_index = game.modifiers.dispatch_squad_hook("start_of_turn", game, start_index=start_index)
+    if next_index is not None:
+        game._entry_resume = {'squads': squads, 'auto_resolve': auto_resolve, 'next_index': next_index}
+        from .reserve_choices import resolve_automatic_choices
+        resolve_automatic_choices(game)
+        return
+    game._entry_resume = None
 
     # Military faction: free ascension
     for squad in squads:
@@ -214,6 +229,9 @@ def _end_game(game: GameState, winner: int) -> None:
     """End the game with the given winner."""
     game.game_over = True
     game.winner = winner
+    game.pending_card_choices.clear()
+    game._deferred_reserve_shuffles.clear()
+    game._entry_resume = None
     game._log(f"═══ ¡JUGADOR {winner + 1} HA GANADO! El grimorio enemigo ha sido destruido. ═══")
 
 

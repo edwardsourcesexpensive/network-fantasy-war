@@ -68,10 +68,15 @@ def test_active_investigador_sees_three_privately(player):
 
 def test_five_card_active_peek_is_private_and_in_deck_order():
     game = game_for()
+    game.interactive_choice_players = {0}
     reserve = set_reserve(game, 0)
     card = play(game, 0, "Burócrata Imperial", 107)
     assert game.use_ability(0, card, 0) is None
-    assert_private_notice(game, 0, "Burócrata Imperial", list(reversed(reserve)))
+    owner = serialize_state(game, player_id=0)
+    opponent = serialize_state(game, player_id=1)
+    assert [c['name'] for c in owner['pending_card_choice']['cards']] == list(reversed(reserve))
+    assert opponent['pending_card_choice'] is None
+    assert all(name not in json.dumps(opponent, ensure_ascii=False) for name in reserve)
 
 
 def test_on_enter_aprendiz_laboratorio_reveals_only_top_card_privately():
@@ -81,15 +86,20 @@ def test_on_enter_aprendiz_laboratorio_reveals_only_top_card_privately():
     assert_private_notice(game, 0, "Aprendiz de Laboratorio", [reserve[-1]])
 
 
-def test_start_of_turn_bibliotecaria_peek_is_private_even_after_draw():
+def test_start_of_turn_bibliotecaria_choice_is_private_before_draw():
     game = game_for()
+    game.interactive_choice_players = {0}
     card = play(game, 0, "Bibliotecaria de los Ecos", 102, 0)
     teammate = play(game, 0, "Investigador", 103, 2)
     assert game.link_cards(0, card, teammate) is None
     reserve = set_reserve(game, 0)
     game.start_turn()
     game.entry_phase()
-    assert_private_notice(game, 0, "Bibliotecaria de los Ecos", list(reversed(reserve[-2:])))
+    owner = serialize_state(game, player_id=0)
+    opponent = serialize_state(game, player_id=1)
+    assert [c['name'] for c in owner['pending_card_choice']['cards']] == list(reversed(reserve[-2:]))
+    assert opponent['pending_card_choice'] is None
+    assert all(name not in json.dumps(opponent, ensure_ascii=False) for name in reserve[-2:])
 
 
 def test_active_peek_empty_reserve_does_not_expose_or_crash():

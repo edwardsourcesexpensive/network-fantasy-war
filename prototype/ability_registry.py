@@ -588,7 +588,8 @@ class AbilityRegistry:
             m = re.search(r'mira\s+(\d+)', desc)
             if m: count = int(m.group(1))
             return [Modifier(source_card_id=cid, hook="start_of_turn", effect_type="scry", layer="self",
-                    params={"count": count, **_ability_params(ability)})]
+                    params={"count": count, "choose_bottom": "pon 1 al fondo" in desc,
+                            **_ability_params(ability)})]
         self._add("sot: scry", _sot_scry)
 
         def _sot_auto_ascend(desc, ability, cid):
@@ -1028,6 +1029,7 @@ class AbilityRegistry:
             if m: count = int(m.group(1))
             elif first_own or "carta superior" in desc: count = 1
             params = {"count": count}
+            if "cualquier reserva" in desc: params["choose_reserve"] = True
             return [Modifier(source_card_id=cid, hook="on_enter", effect_type="scry", layer="self",
                     params=params)]
         self._add("on_enter: scry", _oe_scry)

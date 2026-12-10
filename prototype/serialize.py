@@ -43,7 +43,7 @@ def serialize_state(game: 'GameState', player_id: Optional[int] = None,
             row = []
             for m in range(15):
                 cid = game.board.cells[p][layer][m]
-                if cid:
+                if cid is not None:
                     card = game.all_cards[cid]
                     row.append({
                         "id": cid,
@@ -226,9 +226,13 @@ def serialize_state(game: 'GameState', player_id: Optional[int] = None,
 
     private_player = player_id if player_id is not None else game.active_player
     state["pending_private_peeks"] = [
-        {"id": notice["id"], "source": notice["source"], "cards": list(notice["cards"])}
+        {"id": notice["id"], "source": notice["source"], "cards": list(notice["cards"]),
+         "reserve_player": notice.get("reserve_player", private_player)}
         for notice in game.pending_private_peeks[private_player]
     ]
+    from .reserve_choices import serialize_card_choice
+    state["pending_card_choice"] = serialize_card_choice(game, private_player)
+    state["waiting_for_card_choice"] = bool(game.pending_card_choices)
 
     if player_id is not None:
         # Multiplayer clients must never receive the opponent's hidden hand.

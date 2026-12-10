@@ -18,6 +18,8 @@ from . import turn_manager
 
 def can_use_ability(game: GameState, player: int, card: CardInstance,
                     ability_index: int = 0, reactive: bool = False) -> Optional[str]:
+        if game.pending_card_choices:
+            return "Resuelve la elección pendiente primero."
         if player != game.active_player and not reactive:
             return "No es tu turno."
         if game.phase != Phase.ACTIONS and not reactive:
@@ -286,6 +288,21 @@ def use_ability(game: GameState, player: int, card: CardInstance,
                 game.actions_remaining -= cost
                 game._log(f"  {card.definition.name}: usa habilidad → {target_card.definition.name} +{d_bonus} D temporal")
                 return None
+
+        # ─── Look at top five, play one free, shuffle the remaining viewed cards ───
+        if "mira 5 cartas del tope" in desc_lower and "juega 1 sin costo" in desc_lower and "baraja el resto" in desc_lower:
+            from .reserve_choices import enqueue_free_play_choice
+            if not enqueue_free_play_choice(game, player, card.definition.name, 5):
+                return "Ninguna carta disponible puede jugarse."
+            game.actions_remaining -= cost
+            return None
+
+        # ─── Choose either reserve, then move one looked-at card to bottom ───
+        if "mira" in desc_lower and "cualquier reserva" in desc_lower and "al fondo" in desc_lower:
+            from .reserve_choices import enqueue_reserve_choice
+            enqueue_reserve_choice(game, player, card.definition.name, 'bottom')
+            game.actions_remaining -= cost
+            return None
 
         # ─── Scry / peek ───
         if "mira" in desc_lower and any(w in desc_lower for w in ["carta", "cartas", "reserva", "tope"]):

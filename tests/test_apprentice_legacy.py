@@ -10,7 +10,8 @@ from test_card_hover import BrowserTab, free_port, wait_url
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_legacy_single_player_displays_and_dismisses_peek(tmp_path):
+@pytest.mark.parametrize('source', ['Aprendiz de Alquimia', 'Aprendiz de Laboratorio'])
+def test_legacy_single_player_displays_and_dismisses_peek(tmp_path, source):
     chrome = shutil.which('google-chrome') or shutil.which('chromium') or shutil.which('chromium-browser')
     if not chrome:
         pytest.skip('Chromium is not installed')
@@ -26,6 +27,7 @@ DECKS['colegio']=[cards['Abadesa del Voto Eterno']]*8+[cards['Aprendiz de Alquim
 random.shuffle=lambda deck: None
 app.run(host='127.0.0.1',port=int(sys.argv[1]),debug=False)
 """
+    setup = setup.replace("cards['Aprendiz de Alquimia']]*7", f"cards[{source!r}]]*7")
     server = subprocess.Popen([sys.executable, '-c', setup, str(port)], cwd=ROOT,
                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     browser = None
@@ -44,9 +46,12 @@ app.run(host='127.0.0.1',port=int(sys.argv[1]),debug=False)
         tab.js("chooseMode('ai')")
         tab.wait("!!decksData && document.querySelectorAll('#deck-options .deck-option').length>0")
         tab.js("document.querySelectorAll('#deck-options .deck-option')[Object.keys(decksData).indexOf('colegio')].click()")
-        tab.wait("!!state && state.hands[0][0].name==='Aprendiz de Alquimia'")
+        tab.wait("!!state && state.hands[0][0].name===" + repr(source))
         tab.js("showHandDetail(0);selectBoardCell(0,1,0);action('play')")
         tab.wait("!!state.board.p0[0][0]")
+        if source == 'Aprendiz de Laboratorio':
+            tab.wait("!!document.querySelector('#card-choice-overlay [data-reserve-player=\"0\"]')")
+            tab.js("document.querySelector('#card-choice-overlay [data-reserve-player=\"0\"]').click()")
         tab.wait("!!document.querySelector('#private-peek-overlay:not([hidden])')")
         assert tab.js("document.querySelector('#private-peek-overlay').textContent.includes('Abadesa del Voto Eterno')")
         tab.js("document.querySelector('#private-peek-close').click()")

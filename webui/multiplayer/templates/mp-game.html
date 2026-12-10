@@ -440,6 +440,45 @@ body,body.p0-turn,body.p1-turn{background:radial-gradient(ellipse at 50% 10%,#29
 #private-peek-close{min-height:44px;min-width:130px;margin-top:16px;padding:8px 22px;background:#8b6a3d;border:1px solid #d1b37a;color:#fff3d6;font:14px 'NFW Uncial',Georgia,serif;cursor:pointer}
 #private-peek-close:hover{background:#a9834c}#private-peek-close:focus-visible{outline:2px solid #ffe2a3;outline-offset:3px}
 
+/* Compact phones: keep the playable rear row and hand visible together. */
+@media(max-width:480px) and (max-height:720px) and (orientation:portrait){
+ .board-hint{margin:1px 5px 0;line-height:1;font-size:10px}
+ #board-container{margin:2px 4px} #board-stage{padding:2px 4px}
+ .territory{padding:1px 3px}.territory-label{font-size:9px;line-height:1.1;margin:0;padding:1px 3px}
+ .row{gap:2px;margin:0}.cell,.cell.occupied.mini-card{height:44px;min-width:44px;transition:background .1s,border-color .1s,box-shadow .1s}
+ .frontier{margin:1px 0;padding:1px 4px;line-height:1.1}
+ .duel-hud{min-height:34px;padding:1px 2px} #hand-dock{margin:0 4px}
+ .hand-workspace{grid-template-columns:minmax(0,1fr) 122px;padding:3px;gap:3px}
+ .hand-heading{line-height:1;margin:0}.drag-hint{font-size:9px;line-height:1.1;margin:0 0 2px}
+ #hand-cards{padding:3px;gap:4px} #hand-cards .mtg-card{width:80px;height:120px}
+ #controls .btn{min-height:44px;padding:4px 2px;font:11px/1.1 Georgia,serif;overflow-wrap:anywhere;transition:background .15s,color .15s,border-color .15s}
+ .utility-menu summary{min-height:44px;font:11px/1.1 Georgia,serif}
+}
+/* A landscape phone is short even when its width crosses the tablet breakpoint. */
+@media(orientation:landscape) and (max-height:600px) and (max-width:1024px){
+ body,body.p0-turn,body.p1-turn{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,31%);grid-template-rows:auto 1fr auto;align-items:start}
+ .board-hint{display:block;grid-column:1;grid-row:1;margin:2px 6px 0;font:10px/1.1 sans-serif}
+ #board-container{grid-column:1;grid-row:2;margin:3px;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow:auto}
+ #board-stage{min-width:800px;padding:2px 4px}
+ .territory{padding:1px 3px}.territory-label{font-size:9px;line-height:1.1;margin:0;padding:1px 3px}
+ .row{gap:2px;margin:0}.cell,.cell.occupied.mini-card{height:44px;min-width:44px;transition:background .1s,border-color .1s,box-shadow .1s}
+ .frontier{margin:1px 0;padding:1px 4px;line-height:1.1}
+ #hand-dock{grid-column:2;grid-row:1 / span 2;position:relative;bottom:auto;margin:3px;max-height:calc(100vh - 6px);max-height:calc(100dvh - 6px);overflow:auto}
+ .duel-hud{min-height:34px;padding:2px;gap:3px;justify-content:space-around;flex-wrap:wrap}
+ .hud-seals,.hud-actions{font-size:8px;gap:3px}.hud-seals strong,.hud-actions strong{min-width:24px;height:24px;font-size:13px}
+ #player-indicator{font-size:9px;white-space:normal;padding:0}
+ .hand-workspace{display:flex;flex-direction:column;padding:3px;gap:3px}
+ .drag-hint{font-size:9px;line-height:1.1;margin:0 0 2px}.hand-heading{font-size:10px;margin:0}
+ #hand-cards{padding:3px;gap:4px}#hand-cards .mtg-card{width:70px;height:105px}
+ #controls .controls-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ #controls .btn{min-height:44px;width:100%;padding:4px 2px;white-space:normal;font:11px/1.1 Georgia,serif;overflow-wrap:anywhere;transition:background .15s,color .15s,border-color .15s}
+ .utility-menu summary{min-height:44px;padding:4px 2px;display:flex;align-items:center;justify-content:center;white-space:normal;text-align:center;font:11px/1.1 Georgia,serif}
+ #squads-panel{margin:0 3px 3px}.game-details{grid-column:1 / -1;grid-row:3}
+ #card-detail{left:auto;right:6px;bottom:6px;max-width:min(300px,38vw);max-height:calc(100vh - 12px);overflow:auto}
+}
+#card-detail .close{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;top:0;right:0;background:transparent;border:0;color:#f5e6c8;font-size:22px;cursor:pointer}
+#card-detail .close:focus-visible{outline:2px solid #f3d388;outline-offset:-3px}
+
 </style>
 </head>
 <body>
@@ -543,7 +582,7 @@ body,body.p0-turn,body.p1-turn{background:radial-gradient(ellipse at 50% 10%,#29
 </div>
 
 <div id="card-detail">
-  <span class="close" onclick="document.getElementById('card-detail').style.display='none'">X</span>
+  <button type="button" class="close" aria-label="Cerrar detalle de carta" onclick="document.getElementById('card-detail').style.display='none'">×</button>
   <h3 id="detail-name"></h3>
   <div id="detail-stats"></div>
   <div id="detail-abilities"></div>
@@ -554,6 +593,7 @@ body,body.p0-turn,body.p1-turn{background:radial-gradient(ellipse at 50% 10%,#29
 <div class="wait-overlay" id="wait-overlay">Esperando al oponente...</div>
 
 <script src="/static/vendor/socket.io-4.7.2.min.js"></script>
+<script src="/game-assets/reserve-choices.js"></script>
 <script>
 const socket = io();
 const dismissedPrivatePeeks = new Set();
@@ -990,9 +1030,10 @@ function renderPrivatePeek(s) {
   if (privatePeekOverlay.hidden) privatePeekPreviousFocus = document.activeElement;
   displayedPrivatePeek = notice.id;
   document.getElementById('private-peek-source').textContent = notice.source;
+  const reserveText = notice.reserve_player == null || notice.reserve_player === MY_ID ? 'tu reserva' : 'la reserva rival';
   document.getElementById('private-peek-message').textContent = notice.cards.length
-    ? (notice.cards.length === 1 ? 'La primera carta de tu reserva al activar la habilidad:' : 'Cartas vistas en la parte superior de tu reserva:')
-    : 'Tu reserva estaba vacía.';
+    ? (notice.cards.length === 1 ? 'La primera carta de ' + reserveText + ' al activar la habilidad:' : 'Cartas vistas en la parte superior de ' + reserveText + ':')
+    : (reserveText === 'tu reserva' ? 'Tu reserva estaba vacía.' : 'La reserva rival estaba vacía.');
   const cards = document.getElementById('private-peek-cards');
   cards.replaceChildren();
   notice.cards.forEach(name => {
@@ -1041,11 +1082,15 @@ function dismissPrivatePeek() {
   dismissedPrivatePeeks.add(id);
   if (socket.connected) socket.emit('ack_private_peek', {id});
   renderPrivatePeek(state);
-  if (privatePeekOverlay.hidden && privatePeekPreviousFocus?.isConnected) {
+  renderCardChoice(state, MY_ID, sendCardChoice, privatePeekOverlay.hidden);
+  if (privatePeekOverlay.hidden && document.getElementById('card-choice-overlay').hidden && privatePeekPreviousFocus?.isConnected) {
     privatePeekPreviousFocus.focus({preventScroll:true});
   }
 }
 privatePeekClose.addEventListener('click', dismissPrivatePeek);
+function sendCardChoice(args) {
+  socket.emit('game_action', {action: 'resolve_card_choice', args});
+}
 document.addEventListener('keydown', event => {
   if (privatePeekOverlay.hidden) return;
   if (event.key === 'Escape') { event.preventDefault(); dismissPrivatePeek(); }
@@ -1076,7 +1121,9 @@ function loadState(s) {
   }
   
   const indicator = document.getElementById('player-indicator');
-  indicator.textContent = myTurn ? 'TU TURNO' : 'Turno de: Jugador ' + (s.active_player + 1);
+  indicator.textContent = s.waiting_for_card_choice && !s.pending_card_choice
+    ? 'El rival está eligiendo…'
+    : (myTurn ? 'TU TURNO' : 'Turno de: Jugador ' + (s.active_player + 1));
   indicator.className = 'p' + s.active_player;
 
   renderBoard(s);
@@ -1095,6 +1142,7 @@ function loadState(s) {
   renderFactionChoice(s);
   renderPoliticoSwap(s);
   renderPrivatePeek(s);
+  renderCardChoice(s, MY_ID, sendCardChoice, privatePeekOverlay.hidden);
 }
 
 // ═══ Faction effects pickers (audit #7: Saboteador/Monstruo/Político) ═══
@@ -1500,7 +1548,7 @@ function dragScrollFrame() {
   else if (d.y > innerHeight - edge) window.scrollBy(0, 14);
   const board = document.getElementById('board-container');
   const r = board.getBoundingClientRect();
-  if (d.y >= r.top && d.y <= r.bottom) {
+  if (d.y >= r.top && d.y <= r.bottom && d.x >= r.left && d.x <= r.right) {
     if (d.x < r.left + 35) board.scrollLeft -= 12;
     else if (d.x > r.right - 35) board.scrollLeft += 12;
   }

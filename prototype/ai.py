@@ -80,6 +80,14 @@ class BotPlayer:
         if result.cards_played == 0:
             log("IA no pudo jugar cartas")
 
+        # These abilities open private reserve choices; the bot resolves its
+        # own choices through the same server validation as a human player.
+        for card in list(game.all_cards.values()):
+            if (card.owner == player and card.position and card.position[0] != -1
+                    and card.definition.name in ('Calculadora de Probabilidades', 'Burócrata Imperial')):
+                if game.use_ability(player, card, 0) is None:
+                    log(f"IA activa {card.definition.name}")
+
         # ─── Phase 3: Vanguardia bridge ───
         if result.cards_played >= 2 and game.actions_remaining >= 1:
             self._vanguardia_bridge(game, player, log, result)
@@ -300,7 +308,7 @@ class BotPlayer:
         for li in range(3):
             for m in range(15):
                 cid = game.board.cells[player][li][m]
-                if not cid:
+                if cid is None:
                     continue
                 card = game.all_cards.get(cid)
                 if not card:
@@ -328,7 +336,7 @@ class BotPlayer:
         for li in range(3):
             for m in range(15):
                 cid = game.board.cells[player][li][m]
-                if not cid:
+                if cid is None:
                     continue
                 card = game.all_cards.get(cid)
                 if card and card.definition.link_capacity >= 2:
@@ -453,7 +461,7 @@ class BotPlayer:
             for li in range(3):
                 for m in range(15):
                     cid = game.board.cells[enemy][li][m]
-                    if cid:
+                    if cid is not None:
                         card = game.all_cards.get(cid)
                         if card and game.network.link_count(card) == 0:
                             human_isolated.append((cid, card.definition.name))

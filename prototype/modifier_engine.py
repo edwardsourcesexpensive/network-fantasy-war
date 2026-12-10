@@ -229,7 +229,7 @@ class ModifierEngine:
     # Dispatch: squad-aware hooks (start_of_turn, end_of_turn, on_kill)
     # ═══════════════════════════════════════════════════════════════
 
-    def dispatch_squad_hook(self, hook_name: str, game: GameState):
+    def dispatch_squad_hook(self, hook_name: str, game: GameState, start_index: int = 0):
         """Dispatch start_of_turn or end_of_turn modifiers.
 
         Iterates all modifiers for the hook, finds the source card's squad,
@@ -238,7 +238,9 @@ class ModifierEngine:
         player = game.active_player
         squads = game.network.find_squads(game.all_cards)
 
-        for mod in self._modifiers.get(hook_name, []):
+        for index, mod in enumerate(self._modifiers.get(hook_name, [])):
+            if index < start_index:
+                continue
             if mod.is_temporary:
                 continue
             card = game.all_cards.get(mod.source_card_id)
@@ -249,8 +251,8 @@ class ModifierEngine:
                 if card.card_id in sq.members:
                     card_squad = sq
                     break
-            # Autofobia and similar self-targeting abilities don't require squad membership
-            if not card_squad and mod.effect_type != "autofobia":
+            # The librarian's general start-of-turn effect needs no squad.
+            if not card_squad and mod.effect_type != "autofobia" and not mod.params.get("choose_bottom"):
                 continue
             params = mod.params
             if params.get("ability_type") == "COLOR":
@@ -266,6 +268,9 @@ class ModifierEngine:
             if cond and not self.evaluate_condition(game, cond, card):
                 continue
             self._apply_trigger_modifier(game, mod, card, card_squad, squads)
+            if hook_name == "start_of_turn" and game.pending_card_choices:
+                return index + 1
+        return None
 
     # ═══════════════════════════════════════════════════════════════
     # Convenience accessors (for dispatch sites that need raw iteration)
@@ -310,8 +315,12 @@ class ModifierEngine:
             count = params.get("count", 2)
             top_cards = game.decks[player][-count:] if count > 0 else []
             names = [c.definition.name for c in reversed(top_cards)]
-            game.record_private_peek(player, card.definition.name, names)
-            game._log(f"  {card.definition.name}: observa su reserva (privado).")
+            if params.get("choose_bottom") and top_cards:
+                from .reserve_choices import enqueue_bottom_choice
+                enqueue_bottom_choice(game, player, card.definition.name, count)
+            else:
+                game.record_private_peek(player, card.definition.name, names)
+                game._log(f"  {card.definition.name}: observa su reserva (privado).")
 
         elif effect_type == "auto_ascend":
             target = card
@@ -393,8 +402,12 @@ class ModifierEngine:
             count = params.get("count", 2)
             top_cards = game.decks[player][-count:] if count > 0 else []
             names = [c.definition.name for c in reversed(top_cards)]
-            game.record_private_peek(player, card.definition.name, names)
-            game._log(f"  {card.definition.name} (on_enter): observa su reserva.")
+            if params.get("choose_reserve"):
+                from .reserve_choices import enqueue_reserve_choice
+                enqueue_reserve_choice(game, player, card.definition.name, 'look')
+            else:
+                game.record_private_peek(player, card.definition.name, names)
+                game._log(f"  {card.definition.name} (on_enter): observa su reserva.")
 
         elif effect_type == "heal_ally":
             amount = params.get("amount", 1)

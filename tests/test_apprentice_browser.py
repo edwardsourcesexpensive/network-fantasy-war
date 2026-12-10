@@ -109,6 +109,105 @@ def test_five_card_private_popup_scrolls_to_first_and_last(two_players, width, h
     assert guest.js("document.querySelector('#private-peek-overlay').hidden")
 
 
+@pytest.mark.parametrize('two_players', ['Aprendiz de Laboratorio'], indirect=True)
+def test_laboratory_choice_works_privately_in_browser(two_players):
+    host, guest = two_players
+    host.cmd('Emulation.setDeviceMetricsOverride', width=390, height=844, deviceScaleFactor=1, mobile=True)
+    host.wait("state.hand[0].name==='Aprendiz de Laboratorio' && state.active_player===0")
+    host.js("selectHand(0);document.querySelector('[data-drop-player=\"0\"][data-drop-layer=\"1\"][data-drop-meridian=\"0\"]').click();document.querySelector(\"button[onclick=\\\"doAction('play')\\\"]\").click()")
+    host.wait("!!document.querySelector('#card-choice-overlay [data-reserve-player=\"1\"]')")
+    assert guest.js("!document.querySelector('#card-choice-overlay') || document.querySelector('#card-choice-overlay').hidden")
+    guest.wait("state.waiting_for_card_choice && document.querySelector('#player-indicator').textContent.includes('eligiendo')")
+    host.js("document.querySelector('#card-choice-overlay [data-reserve-player=\"1\"]').click()")
+    host.wait("!document.querySelector('#private-peek-overlay').hidden")
+    assert host.js("document.querySelector('#private-peek-message').textContent.includes('rival')")
+    assert host.js("state.pending_private_peeks[0].reserve_player") == 1
+    assert guest.js("state.pending_private_peeks.length") == 0
+
+
+@pytest.mark.parametrize('two_players', ['Calculadora de Probabilidades', 'Burócrata Imperial'], indirect=True)
+def test_active_reserve_choice_works_in_browser(two_players):
+    host, guest = two_players
+    host.cmd('Emulation.setDeviceMetricsOverride', width=390, height=844, deviceScaleFactor=1, mobile=True)
+    host.wait("state.hand.length>0 && state.active_player===0")
+    source = host.js('state.hand[0].name')
+    host.js("selectHand(0);document.querySelector('[data-drop-player=\"0\"][data-drop-layer=\"1\"][data-drop-meridian=\"0\"]').click();document.querySelector(\"button[onclick=\\\"doAction('play')\\\"]\").click()")
+    host.wait("!!state.board.p0[0][0]")
+    host.js("document.querySelector('[data-cid=\"0,0,0\"]').click()")
+    host.wait("!!document.querySelector('.ability-btn:not([disabled])')")
+    host.js("document.querySelector('.ability-btn').click()")
+    if source == 'Calculadora de Probabilidades':
+        host.wait("!!document.querySelector('#card-choice-overlay [data-reserve-player=\"0\"]')")
+        host.js("document.querySelector('#card-choice-overlay [data-reserve-player=\"0\"]').click()")
+        host.wait("state.pending_card_choice?.stage === 'choose_bottom' && document.querySelectorAll('[data-choice-card]').length===3")
+        host.js("document.querySelector('[data-choice-card=\"1\"]').click()")
+    else:
+        host.wait("state.pending_card_choice?.stage === 'choose_free_play' && document.querySelectorAll('[data-choice-card]').length===5")
+        host.js("document.querySelector('[data-choice-card=\"0\"]').click()")
+        host.wait("!document.querySelector('#card-choice-confirm').disabled")
+        if os.environ.get('NFW_CHOICE_SCREENSHOT'):
+            Path(os.environ['NFW_CHOICE_SCREENSHOT']).write_bytes(base64.b64decode(host.cmd('Page.captureScreenshot')['data']))
+        host.js("document.querySelector('#card-choice-confirm').click()")
+        host.wait("state.board.p0.flat().filter(Boolean).length===2")
+    host.wait("state.pending_card_choice===null && document.querySelector('#card-choice-overlay').hidden")
+    assert guest.js("state.pending_card_choice===null && document.querySelector('#card-choice-overlay').hidden")
+
+
+@pytest.mark.parametrize('two_players', ['Bibliotecaria de los Ecos'], indirect=True)
+def test_bibliotecaria_choice_precedes_draw_in_browser(two_players):
+    host, guest = two_players
+    host.wait("state.hand[0].name==='Bibliotecaria de los Ecos' && state.active_player===0")
+    host.js("selectHand(0);document.querySelector('[data-drop-player=\"0\"][data-drop-layer=\"1\"][data-drop-meridian=\"0\"]').click();document.querySelector(\"button[onclick=\\\"doAction('play')\\\"]\").click()")
+    host.wait("!!state.board.p0[0][0]")
+    host.js("doAction('end_turn')")
+    guest.wait("state.active_player===1")
+    guest.js("doAction('end_turn')")
+    host.wait("state.active_player===0 && state.pending_card_choice?.stage==='choose_bottom'")
+    assert host.js('state.phase') == 'entry'
+    before = host.js('state.hand.length')
+    assert host.js("document.querySelectorAll('[data-choice-card]').length") == 2
+    host.js("document.querySelector('[data-choice-card=\"1\"]').click()")
+    host.wait("state.phase==='actions' && state.pending_card_choice===null")
+    assert host.js('state.hand.length') == before + 2
+    assert guest.js("state.pending_card_choice===null")
+
+
+@pytest.mark.parametrize('two_players', ['Burócrata Imperial'], indirect=True)
+@pytest.mark.parametrize('width,height', [(320, 568), (390, 844)])
+def test_choice_popup_is_scrollable_and_keyboard_trapped(two_players, width, height):
+    host, _ = two_players
+    host.cmd('Page.bringToFront')
+    host.cmd('Emulation.setDeviceMetricsOverride', width=width, height=height, deviceScaleFactor=1, mobile=True)
+    host.cmd('Emulation.setTouchEmulationEnabled', enabled=True, maxTouchPoints=1)
+    host.wait("state.hand[0].name==='Burócrata Imperial'")
+    host.js("selectHand(0);document.querySelector('[data-drop-player=\"0\"][data-drop-layer=\"1\"][data-drop-meridian=\"0\"]').click();document.querySelector(\"button[onclick=\\\"doAction('play')\\\"]\").click()")
+    host.wait("!!state.board.p0[0][0]")
+    host.js("document.querySelector('[data-cid=\"0,0,0\"]').click();document.querySelector('.ability-btn').click()")
+    host.wait("state.pending_card_choice?.stage==='choose_free_play'")
+    geometry = host.js("(()=>{let d=document.querySelector('#card-choice-dialog'),c=document.querySelector('#card-choice-options'),r=d.getBoundingClientRect();return {l:r.left,r:r.right,t:r.top,b:r.bottom,w:innerWidth,h:innerHeight,first:c.firstElementChild.getBoundingClientRect().left,edge:c.getBoundingClientRect().left}})()")
+    assert 0 <= geometry['l'] < geometry['r'] <= geometry['w']
+    assert 0 <= geometry['t'] < geometry['b'] <= geometry['h']
+    assert geometry['first'] >= geometry['edge'] - 1
+    swipe = host.js("(()=>{let r=document.querySelector('#card-choice-options').getBoundingClientRect();return {x1:r.right-20,x2:r.left+20,y:r.top+Math.min(r.height/2,80)}})()")
+    host.cmd('Input.dispatchTouchEvent', type='touchStart', touchPoints=[{'x': swipe['x1'], 'y': swipe['y'], 'id': 1}])
+    host.cmd('Input.dispatchTouchEvent', type='touchMove', touchPoints=[{'x': swipe['x2'], 'y': swipe['y'], 'id': 1}])
+    host.cmd('Input.dispatchTouchEvent', type='touchEnd', touchPoints=[])
+    host.wait("document.querySelector('#card-choice-options').scrollLeft>0")
+    last = host.js("(()=>{let c=document.querySelector('#card-choice-options');c.scrollLeft=c.scrollWidth;return {r:c.lastElementChild.getBoundingClientRect().right,edge:c.getBoundingClientRect().right,scroll:c.scrollLeft}})()")
+    assert last['scroll'] > 0 and last['r'] <= last['edge'] + 1
+    time.sleep(.5)  # allow the simulated swipe's momentum to finish
+    host.js("document.querySelector('#card-choice-options').scrollLeft=document.querySelector('#card-choice-options').scrollWidth")
+    tap = host.js("(()=>{let e=document.querySelector('[data-choice-card=\"4\"]'),r=e.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+Math.min(r.height/2,70)}})()")
+    assert host.js("document.elementFromPoint(" + str(tap['x']) + "," + str(tap['y']) + ").closest('[data-choice-card]')?.dataset.choiceCard") == '4'
+    host.cmd('Input.dispatchTouchEvent', type='touchStart', touchPoints=[{'x': tap['x'], 'y': tap['y'], 'id': 2}])
+    host.cmd('Input.dispatchTouchEvent', type='touchEnd', touchPoints=[])
+    host.wait("!document.querySelector('#card-choice-confirm').disabled")
+    host.js("document.querySelector('#card-choice-confirm').focus()")
+    host.cmd('Input.dispatchKeyEvent', type='keyDown', key='Tab', code='Tab', windowsVirtualKeyCode=9, nativeVirtualKeyCode=9)
+    host.cmd('Input.dispatchKeyEvent', type='keyUp', key='Tab', code='Tab', windowsVirtualKeyCode=9, nativeVirtualKeyCode=9)
+    assert host.js("document.activeElement.closest('#card-choice-dialog')!==null")
+
+
 def test_empty_reserve_popup_is_clear_and_mobile_friendly(two_players):
     host, guest = two_players
     host.cmd('Page.bringToFront')

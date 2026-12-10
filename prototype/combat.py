@@ -169,7 +169,7 @@ class CombatEngine:
                     cond_ok = False
                 tl = mod.params.get("target_layers")
                 if tl and cond_ok:
-                    if target != "card" or not target_card_id:
+                    if target != "card" or target_card_id is None:
                         cond_ok = False
                     else:
                         target_card = game.all_cards.get(target_card_id)
@@ -181,7 +181,7 @@ class CombatEngine:
                     double_damage = True
             elif mod.effect_type == "double_base_damage":
                 # "Al atacar un nodo enemigo: daño base duplicado" — only vs a node
-                if target == "card" and target_card_id:
+                if target == "card" and target_card_id is not None:
                     total_damage += base
             elif mod.effect_type == "double_self_d":
                 req = mod.params.get("requires_action", 0)
@@ -192,12 +192,12 @@ class CombatEngine:
                     game._log(f"  ⚡ {source_card.definition.name}: -{req} acción extra → D duplicado")
                 total_damage += source_card.definition.damage_bonus
             elif mod.effect_type == "bonus_vs_nodes":
-                if target == "card" and target_card_id:
+                if target == "card" and target_card_id is not None:
                     target_card = game.all_cards.get(target_card_id)
                     if target_card:
                         total_damage += mod.params.get("delta", 2)
             elif mod.effect_type == "bonus_vs_high_hp":
-                if target == "card" and target_card_id:
+                if target == "card" and target_card_id is not None:
                     target_card = game.all_cards.get(target_card_id)
                     if target_card and target_card.current_hp >= mod.params.get("hp_threshold", 5):
                         total_damage += mod.params.get("delta", 1)

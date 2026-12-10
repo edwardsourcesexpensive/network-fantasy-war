@@ -351,6 +351,7 @@ body.phase-attack .phase-attack{display:flex}
  </div>
 </div>
 
+<script src="/static/reserve-choices.js"></script>
 <script>
 let state = null;
 let selectedBoard = null;
@@ -421,7 +422,7 @@ function renderDeckPicker(keys, onPick) {
 async function startMatch() {
   document.getElementById('deck-select').style.display = 'none';
   try {
-    const r = await api('/api/new_game', {deck1: playerDeck1, deck2: playerDeck2});
+    const r = await api('/api/new_game', {deck1: playerDeck1, deck2: playerDeck2, mode: gameMode});
     loadState(r.state);
   } catch(e) {
     const m = 'Error al iniciar: ' + e.message + '. ¿Está corriendo el servidor? python -m webui.app';
@@ -441,9 +442,10 @@ function renderPrivatePeek(s) {
   if (privatePeekOverlay.hidden) privatePeekPreviousFocus = document.activeElement;
   displayedPrivatePeek = notice.id;
   document.getElementById('private-peek-source').textContent = notice.source;
+  const reserveText = notice.reserve_player == null || notice.reserve_player === s.active_player ? 'tu reserva' : 'la reserva rival';
   document.getElementById('private-peek-message').textContent = notice.cards.length
-    ? (notice.cards.length === 1 ? 'La primera carta de tu reserva al activar la habilidad:' : 'Cartas vistas en la parte superior de tu reserva:')
-    : 'Tu reserva estaba vacía.';
+    ? (notice.cards.length === 1 ? 'La primera carta de ' + reserveText + ' al activar la habilidad:' : 'Cartas vistas en la parte superior de ' + reserveText + ':')
+    : (reserveText === 'tu reserva' ? 'Tu reserva estaba vacía.' : 'La reserva rival estaba vacía.');
   const cards = document.getElementById('private-peek-cards');
   cards.replaceChildren();
   notice.cards.forEach(name => {
@@ -453,7 +455,7 @@ function renderPrivatePeek(s) {
     const description = document.createElement('div'); description.className = 'private-peek-description'; description.dataset.cardName = name;
     figure.append(image, caption, description); cards.appendChild(figure);
   });
-  const deckKey = s.active_player === 0 ? playerDeck1 : playerDeck2;
+  const deckKey = (notice.reserve_player == null ? s.active_player : notice.reserve_player) === 0 ? playerDeck1 : playerDeck2;
   if (notice.cards.length && deckKey) {
     api('/api/decks/' + encodeURIComponent(deckKey)).then(deck => {
       if (privatePeekOverlay.hidden || displayedPrivatePeek !== notice.id) return;
@@ -476,7 +478,7 @@ async function dismissPrivatePeek() {
   try {
     const result = await api('/api/private-peek/ack', {id: displayedPrivatePeek});
     loadState(result.state);
-    if (privatePeekOverlay.hidden && privatePeekPreviousFocus?.isConnected) privatePeekPreviousFocus.focus({preventScroll:true});
+    if (privatePeekOverlay.hidden && document.getElementById('card-choice-overlay').hidden && privatePeekPreviousFocus?.isConnected) privatePeekPreviousFocus.focus({preventScroll:true});
   } catch (error) {
     document.getElementById('private-peek-message').textContent = 'No se pudo cerrar el aviso. Inténtalo de nuevo.';
   } finally {
@@ -484,6 +486,11 @@ async function dismissPrivatePeek() {
   }
 }
 privatePeekClose.addEventListener('click', dismissPrivatePeek);
+async function sendCardChoice(args) {
+  const result = await api('/api/action', {action: 'resolve_card_choice', args});
+  if (result.error) { alert(result.error); return; }
+  loadState(result.state);
+}
 document.addEventListener('keydown', event => {
   if (privatePeekOverlay.hidden) return;
   if (event.key === 'Escape') { event.preventDefault(); dismissPrivatePeek(); }
@@ -504,6 +511,7 @@ function loadState(s) {
   renderFactionChoice(s);
   renderPoliticoSwap(s);
   renderPrivatePeek(s);
+  renderCardChoice(s, s.active_player, sendCardChoice, privatePeekOverlay.hidden);
 }
 
 // ═══ Faction effects pickers (audit #7: Saboteador/Monstruo/Político) ═══

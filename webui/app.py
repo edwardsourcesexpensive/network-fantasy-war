@@ -173,6 +173,7 @@ def api_new_game():
     session['game_id'] = sid
 
     game = GameState(DECKS[deck1][:], DECKS[deck2][:])
+    game.interactive_choice_players = {0} if data.get('mode', 'ai') == 'ai' else {0, 1}
     game.start_turn()
     game.entry_phase(auto_resolve=False)  # P0 is human — Político picker
     games[sid] = game
@@ -217,13 +218,22 @@ def api_action():
 
     result = {"ok": False, "error": None}
 
+    if game.pending_card_choices and action not in ('resolve_card_choice', 'surrender'):
+        result['error'] = 'Resuelve la elección de carta pendiente primero.'
+        result['state'] = game_state(game)
+        return jsonify(result)
+
     # Pending faction/politico choices must be resolved first (audit #7)
     if getattr(game, "pending_faction_choices", None) or getattr(game, "pending_politico_swap", None):
         result["error"] = "Resuelve los efectos de escuadrón pendientes primero."
         result["state"] = game_state(game)
         return jsonify(result)
     
-    if action == 'play':
+    if action == 'resolve_card_choice':
+        err = game.resolve_card_choice(player, args)
+        if err: result['error'] = err
+        else: result['ok'] = True
+    elif action == 'play':
         idx = args.get('hand_index')
         layer = args.get('layer')
         meridian = args.get('meridian')

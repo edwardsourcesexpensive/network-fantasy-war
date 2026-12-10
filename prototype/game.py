@@ -95,6 +95,12 @@ class GameState:
         # Private reserve views stay with their owner until acknowledged.
         self.pending_private_peeks: dict[int, list[dict]] = {0: [], 1: []}
         self._private_peek_sequence = 0
+        self.pending_card_choices: list[dict] = []
+        self._card_choice_sequence = 0
+        self._entry_resume: Optional[dict] = None
+        self._deferred_reserve_shuffles: list[dict] = []
+        # Hosts opt their human seats in; autonomous/legacy engines default to AI choices.
+        self.interactive_choice_players: set[int] = set()
 
         self._build_deck(0, decklist_player0)
         self._build_deck(1, decklist_player1)
@@ -128,11 +134,20 @@ class GameState:
     def _log(self, msg: str):
         self.log.append(msg)
 
-    def record_private_peek(self, player: int, source: str, cards: list[str]) -> None:
+    def record_private_peek(self, player: int, source: str, cards: list[str],
+                            reserve_player: Optional[int] = None) -> None:
         self._private_peek_sequence += 1
         self.pending_private_peeks[player].append({
             "id": self._private_peek_sequence, "source": source, "cards": list(cards),
+            "reserve_player": player if reserve_player is None else reserve_player,
         })
+
+    def resolve_card_choice(self, player: int, answer: dict) -> Optional[str]:
+        from .reserve_choices import resolve_card_choice, resolve_automatic_choices
+        err = resolve_card_choice(self, player, answer)
+        if not err:
+            resolve_automatic_choices(self)
+        return err
 
     def acknowledge_private_peek(self, player: int, notice_id: int) -> bool:
         notices = self.pending_private_peeks[player]
@@ -174,6 +189,8 @@ class GameState:
     # ═══════════════════════════════════════════════════════════════
 
     def can_play_card(self, player: int, hand_index: int) -> Optional[str]:
+        if self.pending_card_choices:
+            return "Resuelve la elección pendiente primero."
         if player != self.active_player:
             return "No es tu turno."
         if self.phase != Phase.ACTIONS:
@@ -191,10 +208,16 @@ class GameState:
 
         card = self.hands[player][hand_index]
         from_graveyard = False
-        return self._place_card_from(player, card, layer, meridian, self.hands[player], hand_index, from_graveyard)
+        err = self._place_card_from(player, card, layer, meridian, self.hands[player], hand_index, from_graveyard)
+        if not err:
+            from .reserve_choices import resolve_automatic_choices
+            resolve_automatic_choices(self)
+        return err
 
     def play_from_graveyard(self, player: int, grave_index: int, layer: int, meridian: int) -> Optional[str]:
         """G7: play a card directly from the discard pile while _grave_play is set."""
+        if self.pending_card_choices:
+            return "Resuelve la elección pendiente primero."
         if not self._grave_play.get(player, False):
             return "No puedes jugar cartas del cementerio ahora."
         if player != self.active_player:
@@ -206,21 +229,17 @@ class GameState:
         if self.actions_remaining < 1:
             return f"Necesitas 1 acciones (tienes {self.actions_remaining})."
         card = self.discard_piles[player][grave_index]
-        return self._place_card_from(player, card, layer, meridian, self.discard_piles[player], grave_index, True)
+        err = self._place_card_from(player, card, layer, meridian, self.discard_piles[player], grave_index, True)
+        if not err:
+            from .reserve_choices import resolve_automatic_choices
+            resolve_automatic_choices(self)
+        return err
 
-    def _place_card_from(self, player: int, card: CardInstance, layer: int, meridian: int,
-                         source: list, index: int, from_graveyard: bool) -> Optional[str]:
-
-        # Spy: play on frontier
+    def can_place_card_at(self, player: int, card: CardInstance, layer: int, meridian: int) -> Optional[str]:
         if card.definition.is_spy:
-            self.board.place_spy_frontier(card)
-            source.pop(index)
-            self.actions_remaining -= 1
-            self._log(f"J{player+1} juega {card.definition.name} en la FRONTERA.")
-            # Register modifiers even for spies on frontier (P3)
-            self.modifiers.register(self, card)
             return None
-
+        if type(layer) is not int or type(meridian) is not int or not (1 <= layer <= 3 and 0 <= meridian < 15):
+            return "Posición inválida."
         if not card.definition.is_logistron:
             # New rule: cards must enter at L1 by default
             # Vanguardia: allows direct entry at L2
@@ -249,6 +268,24 @@ class GameState:
             return "Celda bloqueada (adyacente ocupada)."
         if meridian < 14 and self.board.cells[player][li][meridian + 1] is not None:
             return "Celda bloqueada (adyacente ocupada)."
+        return None
+
+    def _place_card_from(self, player: int, card: CardInstance, layer: int, meridian: int,
+                         source: list, index: int, from_graveyard: bool,
+                         free: bool = False, source_label: Optional[str] = None) -> Optional[str]:
+        err = self.can_place_card_at(player, card, layer, meridian)
+        if err:
+            return err
+
+        # Spy: play on frontier
+        if card.definition.is_spy:
+            self.board.place_spy_frontier(card)
+            source.pop(index)
+            if not free:
+                self.actions_remaining -= 1
+            self._log(f"J{player+1} juega {card.definition.name} en la FRONTERA.")
+            self.modifiers.register(self, card)
+            return None
 
         self.board.place_card(player, card, layer, meridian)
         source.pop(index)
@@ -275,7 +312,8 @@ class GameState:
                 # Another card triggers draw when something is played
                 pass  # Reserved for future patterns
 
-        self.actions_remaining -= 1
+        if not free:
+            self.actions_remaining -= 1
 
         # Trigger Vanguardia ability
         if any(a.trigger == "on_enter" and "Vanguardia" in a.description
@@ -283,7 +321,7 @@ class GameState:
             # Vanguardia: enters directly in L2 — already handled by selection
             pass
 
-        src = "cementerio" if from_graveyard else "mano"
+        src = source_label or ("cementerio" if from_graveyard else "mano")
         self._log(f"J{player+1} juega {card.definition.name} en L{layer}:{meridian} (desde {src}).")
         return None
 
@@ -462,7 +500,11 @@ class GameState:
 
     def use_ability(self, player: int, card: CardInstance,
                     ability_index: int = 0, targets: dict = None) -> Optional[str]:
-        return ability_executor.use_ability(self, player, card, ability_index, targets)
+        err = ability_executor.use_ability(self, player, card, ability_index, targets)
+        if not err:
+            from .reserve_choices import resolve_automatic_choices
+            resolve_automatic_choices(self)
+        return err
 
     def _squad_of(self, card_id: int) -> Optional["Squad"]:
         return ability_executor._squad_of(self, card_id)
@@ -875,7 +917,7 @@ class GameState:
             row = f"  │ J2 L{layer}: "
             for m in range(15):
                 cid = self.board.cells[1][layer_idx][m]
-                if cid:
+                if cid is not None:
                     card = self.all_cards[cid]
                     owner_mark = "*" if card.owner == 0 else " "
                     row += f"[{owner_mark}{card.definition.name[:3]:3s}]"
@@ -897,7 +939,7 @@ class GameState:
             row = f"  │ J1 L{layer}: "
             for m in range(15):
                 cid = self.board.cells[0][layer_idx][m]
-                if cid:
+                if cid is not None:
                     card = self.all_cards[cid]
                     owner_mark = "*" if card.owner == 1 else " "
                     row += f"[{owner_mark}{card.definition.name[:3]:3s}]"
