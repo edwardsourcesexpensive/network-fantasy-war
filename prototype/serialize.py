@@ -29,11 +29,26 @@ def serialize_state(game: 'GameState', player_id: Optional[int] = None,
     frontier = []
     for cid in game.board.frontier_cards:
         card = game.all_cards[cid]
+        d = card.definition
         frontier.append({
             "id": cid,
-            "name": card.definition.name,
+            "name": d.name,
+            "short": d.name[:4],
             "owner": card.owner,
-            "grado": card.definition.grado,
+            "grado": d.grado,
+            "hp": card.current_hp,
+            "max_hp": d.hp,
+            "d": d.damage_bonus,
+            "v": d.link_capacity,
+            "v_used": game.network.link_count(card),
+            "color": d.color.value,
+            "is_spy": d.is_spy,
+            "is_logistron": d.is_logistron,
+            "allowed_layers": d.allowed_layers,
+            "allowed_formations": d.allowed_formations,
+            "abilities": [a.description for a in d.abilities] if d.abilities else [],
+            "abilities_meta": [{"desc": a.description, "type": a.ability_type.name,
+                                "cost": a.action_cost} for a in d.abilities] if d.abilities else [],
         })
 
     # ─── Board cells ───

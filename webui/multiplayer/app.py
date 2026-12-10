@@ -498,6 +498,7 @@ def on_action(data):
 
     result = {}
     err = None
+    pending_at_entry = room.get('pending_attack')  # for the solo defense hand-off
 
     if action == 'resolve_card_choice':
         err = game.resolve_card_choice(player_id, args)
@@ -538,17 +539,31 @@ def on_action(data):
     elif action == 'ascend':
         cid = args.get('card_id', '')
         card = None
-        try:
-            parts = str(cid).split(',')
-            li, m = int(parts[1]), int(parts[2])
-            if 0 <= li < 3 and 0 <= m < 15:
-                cell_cid = game.board.cells[player_id][li][m]
-                card = game.all_cards.get(cell_cid) if cell_cid is not None else None
-        except (ValueError, TypeError, IndexError):
-            card = None
+        parts = str(cid).split(',')
+        if len(parts) == 3:
+            try:
+                li, m = int(parts[1]), int(parts[2])
+                if 0 <= li < 3 and 0 <= m < 15:
+                    cell_cid = game.board.cells[player_id][li][m]
+                    card = game.all_cards.get(cell_cid) if cell_cid is not None else None
+            except (ValueError, TypeError, IndexError):
+                card = None
+        else:
+            # A spy waiting in the frontier has no board cell: it is ascended
+            # (infiltrated) straight from the frontier list.
+            try:
+                frontier_cid = int(cid)
+            except (TypeError, ValueError):
+                frontier_cid = None
+            if frontier_cid is not None and frontier_cid in game.board.frontier_cards:
+                frontier_card = game.all_cards.get(frontier_cid)
+                if frontier_card is not None and frontier_card.owner == player_id:
+                    card = frontier_card
+                else:
+                    err = "Ese espía no es tuyo."
         if card:
             err = game.ascend(player_id, card)
-        else:
+        elif not err:
             err = "Carta no encontrada."
 
     elif action == 'move':
@@ -646,7 +661,22 @@ def on_action(data):
                 if di < len(def_squads):
                     defending_squad = def_squads[di]
             if attacking_squad is not None:
-                err = game.attack(attacking_squad, pa['target'], defending_squad, pa.get('target_id'))
+                target, target_id = pa['target'], pa.get('target_id')
+                # The attack was queued at the start of the bot's turn: an
+                # earlier attack may already have destroyed the chosen card,
+                # and the bot's queue does not know about Sigilo/immunities.
+                # Retarget instead of failing the whole bot turn.
+                if room.get("solo") and target == 'card':
+                    from prototype.combat import CombatEngine
+                    engine = CombatEngine()
+                    retarget_reason = (
+                        game.validate_attack_target(pa['attacker'], target, target_id)
+                        or engine.apply_before_attack_hooks(game, attacking_squad, target, target_id)
+                    )
+                    if retarget_reason:
+                        game._log(f"  Objetivo original no disponible ({retarget_reason}): la IA ataca el grimorio.")
+                        target, target_id = 'grimoire', None
+                err = game.attack(attacking_squad, target, defending_squad, target_id)
             else:
                 err = "Escuadrón atacante ya no existe."
 
@@ -679,17 +709,12 @@ def on_action(data):
 
     if err:
         emit('error', {"message": str(err)})
-        # SOLO safety net: if a bot attack failed to resolve but more bot
-        # attacks remain queued, keep the queue moving so the game never
-        # freezes with the human unable to act.
-        if room.get("solo") and action == 'defend' and room.get("bot_attacks"):
-            room.pop('pending_attack', None)
-            next_attack = room['bot_attacks'].pop(0)
-            room['pending_attack'] = next_attack
-            print(f"[Room {code}] Bot attack error recovered, advancing queue: {err}")
-            for sid, pinfo in room["players"].items():
-                s = filtered_state(game, pinfo["player_id"], room.get('pending_attack'))
-                emit('state_update', s, to=sid)
+        # SOLO: the human already answered the defense. Whatever went wrong,
+        # the bot's turn must move on — advance the queue or hand the turn
+        # back — so the match never stalls with the human unable to act.
+        if room.get("solo") and action == 'defend' and pending_at_entry and player_id != pending_at_entry.get('attacker'):
+            print(f"[Room {code}] Bot defense could not resolve ({err}); advancing bot turn")
+            _solo_after_defense(room, code)
         return
 
     # Broadcast updated state to both players
@@ -704,32 +729,63 @@ def on_action(data):
             "seals": [game.seals[0], game.seals[1]],
         }, to=code)
         return
-    
-    # Solo mode: continue bot attacks after defense
-    if room.get("solo") and room.get("bot_attacks") and action == 'defend':
-        # More bot attacks queued — pop next one
-        next_attack = room['bot_attacks'].pop(0)
+
+    # Solo mode: continue the bot's attack queue, or end its turn.
+    if room.get("solo") and action == 'defend':
+        _solo_after_defense(room, code)
+        return
+    # Solo mode: auto-play bot turn
+    _solo_bot_turn(room, code)
+
+
+def _solo_after_defense(room, code):
+    """Finish the bot's attack phase after the human answers a defense.
+
+    Pops the next queued attack and re-prompts, or ends the bot's turn. Also
+    used when a queued attack cannot resolve, so a bot turn can never stall.
+    """
+    game = room["game"]
+    queue = room.get("bot_attacks") or []
+    if queue:
+        next_attack = queue.pop(0)
         room['pending_attack'] = next_attack
         print(f"[Room {code}] Bot next attack: {next_attack['squad_type']}")
-        # Broadcast with new pending_attack (triggers another defense popup)
         for sid, pinfo in room["players"].items():
             s = filtered_state(game, pinfo["player_id"], room.get('pending_attack'))
             emit('state_update', s, to=sid)
         return
-    
-    # Solo mode: bot attacks done, end bot turn
-    if room.get("solo") and action == 'defend' and game.active_player == 1:
-        print(f"[Room {code}] Bot turn ended, human's turn")
-        bot = BotPlayer()
-        game_over = not bot.end_turn(game, 1, auto_resolve=False)  # next is P0 human
+
+    room.pop('pending_attack', None)
+    if game.active_player != 1:
+        # Nothing left to advance; the human already holds the turn.
         for sid, pinfo in room["players"].items():
             s = filtered_state(game, pinfo["player_id"])
             emit('state_update', s, to=sid)
-        if game_over:
-            emit('game_over', {"winner": game.winner, "seals": [game.seals[0], game.seals[1]]}, to=code)
         return
-    # Solo mode: auto-play bot turn
-    _solo_bot_turn(room, code)
+    print(f"[Room {code}] Bot turn ended, human's turn")
+    try:
+        game_over = not BotPlayer().end_turn(game, 1, auto_resolve=False)  # next is P0 human
+    except Exception as e:
+        print(f"[Room {code}] Bot end_turn error: {e}")
+        import traceback; traceback.print_exc()
+        # Recovery: force the human's turn rather than freezing the match.
+        try:
+            game.active_player = 0
+            game.phase = Phase.ACTIONS
+            game.start_turn()
+            game.entry_phase()
+        except Exception:
+            pass
+        for sid, pinfo in room["players"].items():
+            s = filtered_state(game, pinfo["player_id"])
+            s["log"] = ["⚠️ Error al cerrar el turno de la IA, turno devuelto."]
+            emit("state_update", s, to=sid)
+        return
+    for sid, pinfo in room["players"].items():
+        s = filtered_state(game, pinfo["player_id"])
+        emit('state_update', s, to=sid)
+    if game_over:
+        emit('game_over', {"winner": game.winner, "seals": [game.seals[0], game.seals[1]]}, to=code)
 
 
 def _solo_bot_turn(room, code):

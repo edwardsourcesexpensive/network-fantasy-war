@@ -451,31 +451,45 @@ class BotPlayer:
         attacks = []
         squads_sorted = sorted(squads, key=lambda s: s.base_damage, reverse=True)
 
-        for squad in squads_sorted[:2]:
+        # Isolated enemy cards, best target first; computed once so two queued
+        # attacks never aim at the same card (the first one may destroy it).
+        enemy = 1 - player
+        human_isolated = []
+        for li in range(3):
+            for m in range(15):
+                cid = game.board.cells[enemy][li][m]
+                if cid is not None:
+                    card = game.all_cards.get(cid)
+                    if card and game.network.link_count(card) == 0:
+                        human_isolated.append((cid, card.definition.name))
+
+        used_targets = set()
+        queued_members = []
+        for squad in squads_sorted:
+            if len(attacks) >= 2:
+                break
+            # The same cards cannot attack twice in one turn (≥2 overlap).
+            members = set(squad.members)
+            if any(len(members & prev) >= 2 for prev in queued_members):
+                continue
+
             target = 'grimoire'
             target_id = None
-
-            # Check for isolated enemy cards
-            enemy = 1 - player
-            human_isolated = []
-            for li in range(3):
-                for m in range(15):
-                    cid = game.board.cells[enemy][li][m]
-                    if cid is not None:
-                        card = game.all_cards.get(cid)
-                        if card and game.network.link_count(card) == 0:
-                            human_isolated.append((cid, card.definition.name))
-
-            if human_isolated:
+            for cid, name in human_isolated:
+                if cid in used_targets:
+                    continue
                 target = 'card'
-                target_id = human_isolated[0][0]
-                log(f"IA apunta a carta aislada: {human_isolated[0][1]}")
+                target_id = cid
+                used_targets.add(cid)
+                log(f"IA apunta a carta aislada: {name}")
+                break
 
             members_names = [
                 game.all_cards[cid].definition.name
                 for cid in squad.members
             ]
 
+            queued_members.append(members)
             attacks.append(AttackIntent(
                 squad_type=squad.squad_type,
                 squad_damage=squad.base_damage,

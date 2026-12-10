@@ -261,8 +261,15 @@ body,body.p0-turn,body.p1-turn{background:#141715;color:var(--ink);font-family:G
 .cell.selected,.cell.occupied.mini-card.selected{outline:2px solid #f1d075;outline-offset:-2px;box-shadow:0 0 8px #d7ae54}
 .cell.attack-target,.cell.occupied.mini-card.attack-target{outline:2px dashed #f47e70;outline-offset:-2px}
 .frontier{background:#30251f;color:#e1c396;font-size:10px;letter-spacing:.24em;padding:5px;margin:5px 0;border-color:#735c43;text-align:left}
-.frontier span{position:sticky;left:12px}
-.frontier-spy{display:inline-block;margin:3px 0 0 8px;padding:4px 7px;border:1px solid #997b53;border-radius:3px;background:#352e27;color:#f2dfbb;font:11px 'Segoe UI',sans-serif;letter-spacing:0;text-transform:none;text-decoration:none}.frontier-spy:focus-visible{outline:2px solid #f1d075}
+.frontier > span{position:sticky;left:12px}
+.frontier-spy{display:inline-flex;align-items:center;gap:6px;margin:3px 0 0 8px;padding:3px 8px 3px 3px;border:1px solid #997b53;border-radius:3px;background:#352e27;color:#f2dfbb;font:11px 'Segoe UI',sans-serif;letter-spacing:0;text-transform:none;text-decoration:none;cursor:pointer;min-height:0}
+.frontier-spy:hover{border-color:#d8b779;background:#3d352c}
+.frontier-spy:focus-visible{outline:2px solid #f1d075}
+.frontier-spy.selected{border-color:#f1d075;box-shadow:0 0 0 2px #f1d07566}
+.frontier-spy img{width:26px;height:39px;object-fit:cover;border-radius:2px;display:block;pointer-events:none;flex:none}
+.frontier-spy .frontier-spy-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;text-align:left}
+.frontier-spy .frontier-spy-hint{color:#c3ad8b;font-size:9px;letter-spacing:.04em}
+@media(max-width:520px){.frontier-spy img{width:20px;height:30px}}
 .board-hint{display:none;color:#d2bf9e;font-size:11px;margin:8px 8px 2px}
 .hand-heading{margin:14px 12px 5px;color:var(--gold);font-size:12px;letter-spacing:.13em;text-transform:uppercase}
 #hand-cards{background:#20231f;border:1px solid #4b4938;margin:0 12px;padding:10px;gap:10px}
@@ -619,7 +626,7 @@ let state = null;
 let previewSource = null;
 let pointerFocusInProgress = false;
 const cardPreview = document.getElementById('card-hover-preview');
-const previewSelector = '#hand-cards .mtg-card[data-hand-index], #board-inner .cell[data-cid]';
+const previewSelector = '#hand-cards .mtg-card[data-hand-index], #board-inner .cell[data-cid], #board-inner .frontier-spy[data-frontier-id]';
 
 function hideCardPreview() {
   cardPreview.hidden = true;
@@ -631,6 +638,10 @@ function cardForPreview(source) {
   if (source.dataset.handIndex !== undefined) {
     const index = Number(source.dataset.handIndex);
     return (state.hand || []).find(card => card.index === index) || null;
+  }
+  if (source.dataset.frontierId !== undefined) {
+    const id = Number(source.dataset.frontierId);
+    return (state.frontier || []).find(card => card.id === id) || null;
   }
   const [player, layer, meridian] = (source.dataset.cid || '').split(',').map(Number);
   return state.board?.['p' + player]?.[layer]?.[meridian] || null;
@@ -695,7 +706,9 @@ document.addEventListener('keydown', event => {
   event.preventDefault();
   const selector = source.dataset.cid !== undefined
     ? '[data-cid="' + source.dataset.cid + '"]'
-    : '[data-hand-index="' + source.dataset.handIndex + '"]';
+    : source.dataset.frontierId !== undefined
+      ? '[data-frontier-id="' + source.dataset.frontierId + '"]'
+      : '[data-hand-index="' + source.dataset.handIndex + '"]';
   hideCardPreview();
   source.click();
   const replacement = document.querySelector(selector);
@@ -717,6 +730,7 @@ window.addEventListener('resize', hideCardPreview);
 window.addEventListener('blur', hideCardPreview);
 
 let selectedBoard = null;
+let selectedFrontier = null;  // card id of a spy waiting in the frontier
 let selectedHand = null;
 let linkTarget = null;
 let flipped = MY_ID === 1;  // J2 ve sus cartas abajo, J1 arriba
@@ -748,14 +762,76 @@ function renderBoard(s) {
 function renderFrontierSpies(s) {
   const frontier = document.querySelector('[data-drop-frontier]');
   (s.frontier || []).forEach(spy => {
-    const card = document.createElement('a');
-    card.className = 'frontier-spy';
-    card.href = '/api/card-svg/' + encodeURIComponent(spy.name);
-    card.target = '_blank'; card.rel = 'noopener';
-    card.title = 'J' + (spy.owner + 1) + ': ' + spy.name;
-    card.textContent = 'J' + (spy.owner + 1) + ' · ' + spy.name;
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'frontier-spy' + (selectedFrontier === spy.id ? ' selected' : '') +
+                     (spy.owner === MY_ID ? '' : ' enemy');
+    card.dataset.frontierId = String(spy.id);
+    card.setAttribute('aria-describedby', 'card-hover-preview');
+    const own = spy.owner === MY_ID;
+    card.title = 'J' + (spy.owner + 1) + ': ' + spy.name +
+                 (own ? ' — clic para seleccionar y ascender (infiltrar)' : '');
+    const face = document.createElement('img');
+    face.src = '/api/card-svg/' + encodeURIComponent(spy.name) + '?variant=compact';
+    face.alt = '';
+    face.draggable = false;
+    const text = document.createElement('span');
+    text.className = 'frontier-spy-text';
+    const label = document.createElement('span');
+    label.textContent = 'J' + (spy.owner + 1) + ' · ' + spy.name;
+    text.appendChild(label);
+    const hint = document.createElement('span');
+    hint.className = 'frontier-spy-hint';
+    hint.textContent = own ? 'Espía — seleccionar' : 'Espía rival';
+    text.appendChild(hint);
+    card.appendChild(face);
+    card.appendChild(text);
+    card.onclick = function(event) {
+      event.stopPropagation();
+      selectFrontierSpy(spy.id);
+    };
     frontier.appendChild(card);
   });
+}
+
+function selectFrontierSpy(cid) {
+  if (!state) return;
+  const entry = (state.frontier || []).find(spy => spy.id === cid);
+  if (!entry) return;
+  if (selectedFrontier === cid) {
+    selectedFrontier = null;
+    document.getElementById('card-detail').style.display = 'none';
+    if (dragHint.textContent.indexOf('Espía seleccionado') === 0) dragHint.textContent = normalDragHint;
+    renderBoard(state);
+    renderLinks(state);
+    return;
+  }
+  selectedFrontier = cid;
+  selectedBoard = null;
+  selectedHand = null;
+  linkTarget = null;
+  hideCardPreview();
+  showCardDetail(frontierCardView(entry));
+  renderBoard(state);
+  renderLinks(state);
+  if (entry.owner === MY_ID && myTurn && !isAttack) {
+    dragHint.textContent = 'Espía seleccionado: pulsa Ascender para infiltrarlo en territorio rival.';
+  }
+}
+
+// A frontier spy is not a board cell; adapt it to the board-card detail view
+// without offering active-ability buttons that require a board position.
+function frontierCardView(entry) {
+  const desc = (entry.abilities_meta && entry.abilities_meta.length)
+    ? entry.abilities_meta
+    : (entry.abilities || []).map(text => ({desc: text, type: 'PASSIVE', cost: 0}));
+  return {
+    ...entry,
+    damage_bonus: entry.d || 0,
+    link_capacity: entry.v || 0,
+    abilities_meta: desc,
+    abilities_detail: null,
+  };
 }
 
 function territoryHtml(player, seals, s) {
@@ -1099,6 +1175,14 @@ document.addEventListener('keydown', event => {
 
 function loadState(s) {
   state = s;
+  // A selected frontier spy may have been infiltrated or sent back: drop the
+  // stale selection so "Ascender" cannot target a card that left the frontier.
+  if (selectedFrontier !== null && !(s.frontier || []).some(spy => spy.id === selectedFrontier)) {
+    selectedFrontier = null;
+    if (dragHint.textContent.indexOf('Espía seleccionado') === 0) {
+      dragHint.textContent = normalDragHint;
+    }
+  }
   const myTurn = s.active_player === MY_ID;
   const isAttack = s.phase === 'attack';
   updateControls(s);
@@ -1279,6 +1363,7 @@ function selectBoard(cid) {
     return;
   }
   selectedBoard = cid;
+  selectedFrontier = null;
   linkTarget = null;
   const parts = cid.split(',');
   const player = parseInt(parts[0]);
@@ -1293,6 +1378,7 @@ function selectBoard(cid) {
 
 function selectBoardCell(player, gameLayer, m, cell) {
   selectedBoard = null;
+  selectedFrontier = null;
   linkTarget = null;
   document.getElementById('card-detail').style.display = 'none';
   if (myTurn && !isAttack) {
@@ -1486,11 +1572,11 @@ function doAction(act, extraArgs = {}) {
     window._playTarget = null;
     selectedHand = null;
   }
-  if (act === 'ascend' && selectedBoard === null) {
-    alert('Selecciona una carta en el tablero'); return;
+  if (act === 'ascend' && selectedBoard === null && selectedFrontier === null) {
+    alert('Selecciona una carta en el tablero o un espía en la frontera'); return;
   }
   if (act === 'ascend') {
-    args = {card_id: selectedBoard};
+    args = {card_id: selectedFrontier !== null ? selectedFrontier : selectedBoard};
   }
   if (act === 'link' && !args.card_a && selectedBoard) {
     linkTarget = selectedBoard;
@@ -1499,7 +1585,7 @@ function doAction(act, extraArgs = {}) {
     return;
   }
 
-  selectedBoard = null; selectedHand = null;
+  selectedBoard = null; selectedFrontier = null; selectedHand = null;
   socket.emit('game_action', { action: act, args });
 }
 
@@ -1612,7 +1698,7 @@ document.addEventListener('pointerup', e => {
     return;
   }
   dragHint.textContent = normalDragHint;
-  selectedHand = null; selectedBoard = null; linkTarget = null; window._playTarget = null;
+  selectedHand = null; selectedBoard = null; selectedFrontier = null; linkTarget = null; window._playTarget = null;
   renderHand(state);
   socket.emit('game_action', { action: 'play', args });
 });
