@@ -1,5 +1,17 @@
 # Task Log — Network Fantasy War TCG
 
+## CURRENT STATUS (2026-12-12)
+
+**Local commit, not yet pushed: the "Ver Decks" archive is rebuilt in the folio theme in the lobby and in the in-game menu.** Railway still serves `0c26833` from 2026-12-10.
+
+### Deck archive restyle (2026-12-12, latest)
+- The lobby's `Ver Decks` and the in-game `Decks` button opened the legacy modal: `#16213e` / `#e94560`, 11 px monospace, flat stat rows and nested mini-cards, contradicting the arcane title screen. Both templates carried the same block (`lobby.html`, `mp-game.html`).
+- Rebuilt as a master-detail folio: sticky title bar with a 44×44 close, deck list on the left (name, factions, count, average V/D, spies, logistrones, faction chips in the real `FACTIONS_PALETTE` hues), and a detail pane showing the chosen deck's unique cards as generated compact faces (`/api/card-svg/<name>?variant=compact`) with copy badges (×N), `HP · D · V` captions and the per-ability implementation dots kept from the old view (green/amber/red plus a legend and an implemented/total summary).
+- Escape and backdrop click close the modal; focus returns to the trigger. At ≤820 px selecting a deck scrolls its detail under the sticky header so the tap has visible feedback.
+- Jinja pitfall hit: `@media(max-width:520px){#decks-modal…` became `{#` and the template returned `TemplateSyntaxError: Missing end of comment tag`; a space after the media brace fixes it.
+- Verification: full suite `148 passed, 1 skipped in 93.94s`; `tests/test_redesign_lobby.py` 6, `tests/test_tabletop_ui.py` 7, `tests/test_phone_layout.py` 10. Real headless Chromium at 1360×980 and 390×844: 8 deck rows, 27 unique faces for `colegio`, `scrollWidth == clientWidth` (no horizontal overflow), 44×44 close target; in-game the modal covers the sticky command bar, Escape closes and the board stays intact. Screenshots inspected: `decks-desktop.png`, `decks-phone.png`, `decks-phone-detail.png`, `decks-ingame.png`.
+- Not touched: the single-player `webui/templates/game.html` keeps its own legacy decks modal.
+
 ## CURRENT STATUS (2026-12-10)
 
 **Fixed and live on Railway from GitHub `main` commit `0c26833`: the AI's turn no longer stalls after a defense, and a spy waiting in the FRONTERA can be selected and ascended (it no longer opens the raw card image).**

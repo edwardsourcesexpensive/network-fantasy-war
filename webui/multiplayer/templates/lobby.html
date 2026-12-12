@@ -59,9 +59,9 @@ button.secondary:hover{background:#1a3a5c}
 }
 
 #cartas-modal{background:#191e1b!important}
-#decks-modal>div,#help-modal>div{background:#242923!important;border-color:#6f6248!important;color:#f0e7d3}
-#decks-modal h2,#help-modal h2,#cartas-modal h2{color:#d9bb7d!important;font:normal 23px Georgia,serif}
-#decks-modal button,#help-modal button,#cartas-modal button{width:44px;height:44px;min-width:44px;color:#d9bb7d!important;border-color:#6f6248!important}
+#help-modal>div{background:#242923!important;border-color:#6f6248!important;color:#f0e7d3}
+#help-modal h2,#cartas-modal h2{color:#d9bb7d!important;font:normal 23px Georgia,serif}
+#help-modal button,#cartas-modal button{width:44px;height:44px;min-width:44px;color:#d9bb7d!important;border-color:#6f6248!important}
 #cartas-content{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;align-items:start}
 .catalog-card{width:150px;color:#cfc2a9;font:11px/1.4 'Segoe UI',sans-serif}
 .catalog-card img{display:block;width:150px;height:225px;object-fit:contain}
@@ -265,6 +265,54 @@ body.configuring #phase-join.deck-chooser:not(#phase-mode):not(.hidden){grid-tem
 @media(max-width:760px){body.configuring{padding:20px 14px}body.configuring .lobby-masthead{margin:0 0 14px}body.configuring .panel.deck-chooser:not(#phase-mode):not(.hidden){grid-template-columns:minmax(0,1fr);grid-template-areas:'title' 'decks' 'preview' 'action' 'back';gap:8px;padding:20px 14px 16px}body.configuring #phase-join.deck-chooser:not(#phase-mode):not(.hidden){grid-template-areas:'title' 'code' 'decks' 'preview' 'action' 'back' 'error'} .deck-chooser h2{font-size:18px;margin-bottom:4px}.deck-chooser h2::after{margin-top:7px}.deck-list{gap:6px}.deck-chooser .deck-option{min-height:59px;padding:8px 13px;font-size:13px!important}.deck-chooser .deck-preview{min-height:90px;padding:12px 8px}.deck-chooser .deck-preview strong{margin-bottom:8px;font-size:11px}.deck-chooser .preview-cards{gap:8px}.deck-chooser .preview-cards img{width:clamp(76px,24vw,96px)}.deck-chooser > button:not(.secondary){margin-top:2px}}
 @media(prefers-reduced-motion:reduce){.deck-chooser .deck-option,.deck-chooser .preview-cards a{transition:none!important}}
 
+/* Deck archive: a folio spread inside the same world as the title screen. */
+#decks-modal{position:fixed;inset:0;z-index:120;display:none;overflow-y:auto;padding:clamp(14px,4vw,52px) clamp(12px,3vw,32px);background:radial-gradient(ellipse at 50% 0%,rgba(58,51,40,.72),transparent 62%),rgba(8,9,9,.92);color:#f0e7d3}
+#decks-modal.open{display:block}
+.decks-folio{position:relative;width:min(100%,1140px);margin:0 auto;border:1px solid #6f6248;background:linear-gradient(155deg,#23261f 0%,#171a16 100%);box-shadow:0 28px 90px #000c}
+.decks-folio::after{content:'';position:absolute;inset:9px;border:1px solid rgba(211,180,122,.17);pointer-events:none}
+.decks-head{position:sticky;top:0;z-index:3;padding:clamp(24px,3.5vw,38px) clamp(58px,7vw,80px) 18px;border-bottom:1px solid #5f5743;background:linear-gradient(180deg,#262920,#1b1e18);text-align:center}
+.decks-kicker{margin:0 0 7px;color:#c3ac83;font:600 9px/1.4 'Segoe UI',sans-serif;letter-spacing:.28em;text-transform:uppercase}
+#decks-modal h2{margin:0;color:#f4e9d2;font:normal clamp(24px,3vw,34px)/1.2 'NFW Inscription',Georgia,serif;letter-spacing:.04em}
+.decks-head::after{content:'\25C6';display:block;margin:12px auto 0;color:#ad8f64;font:9px/1 Georgia,serif}
+.decks-close{position:absolute;top:clamp(12px,2.6vw,22px);right:clamp(12px,2.6vw,22px);display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;margin:0;padding:0;border:1px solid #6f6248;border-radius:0;background:#20231e;color:#d9bb7d;font:normal 16px/1 Georgia,serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.decks-close:hover{background:#3a3a2c;border-color:#c4a56a;color:#fff0cf}
+.decks-body{display:grid;grid-template-columns:minmax(250px,320px) minmax(0,1fr);gap:clamp(18px,3vw,36px);padding:clamp(18px,3vw,32px)}
+.decks-list{display:flex;flex-direction:column;align-items:stretch;border-top:1px solid rgba(168,149,109,.22)}
+.deck-folio{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:10px;row-gap:3px;width:100%;min-height:56px;margin:0;padding:12px 10px;border:0;border-bottom:1px solid rgba(168,149,109,.22);border-radius:0;background:transparent;color:#ecdfc6;font-weight:normal;text-align:left;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.deck-folio:hover,.deck-folio:focus-visible{background:rgba(255,255,255,.035);color:#fff3d8}
+.deck-folio[aria-pressed="true"]{background:rgba(60,58,42,.5);box-shadow:inset 3px 0 #d8bd82;color:#fff3d8}
+.df-name{font:normal 18px/1.2 'NFW Uncial',Georgia,serif;letter-spacing:.02em}
+.df-arrow{grid-column:2;grid-row:1;color:#c9ad7c;font:15px/1 Georgia,serif}
+.deck-folio[aria-pressed="true"] .df-arrow{color:#f0d49c}
+.df-faction{grid-column:1/-1;color:#bfae91;font:11px/1.35 'Segoe UI',sans-serif;letter-spacing:.05em}
+.df-meta{grid-column:1/-1;color:#94886f;font:10px/1.4 'Segoe UI',sans-serif}
+.df-chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.df-chip{display:inline-flex;align-items:center;gap:4px;padding:1px 6px 1px 4px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#c9bda6;font:9px/1.4 'Segoe UI',sans-serif;letter-spacing:.03em}
+.df-chip i{display:block;width:7px;height:7px;border-radius:1px;background:var(--chip);box-shadow:0 0 6px var(--chip)}
+.decks-detail{position:relative;min-height:320px;padding:clamp(14px,2.4vw,24px);border:1px solid rgba(128,107,76,.33);background:radial-gradient(ellipse at 50% 0%,rgba(109,83,106,.22),transparent 62%),rgba(12,14,12,.61);scroll-margin-top:118px}
+.decks-hint{margin:0;padding:36px 10px;color:#b8aa95;font:italic 14px/1.6 Georgia,serif;text-align:center}
+.decks-detail-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid #6f6248}
+.decks-detail-head h3{margin:0;color:#ead8b4;font:normal clamp(19px,2.2vw,25px)/1.2 'NFW Uncial',Georgia,serif;letter-spacing:.03em}
+.decks-detail-head p{margin:0;color:#a99a82;font:11px/1.5 'Segoe UI',sans-serif}
+.decks-legend{display:flex;flex-basis:100%;flex-wrap:wrap;align-items:center;gap:5px 14px;margin-top:2px;color:#94886f;font:10px/1.4 'Segoe UI',sans-serif}
+.decks-legend .legend-item{display:inline-flex;align-items:center;gap:5px}
+.decks-legend .legend-sep{color:#6c604c}
+.decks-legend .df-dot{width:6px;height:6px}
+.decks-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px 10px}
+.deck-face{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;margin:0}
+.deck-face a{display:block;width:100%;line-height:0;filter:drop-shadow(0 6px 7px rgba(0,0,0,.62));transition:transform .2s;outline-offset:3px}
+.deck-face a:hover,.deck-face a:focus-visible{transform:translateY(-4px)}
+.deck-face img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain}
+.df-qty{position:absolute;top:2px;right:2px;min-width:20px;padding:1px 4px;border:1px solid #c4a56a;background:rgba(23,26,22,.9);color:#f0dcb2;font:600 9px/1.3 'Segoe UI',sans-serif;text-align:center}
+.deck-face figcaption{width:100%;overflow:hidden;color:#b4a68c;font:9px/1.35 'Segoe UI',sans-serif;text-align:center;text-overflow:ellipsis;white-space:nowrap}
+.df-dots{display:flex;justify-content:center;gap:3px;margin-top:1px}
+.df-dot{display:block;width:7px;height:7px;border-radius:50%}
+.df-dot.on{background:#8fc97a;box-shadow:0 0 5px rgba(143,201,122,.55)}
+.df-dot.half{background:#e0bd72;box-shadow:0 0 5px rgba(224,189,114,.55)}
+.df-dot.off{background:#d4746a;box-shadow:0 0 5px rgba(212,116,106,.55)}
+@media(max-width:820px){.decks-body{grid-template-columns:minmax(0,1fr)}.decks-list{border-bottom:1px solid #5f5743}.decks-detail{min-height:0}.deck-folio{min-height:52px;padding:10px 8px}}
+@media(max-width:520px){ #decks-modal{padding:0}.decks-folio{border-left:0;border-right:0}.decks-folio::after{display:none}.decks-head{padding:20px 52px 14px}.decks-body{padding:14px}.decks-cards{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px 8px}.decks-detail{padding:12px}}
+@media(prefers-reduced-motion:reduce){.deck-face a,.deck-folio,.decks-close{transition:none!important}}
 </style>
 </head>
 <body>
@@ -306,14 +354,20 @@ body.configuring #phase-join.deck-chooser:not(#phase-mode):not(.hidden){grid-tem
   </div>
 </div>
 
-<!-- Decks modal -->
-<div id="decks-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:100;overflow-y:auto;padding:20px">
-  <div style="max-width:700px;margin:20px auto;background:#16213e;border:1px solid #e94560;border-radius:8px;padding:20px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-      <h2 style="color:#e94560;margin:0">📚 Todos los Decks</h2>
-      <button onclick="document.getElementById('decks-modal').style.display='none'" style="background:none;border:1px solid #e94560;color:#e94560;padding:4px 12px;cursor:pointer;border-radius:4px;font-size:16px">✕</button>
+<!-- Decks modal: the archive is a folio spread, not a stack of rows. -->
+<div id="decks-modal" role="dialog" aria-modal="true" aria-labelledby="decks-title">
+  <div class="decks-folio">
+    <header class="decks-head">
+      <p class="decks-kicker">Archivo de mazos</p>
+      <h2 id="decks-title">Los ocho mazos</h2>
+      <button class="decks-close" type="button" aria-label="Cerrar el archivo de mazos" onclick="hideDecks()">&#10005;</button>
+    </header>
+    <div class="decks-body">
+      <div id="decks-list" class="decks-list" aria-label="Mazos"><p class="decks-hint">Cargando&#8230;</p></div>
+      <section id="decks-detail" class="decks-detail" aria-live="polite" aria-label="Cartas del mazo">
+        <p class="decks-hint">Elige un mazo para abrir sus cartas.</p>
+      </section>
     </div>
-    <div id="decks-content" style="color:#aaa;font-size:11px">Cargando...</div>
   </div>
 </div>
 
@@ -552,127 +606,212 @@ function showHelp() {
   document.getElementById('help-modal').style.display = 'block';
 }
 
+const deckArchive = { open: false, loaded: false, active: null, cache: new Map(), trigger: null };
+const FACTION_HUES = {
+  SELLADOR: '#8e5cff', GUERRERO: '#ff8a3d', POLITICO: '#4fc3f7', SABOTEADOR: '#a3e635',
+  ALQUIMISTA: '#ffeb3b', MILITAR: '#ef5350', FESTIVO: '#e91e63', MONSTRUO: '#6b8f3a',
+  SABIO: '#93c5fd', NATURALEZA: '#8bc34a', LOGISTRON: '#00e5ff', ESPIA: '#94a3b8',
+  INCOLORO: '#a8a29e'
+};
+
+function factionHue(name) {
+  const key = String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+  return FACTION_HUES[key] || FACTION_HUES.INCOLORO;
+}
+
+function openDecksModal() {
+  deckArchive.open = true;
+  deckArchive.trigger = document.activeElement;
+  document.getElementById('decks-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  const closeBtn = document.querySelector('#decks-modal .decks-close');
+  if (closeBtn) closeBtn.focus();
+}
+
+function hideDecks() {
+  deckArchive.open = false;
+  document.getElementById('decks-modal').classList.remove('open');
+  document.body.style.overflow = '';
+  if (deckArchive.trigger && deckArchive.trigger.focus) deckArchive.trigger.focus();
+}
+
 async function showDecks() {
-  const modal = document.getElementById('decks-modal');
-  const content = document.getElementById('decks-content');
-  modal.style.display = 'block';
-  content.innerHTML = 'Cargando...';
+  openDecksModal();
+  if (deckArchive.loaded) return;
+  const list = document.getElementById('decks-list');
+  list.innerHTML = '<p class="decks-hint">Cargando\u2026</p>';
   try {
-    const r = await fetch('/api/decks');
-    const decks = await r.json();
-    let html = '';
-    for (const [key, d] of Object.entries(decks)) {
-      const colorTags = Object.entries(d.colors).map(([c, n]) => 
-        '<span style="color:#4fc3f7">' + c + '</span>:' + n).join(' ');
-      html += '<div class="deck-item" data-deck="' + key + '" style="background:#0f3460;border:1px solid #333;border-radius:4px;padding:10px;margin:6px 0;cursor:pointer" onclick="toggleDeckDetail(\'' + key + '\', this)">' +
-        '<strong style="color:#e94560;font-size:13px">' + d.name + '</strong>' +
-        '<span style="color:#888;font-size:10px;margin-left:8px">(' + key + ' · ' + d.count + ' cartas)</span>' +
-        '<div style="margin-top:4px;color:#aaa;font-size:10px">' +
-          'V prom: ' + d.avg_v + ' | D prom: ' + d.avg_d + ' | Espías: ' + d.spies + ' | Logistrones: ' + d.logistrones +
-        '</div>' +
-        '<div style="color:#888;font-size:9px;margin-top:2px">' + colorTags + '</div>' +
-        '<div class="deck-cards" id="deck-cards-' + key + '" style="display:none;margin-top:8px;border-top:1px solid #333;padding-top:6px"></div>' +
-      '</div>';
-    }
-    content.innerHTML = html;
-  } catch(e) {
-    content.innerHTML = '<span style="color:#e94560">Error al cargar decks.</span>';
+    const response = await fetch('/api/decks');
+    if (!response.ok) throw new Error();
+    const decks = await response.json();
+    list.replaceChildren();
+    Object.entries(decks).forEach(([key, deck]) => list.appendChild(buildDeckRow(key, deck)));
+    deckArchive.loaded = true;
+  } catch (error) {
+    list.innerHTML = '<p class="decks-hint">No se pudo cargar el archivo de mazos.</p>';
   }
 }
 
-async function toggleDeckDetail(key, el) {
-  const cardsDiv = document.getElementById('deck-cards-' + key);
-  if (cardsDiv.style.display === 'block') {
-    cardsDiv.style.display = 'none';
-    return;
-  }
-  if (cardsDiv.innerHTML) {
-    cardsDiv.style.display = 'block';
-    return;
-  }
-  cardsDiv.innerHTML = '<span style="color:#888">Cargando cartas...</span>';
-  cardsDiv.style.display = 'block';
+function buildDeckRow(key, deck) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'deck-folio';
+  button.dataset.deck = key;
+  button.setAttribute('aria-pressed', 'false');
+  const parts = deck.name.match(/^(.*?)\s*\((.*)\)$/);
+  const name = document.createElement('span');
+  name.className = 'df-name';
+  name.textContent = parts ? parts[1] : deck.name;
+  const arrow = document.createElement('span');
+  arrow.className = 'df-arrow';
+  arrow.setAttribute('aria-hidden', 'true');
+  arrow.textContent = '\u2192';
+  const faction = document.createElement('span');
+  faction.className = 'df-faction';
+  faction.textContent = parts ? parts[2] : '';
+  const meta = document.createElement('span');
+  meta.className = 'df-meta';
+  meta.textContent = deck.count + ' cartas \u00b7 V prom ' + deck.avg_v + ' \u00b7 D prom ' + deck.avg_d
+    + ' \u00b7 Esp\u00edas ' + deck.spies + ' \u00b7 Logistrones ' + deck.logistrones;
+  const chips = document.createElement('span');
+  chips.className = 'df-chips';
+  Object.entries(deck.colors).forEach(([color, total]) => {
+    const chip = document.createElement('span');
+    chip.className = 'df-chip';
+    chip.style.setProperty('--chip', factionHue(color));
+    const swatch = document.createElement('i');
+    swatch.setAttribute('aria-hidden', 'true');
+    chip.append(swatch, document.createTextNode(color + ' ' + total));
+    chips.appendChild(chip);
+  });
+  button.append(name, arrow, faction, meta, chips);
+  button.addEventListener('click', () => selectDeck(key, button));
+  return button;
+}
+
+async function selectDeck(key, button) {
+  deckArchive.active = key;
+  document.querySelectorAll('#decks-list .deck-folio').forEach(row => {
+    row.setAttribute('aria-pressed', String(row === button));
+  });
+  const detail = document.getElementById('decks-detail');
+  detail.innerHTML = '<p class="decks-hint">Abriendo el mazo\u2026</p>';
   try {
-    const r = await fetch('/api/decks/' + key);
-    const deck = await r.json();
-    let html = '';
-    const colorMap = {
-      'Saboteador': '#e94560', 'Espía': '#9b59b6', 'Monstruo': '#e67e22',
-      'Militar': '#3498db', 'Guerrero': '#e74c3c', 'Sellador': '#f1c40f',
-      'Festivo': '#1abc9c', 'Político': '#2ecc71', 'Incoloro': '#95a5a6',
-      'Naturaleza': '#27ae60', 'Alquimista': '#8e44ad', 'Sabio': '#2980b9',
-      'Logistrón': '#7f8c8d'
-    };
-    for (const c of deck.cards) {
-      const clr = colorMap[c.color] || '#aaa';
-      const tags = [];
-      if (c.is_spy) tags.push('🕵️ Espía');
-      if (c.is_logistron) tags.push('🔌 Logistrón');
-      // Build abilities with implementation status dots
-      let ab = '';
-      if (c.abilities_detail && c.abilities_detail.length) {
-        ab = '<div style="color:#888;font-size:8px;margin-top:1px">';
-        c.abilities_detail.forEach(a => {
-          const dot = a.status === 'implemented' ? '<span style="color:#2ecc71">●</span>' :
-                     a.status === 'partial' ? '<span style="color:#f1c40f">◐</span>' :
-                     '<span style="color:#e94560">○</span>';
-          ab += dot + ' ' + a.desc + '<br>';
-        });
-        ab += '</div>';
-      } else if (c.abilities && c.abilities.length) {
-        ab = '<div style="color:#888;font-size:8px;margin-top:1px">' + c.abilities.join('<br>') + '</div>';
-      }
-      // Implementation badge
-      const implPct = c.total_abilities ? Math.round(c.impl_count / c.total_abilities * 100) : 100;
-      const badgeClr = implPct >= 100 ? '#2ecc71' : implPct >= 50 ? '#f1c40f' : '#e94560';
-      const badge = c.total_abilities ? ' <span style="color:' + badgeClr + ';font-size:9px">[' + c.impl_count + '/' + c.total_abilities + ']</span>' : '';
-      // Magic-style mini card
-      const colorClass = c.is_logistron ? 'logistron' : c.color.toLowerCase();
-      const spyIcon = c.is_spy ? '🕵️' : '';
-      const logiIcon = c.is_logistron ? '🔌' : '';
-      
-      // Layer dots
-      const layerDots = [1,2,3].map(l => 
-        '<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:' + 
-        (c.layers.includes(l) ? '#4fc3f7' : 'rgba(255,255,255,0.15)') + 
-        ';border:1px solid ' + (c.layers.includes(l) ? '#4fc3f7' : 'rgba(255,255,255,0.2)') + 
-        ';margin-right:2px;font-size:6px;color:' + (c.layers.includes(l) ? '#000' : 'rgba(255,255,255,0.4)') + 
-        ';text-align:center;line-height:10px">L' + l + '</span>'
-      ).join('');
-      
-      // Formation icons
-      const formIcons = [
-        {key:'triangle', icon:'△'},
-        {key:'square', icon:'□'},
-        {key:'pentagon', icon:'⬠'}
-      ].map(f => 
-        '<span style="display:inline-block;width:14px;height:14px;border-radius:2px;background:' + 
-        (c.formations.includes(f.key) ? 'rgba(233,69,96,0.4)' : 'rgba(0,0,0,0.5)') + 
-        ';border:1px solid ' + (c.formations.includes(f.key) ? '#e94560' : 'rgba(255,255,255,0.2)') + 
-        ';margin-right:2px;font-size:8px;color:' + (c.formations.includes(f.key) ? '#ff6b81' : 'rgba(255,255,255,0.3)') + 
-        ';text-align:center;line-height:14px">' + f.icon + '</span>'
-      ).join('');
-      
-      html += '<div style="background:#0a1a2e;border:1px solid #222;border-radius:6px;padding:8px;margin:4px 0;font-size:10px;border-left:3px solid ' + clr + '">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">' +
-          '<span style="color:' + clr + ';font-weight:bold;font-size:11px">' + c.name + '</span>' + 
-          '<span style="background:#0f3460;color:#4fc3f7;padding:1px 5px;border-radius:2px;font-size:9px;border:1px solid #4fc3f7">V' + c.v + '</span>' +
-        '</div>' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">' +
-          '<span style="color:#888;font-size:9px">HP:' + c.hp + ' D:' + c.d + '</span>' +
-          '<span style="color:#888;font-size:9px">' + spyIcon + logiIcon + '</span>' +
-        '</div>' +
-        '<div style="display:flex;justify-content:space-between;align-items:center">' +
-          '<div>' + layerDots + '</div>' +
-          '<div>' + formIcons + '</div>' +
-        '</div>' +
-        badge + ab + '</div>';
+    let deck = deckArchive.cache.get(key);
+    if (!deck) {
+      const response = await fetch('/api/decks/' + encodeURIComponent(key));
+      if (!response.ok) throw new Error();
+      deck = await response.json();
+      deckArchive.cache.set(key, deck);
     }
-    cardsDiv.innerHTML = html;
-  } catch(e) {
-    cardsDiv.innerHTML = '<span style="color:#e94560">Error al cargar.</span>';
+    if (deckArchive.active !== key) return;
+    renderDeckDetail(deck);
+    revealDeckDetail(detail);
+  } catch (error) {
+    if (deckArchive.active === key) {
+      detail.innerHTML = '<p class="decks-hint">No se pudo abrir este mazo.</p>';
+    }
   }
 }
+
+function renderDeckDetail(deck) {
+  const detail = document.getElementById('decks-detail');
+  const groups = new Map();
+  deck.cards.forEach(card => {
+    const group = groups.get(card.name);
+    if (group) group.count += 1;
+    else groups.set(card.name, { card: card, count: 1 });
+  });
+  const cards = [...groups.values()];
+  const abilityTotal = deck.cards.reduce((sum, card) => sum + (card.total_abilities || 0), 0);
+  const implTotal = deck.cards.reduce((sum, card) => sum + (card.impl_count || 0), 0);
+
+  const head = document.createElement('div');
+  head.className = 'decks-detail-head';
+  const title = document.createElement('h3');
+  title.textContent = deck.name;
+  const summary = document.createElement('p');
+  summary.textContent = deck.count + ' cartas \u00b7 ' + cards.length + ' distintas \u00b7 habilidades implementadas '
+    + implTotal + '/' + abilityTotal;
+  const legend = document.createElement('p');
+  legend.className = 'decks-legend';
+  [['on', 'implementada'], ['half', 'parcial'], ['off', 'pendiente']].forEach(([state, label], index) => {
+    if (index) {
+      const separator = document.createElement('span');
+      separator.className = 'legend-sep';
+      separator.setAttribute('aria-hidden', 'true');
+      separator.textContent = '\u00b7';
+      legend.appendChild(separator);
+    }
+    const item = document.createElement('span');
+    item.className = 'legend-item';
+    const dot = document.createElement('span');
+    dot.className = 'df-dot ' + state;
+    dot.setAttribute('aria-hidden', 'true');
+    item.append(dot, document.createTextNode(label));
+    legend.appendChild(item);
+  });
+  head.append(title, summary, legend);
+
+  const grid = document.createElement('div');
+  grid.className = 'decks-cards';
+  cards.forEach(({ card, count }) => grid.appendChild(buildDeckFace(card, count)));
+  detail.replaceChildren(head, grid);
+}
+
+function revealDeckDetail(detail) {
+  if (!window.matchMedia('(max-width: 820px)').matches) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  detail.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+}
+
+function buildDeckFace(card, count) {
+  const figure = document.createElement('figure');
+  figure.className = 'deck-face';
+  const link = document.createElement('a');
+  link.href = '/api/card-svg/' + encodeURIComponent(card.name);
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.setAttribute('aria-label', 'Ver carta: ' + card.name);
+  const img = document.createElement('img');
+  img.src = link.href + '?variant=compact';
+  img.alt = card.name;
+  img.loading = 'lazy';
+  img.width = 96;
+  img.height = 144;
+  link.appendChild(img);
+  if (count > 1) {
+    const qty = document.createElement('span');
+    qty.className = 'df-qty';
+    qty.textContent = '\u00d7' + count;
+    qty.title = count + ' copias en el mazo';
+    figure.appendChild(qty);
+  }
+  const caption = document.createElement('figcaption');
+  caption.textContent = 'HP ' + card.hp + ' \u00b7 D ' + card.d + ' \u00b7 V ' + card.v;
+  figure.append(link, caption);
+  if (card.abilities_detail && card.abilities_detail.length) {
+    const dots = document.createElement('span');
+    dots.className = 'df-dots';
+    card.abilities_detail.forEach(ability => {
+      const dot = document.createElement('span');
+      const state = ability.status === 'implemented' ? 'on' : ability.status === 'partial' ? 'half' : 'off';
+      dot.className = 'df-dot ' + state;
+      dot.title = ability.desc + ' (' + ability.status + ')';
+      dot.setAttribute('aria-label', ability.desc + ': ' + state);
+      dots.appendChild(dot);
+    });
+    figure.appendChild(dots);
+  }
+  return figure;
+}
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && deckArchive.open) hideDecks();
+});
+document.getElementById('decks-modal').addEventListener('click', event => {
+  if (event.target.id === 'decks-modal') hideDecks();
+});
 const factionArt = {
   'Saboteador': '🗡️', 'Espía': '🕵️', 'Monstruo': '👹', 'Militar': '⚔️',
   'Guerrero': '🪖', 'Sellador': '🛡️', 'Festivo': '🎉', 'Político': '🏛️',
